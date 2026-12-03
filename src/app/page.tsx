@@ -9,6 +9,7 @@ import { ORG_PILLARS, PILLAR_TEXT, type MissionPillar } from "@/lib/pillars";
 import { cn } from "@/lib/utils";
 import { AuctionSpotlight } from "@/components/live/auction-spotlight";
 import { GivingTuesdaySpotlight } from "@/components/campaign/giving-tuesday-spotlight";
+import { Container } from "@/components/shared/container";
 
 /**
  * Org homepage — a front door, not the whole house.
@@ -107,7 +108,7 @@ export default async function HomePage() {
             <span className="text-help">Connection</span> · <span className="text-olive">Mobilization</span> ·{" "}
             <span className="text-impact">Impact</span>
           </Label>
-          <h1 className="hero-rise text-worn font-display text-[clamp(56px,7.4vw,108px)] uppercase leading-none [animation-delay:600ms]">
+          <h1 className="hero-rise font-display text-[clamp(56px,7.4vw,108px)] uppercase leading-none [animation-delay:600ms]">
             <span className="text-outline">{taglineFirst}</span>
             {taglineRest.length > 0 && (
               <>
@@ -138,8 +139,8 @@ export default async function HomePage() {
 
       {/* Three doors — one per mission pillar. */}
       <section aria-labelledby="doors-heading" className="border-y border-line bg-white">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-6 py-16 sm:py-20">
-          <h2 id="doors-heading" className="text-center font-display text-[clamp(32px,3.6vw,44px)] uppercase leading-none text-navy">
+        <Container className="flex flex-col gap-10 py-16 sm:py-20">
+          <h2 id="doors-heading" className="text-center font-display text-section uppercase leading-none text-navy">
             Where do you want to start?
           </h2>
           <div className="grid gap-5 md:grid-cols-3">
@@ -214,12 +215,12 @@ export default async function HomePage() {
               );
             })}
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* Why 22 — the one closing line, and where to read more. */}
       <section aria-labelledby="why-heading" className="bg-jet text-paper">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-16 gap-y-8 px-6 py-16 sm:py-20">
+        <Container className="flex flex-wrap items-center gap-x-16 gap-y-8 py-16 sm:py-20">
           <Image
             src="/brand/because-22-white.webp"
             alt="Because 22 does not equal 0"
@@ -242,7 +243,7 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
     </>
   );

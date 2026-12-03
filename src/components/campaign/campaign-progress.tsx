@@ -13,9 +13,21 @@ import type { AllocationBreakdown } from "@/lib/data/allocation";
  * default, since guessing a color for an unrecognized org isn't safe.
  */
 const ORG_BAR_COLORS: Record<string, string> = {
-  "Mighty Oaks Foundation": "bg-blue-600",
-  "Veterans and Athletes United": "bg-red-600",
+  "Mighty Oaks Foundation": "bg-help",
+  "Veterans and Athletes United": "bg-purpose",
 };
+
+/**
+ * Early in a campaign a true-to-scale fill is a near-invisible sliver, so any
+ * nonzero segment is drawn at least this wide. The percent label beside the
+ * goal stays exact.
+ */
+const MIN_SEGMENT = "min-w-2";
+
+function formatPercent(percent: number): string {
+  if (percent > 0 && percent < 1) return "<1%";
+  return `${Math.round(percent)}%`;
+}
 
 /** Reusable fundraising progress display: a percent bar plus $ raised vs. goal (once, not restated in a stat grid below it — every call site that used to opt out of that repeated grid via showStats={false} is now just the default). */
 export function CampaignProgress({
@@ -67,6 +79,7 @@ export function CampaignProgress({
                 key={row.organization}
                 className={cn(
                   "h-full transition-[width] duration-motion-narrative ease-system",
+                  MIN_SEGMENT,
                   ORG_BAR_COLORS[row.organization] ?? "bg-property-accent",
                 )}
                 style={{ width: mounted ? `${row.widthPercent}%` : "0%" }}
@@ -74,14 +87,17 @@ export function CampaignProgress({
             ))}
             {unallocatedWidthPercent > 0 && (
               <div
-                className="h-full bg-property-accent transition-[width] duration-motion-narrative ease-system"
+                className={cn("h-full bg-property-accent transition-[width] duration-motion-narrative ease-system", MIN_SEGMENT)}
                 style={{ width: mounted ? `${unallocatedWidthPercent}%` : "0%" }}
               />
             )}
           </>
         ) : (
           <div
-            className="h-full rounded-full bg-property-accent transition-[width] duration-motion-narrative ease-system"
+            className={cn(
+              "h-full rounded-full bg-property-accent transition-[width] duration-motion-narrative ease-system",
+              totalRaised > 0 && MIN_SEGMENT,
+            )}
             style={{ width: mounted ? `${percent}%` : "0%" }}
           />
         )}
@@ -111,12 +127,12 @@ export function CampaignProgress({
           )}
         >
           <CountUpNumber value={totalRaised} formatter={formatCurrency} />{" "}
-          <span className={cn("text-base font-medium", isDark ? "text-off-white/70" : "text-charcoal-light")}>
+          <span className={cn("font-sans text-base font-medium", isDark ? "text-off-white/70" : "text-charcoal-light")}>
             raised
           </span>
         </p>
         <p className={cn("text-sm font-medium", isDark ? "text-off-white/70" : "text-charcoal-light")}>
-          Goal: {formatCurrency(goal)}
+          {formatPercent(percent)} of {formatCurrency(goal)} goal
         </p>
       </div>
     </div>

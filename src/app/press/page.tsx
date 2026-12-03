@@ -42,6 +42,7 @@ import {
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
 import { formatCurrency, formatDateLong } from "@/lib/utils";
+import { Container } from "@/components/shared/container";
 
 export const metadata = pageMetadata({
   title: "Newsroom & Media Resources",
@@ -248,7 +249,7 @@ export default async function PressPage() {
       </PageHero>
 
       {/* Same 1240px frame and gutters as PageHero, so the hero and body share one left edge. */}
-      <div className="mx-auto max-w-[1240px] px-6 py-14 sm:py-20 lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-14">
+      <Container className="py-14 sm:py-20 lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-14">
         <PressSideRail items={navItems} contactHref={contactHref} email={CONTACT_EMAIL} />
 
         <div className="min-w-0 max-w-[52rem]">
@@ -445,7 +446,7 @@ export default async function PressPage() {
             </PressSection>
           </div>
         </div>
-      </div>
+      </Container>
     </>
   );
 }

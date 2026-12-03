@@ -162,7 +162,7 @@
    */
   --text-hero-sm: clamp(2rem, 6vw, 3.5rem);
   --text-hero: clamp(2.25rem, 7vw, 4.5rem);
-  --text-hero-lg: clamp(2.5rem, 8vw, 5.5rem);
+  --text-hero-lg: clamp(2.75rem, 6.6vw, 6rem);
 
   /*
    * Shared design-system scales. Pages compose from these named steps rather
@@ -487,9 +487,10 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --font-display: var(--font-anton);
+  --font-display: var(--font-display-face);
   --font-sans: var(--font-public-sans);
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-label: var(--font-label-face), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Brand radii: 8px controls, 12px cards. rounded-sm is the site-wide
      default (600+ call sites), so it carries the control radius. */
@@ -539,7 +540,7 @@ body {
 
   html {
     scroll-behavior: smooth;
-    /* Anton ships one weight — never let the browser fake a bold of it. */
+    /* The display face ships one weight — never let the browser fake a bold of it. */
     font-synthesis-weight: none;
   }
 
@@ -598,7 +599,7 @@ body {
     text-shadow: 4px 4px 0 rgb(17 17 17 / 0.12);
   }
 
-  /* Worn-print speckle knocked out of large Anton headlines. */
+  /* Worn-print speckle — reserved for the SEEN wordmark, not general headlines. */
   .text-worn {
     -webkit-mask-image: url(/brand/worn-mask.png);
     mask-image: url(/brand/worn-mask.png);
@@ -608,9 +609,10 @@ body {
 
   /* Tracked-caps label — eyebrows, stat captions, meta. */
   .label-caps {
+    font-family: var(--font-label);
     font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.22em;
+    font-weight: 500;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 

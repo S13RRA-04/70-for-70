@@ -19,7 +19,7 @@ import { getCurrentEventConfig } from "@/lib/data/event-config";
 import { getEventRegistrationStats } from "@/lib/data/event-registration-stats";
 import { COMPLETED_RUCK_MISSIONS } from "@/lib/content/ruck-missions";
 import { DONATE_LINK, EVENT22_CAMPAIGN_PATH, MISSION_NAME, MOVEMENT_CAMPAIGNS, RUCK_CAMPAIGN_PATH, SITE_NAME, SITE_URL, isCurrentCampaign } from "@/lib/constants";
-import { formatCurrency, formatNumber } from "@/lib/utils";
+import { formatNumber } from "@/lib/utils";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
 
@@ -70,7 +70,6 @@ export default async function ImpactPage() {
   });
 
   const supportStats = [
-    { label: "Raised to Date", value: metrics.totalRaised === null ? null : formatCurrency(metrics.totalRaised) },
     { label: "Verified Supporters", value: metrics.supporters === null ? null : String(metrics.supporters) },
     { label: "Campaign Partners", value: metrics.campaignPartners === null ? null : String(metrics.campaignPartners) },
     { label: "Beneficiary Organizations", value: metrics.beneficiaries === null ? null : String(metrics.beneficiaries) },
@@ -134,9 +133,9 @@ export default async function ImpactPage() {
       <section className="py-16 sm:py-20">
         <Container>
           <RevealOnScroll>
-            <SectionHeading eyebrow={MISSION_NAME} title="The fundraising" />
+            <SectionHeading title="The fundraising" />
             {metrics.totalRaised !== null && metrics.fundraisingGoal !== null && (
-              <div className="mt-8 max-w-3xl">
+              <div className="mt-8">
                 <MissionProgress
                   totalRaised={metrics.totalRaised}
                   goal={metrics.fundraisingGoal}
@@ -144,7 +143,7 @@ export default async function ImpactPage() {
                 />
               </div>
             )}
-            <dl className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <dl className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
               {supportStats.map((stat) => (
                 <div key={stat.label} className="rounded-xl border border-line bg-white p-5 text-center">
                   <dd className="font-display text-3xl text-navy sm:text-4xl">{stat.value}</dd>

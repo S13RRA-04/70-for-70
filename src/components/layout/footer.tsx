@@ -14,7 +14,7 @@ export function Footer({ awarenessMonth = false }: { awarenessMonth?: boolean })
   return (
     <footer className="property-footer-shell relative overflow-hidden text-white">
       <BrandStripe onNavy variant="org" />
-      <Container className="relative grid gap-10 pb-14 pt-16 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      <Container className="relative grid gap-10 pb-14 pt-16 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         <div className="sm:col-span-2 lg:col-span-1">
           <div className="flex items-center gap-2.5">
             <Image src="/logo-white.png" alt="" aria-hidden="true" width={32} height={32} />
@@ -52,15 +52,6 @@ export function Footer({ awarenessMonth = false }: { awarenessMonth?: boolean })
             ))}
           </ul>
           <SocialLinks className="mt-4" />
-        </div>
-
-        <div>
-          <p className="label-caps text-xs text-mist">Legal</p>
-          <ul className="mt-4 space-y-2 text-[15px] text-mist">
-            <li><Link href="/transparency" className="transition-colors hover:text-white hover:underline">Transparency</Link></li>
-            <li><Link href="/terms" className="transition-colors hover:text-white hover:underline">Terms</Link></li>
-            <li><Link href="/privacy" className="transition-colors hover:text-white hover:underline">Privacy</Link></li>
-          </ul>
         </div>
       </Container>
 

@@ -4,6 +4,7 @@ import { PageHero } from "@/components/shared/page-hero";
 import { getCrisisResources, type Resource } from "@/lib/content/resources";
 import { SITE_NAME } from "@/lib/constants";
 import { pageMetadata } from "@/lib/metadata";
+import { Container } from "@/components/shared/container";
 
 export const metadata = pageMetadata({
   title: "Get Help Now: Veteran & First Responder Crisis Lines",
@@ -66,7 +67,7 @@ function CrisisGroup({
 }) {
   return (
     <section id={id} aria-labelledby={id ? `${id}-heading` : undefined} className="scroll-mt-28 border-t border-line">
-      <div className="mx-auto grid max-w-[1240px] gap-x-16 gap-y-8 px-6 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <Container className="grid gap-x-16 gap-y-8 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="flex flex-col gap-3 lg:sticky lg:top-32 lg:self-start">
           <p className="label-caps text-help">{label}</p>
           <h2 id={id ? `${id}-heading` : undefined} className="font-display text-[clamp(36px,4vw,48px)] uppercase leading-none text-navy">
@@ -79,7 +80,7 @@ function CrisisGroup({
             <CrisisResourceCard key={resource.name} resource={resource} />
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
@@ -138,7 +139,7 @@ export default function CrisisPage() {
       />
 
       <section id="emergency" aria-labelledby="emergency-heading" className="scroll-mt-28 bg-navy text-white">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-8 px-6 py-16 sm:py-20">
+        <Container className="flex flex-wrap items-center justify-between gap-8 py-16 sm:py-20">
           <div className="flex max-w-2xl flex-col gap-3">
             <p className="label-caps text-mist">Immediate emergency</p>
             <h2 id="emergency-heading" className="font-display text-[clamp(40px,5vw,64px)] uppercase leading-none">
@@ -155,11 +156,11 @@ export default function CrisisPage() {
             <Phone size={18} aria-hidden="true" />
             Call 911
           </a>
-        </div>
+        </Container>
       </section>
 
       <section className="py-10">
-        <div className="mx-auto max-w-[1240px] px-6">
+        <Container>
           <p className="max-w-3xl text-sm leading-relaxed text-muted">
             These listings are informational and not an endorsement or guarantee of service. {SITE_NAME} is not a
             medical, legal, or crisis-response provider. Program availability, hours, and contact methods may change —
@@ -169,7 +170,7 @@ export default function CrisisPage() {
             </Link>
             .
           </p>
-        </div>
+        </Container>
       </section>
     </>
   );

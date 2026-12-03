@@ -80,7 +80,7 @@ export default async function DonatePage() {
         </p>
       </PageHero>
 
-      <GivingTuesdaySpotlight giveHref="#give" />
+      <GivingTuesdaySpotlight giveHref="#give" showProgress={false} />
 
       <section id="give" className="scroll-mt-28 py-16 sm:py-20">
         <Container>

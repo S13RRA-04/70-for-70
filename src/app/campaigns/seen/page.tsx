@@ -130,7 +130,7 @@ export default async function SeenCampaignPage() {
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div className="flex flex-col gap-3.5">
               <span className={EYEBROW}>How it works</span>
-              <h2 id="how-heading" className="text-worn font-display text-[clamp(56px,7vw,100px)] uppercase leading-none">
+              <h2 id="how-heading" className="font-display text-[clamp(56px,7vw,100px)] uppercase leading-none">
                 Story. Artwork. Impact.
               </h2>
             </div>
