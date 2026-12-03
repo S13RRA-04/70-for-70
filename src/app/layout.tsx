@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Barlow_Condensed, Instrument_Serif, Public_Sans } from "next/font/google";
+import { IBM_Plex_Mono, Instrument_Serif, Public_Sans, Saira_Extra_Condensed } from "next/font/google";
 import {
   CONTACT_EMAIL,
   ORG_SUPPORTING_STATEMENT,
@@ -32,14 +32,22 @@ import "./globals.css";
  * better trade than a blank headline on a slow connection.
  */
 /**
- * Display face: Barlow Condensed ExtraBold, one weight only (like Anton
- * before it) so every `font-display` element renders the same cut no matter
- * what font-weight it asks for.
+ * Display face: Saira Extra Condensed ExtraBold, one weight only so every
+ * `font-display` element renders the same cut no matter what font-weight it
+ * asks for.
  */
-const displayFace = Barlow_Condensed({
+const displayFace = Saira_Extra_Condensed({
   variable: "--font-display-face",
   subsets: ["latin"],
   weight: "800",
+  display: "swap",
+});
+
+/** Label face: IBM Plex Mono for `label-caps` eyebrows, captions, and meta — the "field manual" voice next to the display face. */
+const labelFace = IBM_Plex_Mono({
+  variable: "--font-label-face",
+  subsets: ["latin"],
+  weight: "500",
   display: "swap",
 });
 
@@ -150,7 +158,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-property={mode}
       data-scroll-behavior="smooth"
-      className={`${displayFace.variable} ${publicSans.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${displayFace.variable} ${labelFace.variable} ${publicSans.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col text-jet">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(ORGANIZATION_JSON_LD)} />

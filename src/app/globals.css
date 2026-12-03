@@ -490,6 +490,7 @@
   --font-display: var(--font-display-face);
   --font-sans: var(--font-public-sans);
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-label: var(--font-label-face), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Brand radii: 8px controls, 12px cards. rounded-sm is the site-wide
      default (600+ call sites), so it carries the control radius. */
@@ -549,7 +550,7 @@ body {
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.005em;
   }
 
   :focus-visible {
@@ -608,9 +609,10 @@ body {
 
   /* Tracked-caps label — eyebrows, stat captions, meta. */
   .label-caps {
+    font-family: var(--font-label);
     font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.22em;
+    font-weight: 500;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 

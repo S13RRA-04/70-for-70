@@ -133,7 +133,7 @@ export default async function ImpactPage() {
       <section className="py-16 sm:py-20">
         <Container>
           <RevealOnScroll>
-            <SectionHeading eyebrow={MISSION_NAME} title="The fundraising" />
+            <SectionHeading title="The fundraising" />
             {metrics.totalRaised !== null && metrics.fundraisingGoal !== null && (
               <div className="mt-8">
                 <MissionProgress

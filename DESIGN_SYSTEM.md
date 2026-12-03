@@ -15,11 +15,13 @@ recreate hostname checks or private color systems.
   `globals.css`; `bronze` is context-aware (steel/olive on paper, gold
   inside dark bands). The full ring set appears together only in
   `BrandStripe`.
-- Typography: Public Sans for body copy, Barlow Condensed ExtraBold (single
-  weight) for display copy. Use `text-display`, `text-section`,
+- Typography ("Field Manual"): Public Sans for body copy, Saira Extra
+  Condensed ExtraBold (single weight) for display copy, IBM Plex Mono for
+  `label-caps` eyebrows, captions, and meta. Use `text-display`, `text-section`,
   `text-subsection`, and the hero steps (`text-hero-lg` is the page-H1 size
   for `PageHero` and `SectionHeading as="h1"`) — no arbitrary `text-[clamp…]`
-  headline sizes. `label-caps` for tracked eyebrows; `text-outline` for the
+  headline sizes. `label-caps` (mono, tracked) for eyebrows — don't hand-roll
+  `uppercase tracking-[…]` labels; `text-outline` for the
   homepage's outlined hero line. `text-worn` is reserved for the SEEN wordmark.
 - Layout width: `Container` everywhere, including heroes and full-bleed bands,
   so every section's left edge lines up with the header logo.
