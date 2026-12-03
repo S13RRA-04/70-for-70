@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Backpack, Bike, Footprints, Music, Palette, type LucideIcon } from "lucide-react";
+import { Backpack, Bike, Footprints, Mic, Music, Palette, type LucideIcon } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { PageHero } from "@/components/shared/page-hero";
 import { PillarNextSteps } from "@/components/shared/pillar-next-steps";
@@ -39,8 +39,8 @@ import type { MovementCampaign } from "@/types/organization";
 export async function generateMetadata(): Promise<Metadata> {
   const { fundraisingGoal } = await getMissionMetrics();
   return pageMetadata({
-    title: "Campaigns: Ruck, Tri, Live, SEEN & 22 For the 22",
-    description: `Five campaigns, one goal: Tri, Ruck, Live, SEEN, and 22 For the 22 all raise money toward ${SITE_NAME}'s shared ${formatCurrency(fundraisingGoal ?? FUNDRAISING_GOAL)} goal for veterans and first responders.`,
+    title: "Campaigns: Tri, Ruck, Live, SEEN & Voices For The 22",
+    description: `Tri, Ruck, Live, and SEEN raise money toward ${SITE_NAME}'s shared ${formatCurrency(fundraisingGoal ?? FUNDRAISING_GOAL)} goal for veterans and first responders; Voices For The 22 carries messages of support to them and their families.`,
     canonical: "/campaigns",
   });
 }
@@ -52,7 +52,8 @@ const BREADCRUMB_JSON_LD = breadcrumbJsonLd([
 
 /** Gateway-length copy per campaign; the full descriptions live on each campaign's own page. */
 const GATEWAY: Record<string, { icon: LucideIcon; pitch: string; cta: string }> = {
-  "22": { icon: Footprints, pitch: "22 sessions of 22 minutes of movement, at your own pace, across one 22-hour window.", cta: "Take part" },
+  "22": { icon: Footprints, pitch: "806 minutes of movement across 28 sessions, completed in one 22-hour window.", cta: "See the results" },
+  voices: { icon: Mic, pitch: "Messages of support from public figures to veterans, first responders, and their families.", cta: "Watch the messages" },
   ruck: { icon: Backpack, pitch: "Rucking missions that carry For The 22 mile by mile.", cta: "See the missions" },
   tri: { icon: Bike, pitch: "IRONMAN 70.3 Chattanooga — the race that started The $70K Mission.", cta: "Follow the race" },
   live: { icon: Music, pitch: "A benefit concert series bringing artists, veterans, first responders, and supporters together.", cta: "See the series" },
@@ -86,16 +87,23 @@ function statusPill(campaign: MovementCampaign): { label: string; filled: boolea
   return { label: CAMPAIGN_STATUS_LABELS[campaign.status], filled: false };
 }
 
-/** Joinable soonest first, then other active campaigns, then ones still in development. */
+/** Joinable soonest first, then other active campaigns, then ones still in development, then completed ones (results). */
 function gatewayOrder(campaigns: (MovementCampaign & { url: string })[]) {
   const upcoming = (c: MovementCampaign) => (c.startDate && daysUntil(c.startDate) >= 0 ? daysUntil(c.startDate) : Infinity);
-  const developing = (c: MovementCampaign) => (c.status === "in-development" ? 1 : 0);
-  return [...campaigns].sort((a, b) => developing(a) - developing(b) || upcoming(a) - upcoming(b));
+  const stage = (c: MovementCampaign) => (c.status === "complete" ? 2 : c.status === "in-development" ? 1 : 0);
+  return [...campaigns].sort((a, b) => stage(a) - stage(b) || upcoming(a) - upcoming(b));
 }
+
+/** Current campaigns plus completed ones that still have a page to show results on. */
+const isGatewayCampaign = (c: MovementCampaign): c is MovementCampaign & { url: string } =>
+  c.slug in GATEWAY && (isCurrentCampaign(c) || (c.status === "complete" && Boolean(c.url)));
+
+/** A completed campaign's tile links to its results, not its sign-up. */
+const tileHref = (c: MovementCampaign & { url: string }) => (c.status === "complete" && c.slug === "22" ? `${c.url}#results` : c.url);
 
 export default async function CampaignsPage() {
   const metrics = await getMissionMetrics();
-  const campaigns = gatewayOrder(MOVEMENT_CAMPAIGNS.filter(isCurrentCampaign).filter((c) => c.slug in GATEWAY));
+  const campaigns = gatewayOrder(MOVEMENT_CAMPAIGNS.filter(isGatewayCampaign));
   const journalEntries = getLatestCampaignJournalEntries(3);
   const raised = metrics.totalRaised;
   const goal = metrics.fundraisingGoal ?? FUNDRAISING_GOAL;
@@ -107,7 +115,7 @@ export default async function CampaignsPage() {
       <PageHero
         pillar="mobilization"
         title="Pick your campaign"
-        description="Ruck it, race it, move it, hear it, or see it. Every campaign feeds one shared goal for organizations serving veterans, first responders, and their families."
+        description="Ruck it, race it, hear it, or see it. Every fundraising campaign feeds one shared goal for organizations serving veterans, first responders, and their families."
         aside={
           <Image
             src="/brand/movement-creates-momentum.webp"
@@ -238,7 +246,8 @@ function CampaignTile({ campaign, featured }: { campaign: MovementCampaign & { u
     .filter(Boolean)
     .join(" · ");
   // Campaign sites on other hosts are absolute URLs: a plain <a>, never a relative <Link> (see AGENTS.md).
-  const sameSite = campaign.url.startsWith("/");
+  const href = tileHref(campaign);
+  const sameSite = href.startsWith("/");
   const ctaClass = cn(
     "action-control mt-auto inline-flex min-h-[50px] items-center justify-center self-start px-6 font-bold",
     featured ? "bg-olive text-white hover:bg-olive-dark" : "border-2 border-navy text-navy hover:bg-navy hover:text-white",
@@ -280,9 +289,9 @@ function CampaignTile({ campaign, featured }: { campaign: MovementCampaign & { u
       </div>
       <p className={cn("leading-relaxed text-copy", featured ? "max-w-xl text-lg" : "text-base")}>{gateway.pitch}</p>
       {sameSite ? (
-        <Link href={campaign.url} className={ctaClass}>{cta}</Link>
+        <Link href={href} className={ctaClass}>{cta}</Link>
       ) : (
-        <a href={campaign.url} className={ctaClass}>{cta}</a>
+        <a href={href} className={ctaClass}>{cta}</a>
       )}
     </li>
   );

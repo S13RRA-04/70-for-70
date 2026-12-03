@@ -238,16 +238,35 @@ export const MOVEMENT_CAMPAIGNS: readonly MovementCampaign[] = [
     name: EVENT22_CAMPAIGN_NAME,
     slug: "22",
     type: "Movement Challenge",
-    status: "upcoming",
+    status: "complete",
     description:
-      "22 sessions of 22 minutes of movement, completed at your own pace across a 22-hour event window — raising public awareness of the veteran and first responder mental health crisis, and contributing to The $70K Mission.",
+      "22 sessions of 22 minutes of movement, completed at your own pace across a 22-hour event window on November 21–22, 2026 — 806 minutes of movement across 28 sessions, raising public awareness of the veteran and first responder mental health crisis and contributing to The $70K Mission.",
     url: EVENT22_CAMPAIGN_URL,
     startDate: "2026-11-21",
     endDate: "2026-11-22",
     parentMission: MISSION_NAME,
     beneficiaries: ["Mighty Oaks Foundation", "Veterans and Athletes United"],
   },
+  {
+    // Ongoing, and deliberately NOT a fundraiser: no parentMission or
+    // beneficiaries, so it stays off /70k and /impact's "raising for the
+    // mission" lists. Speakers send messages of support; they don't endorse
+    // or fundraise for For The 22 (see src/lib/content/voices.ts).
+    id: "voices-for-the-22",
+    name: "Voices For The 22",
+    slug: "voices",
+    type: "Message Series",
+    status: "active",
+    description:
+      "Messages of support from public figures to veterans, first responders, and their families — because your life matters.",
+    url: "/voices",
+  },
 ];
+
+/** A current campaign that raises money for a parent mission — what /70k and /impact list as feeding the total. */
+export function isFundraisingCampaign(campaign: MovementCampaign): campaign is MovementCampaign & { url: string; parentMission: string } {
+  return isCurrentCampaign(campaign) && Boolean(campaign.parentMission);
+}
 
 export const CAMPAIGN_STATUS_LABELS: Record<CampaignStatus, string> = {
   planned: "Planned",

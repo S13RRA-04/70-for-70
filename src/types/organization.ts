@@ -17,7 +17,8 @@ export interface MovementCampaign {
   startDate?: string;
   endDate?: string;
   location?: string;
-  parentMission: string;
+  /** The fundraising mission this campaign raises money for. Omit for a campaign that raises no money (e.g. Voices For The 22). */
+  parentMission?: string;
   beneficiaries?: readonly string[];
   image?: string;
 }

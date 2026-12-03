@@ -22,7 +22,7 @@ import {
   MISSION_SUPPORTING_LINE,
   MOVEMENT_CAMPAIGNS,
   SITE_URL,
-  isCurrentCampaign,
+  isFundraisingCampaign,
 } from "@/lib/constants";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
@@ -53,7 +53,7 @@ export default async function Mission70kPage() {
     getPartners(),
   ]);
   const allocationBreakdown = await getAllocationBreakdown(campaign);
-  const participatingCampaigns = MOVEMENT_CAMPAIGNS.filter(isCurrentCampaign);
+  const participatingCampaigns = MOVEMENT_CAMPAIGNS.filter(isFundraisingCampaign);
 
   return (
     <>

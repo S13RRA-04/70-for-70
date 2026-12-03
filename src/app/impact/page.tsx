@@ -18,7 +18,7 @@ import { getVoiceGallery } from "@/lib/data/voices";
 import { getCurrentEventConfig } from "@/lib/data/event-config";
 import { getEventRegistrationStats } from "@/lib/data/event-registration-stats";
 import { COMPLETED_RUCK_MISSIONS } from "@/lib/content/ruck-missions";
-import { DONATE_LINK, EVENT22_CAMPAIGN_PATH, MISSION_NAME, MOVEMENT_CAMPAIGNS, RUCK_CAMPAIGN_PATH, SITE_NAME, SITE_URL, isCurrentCampaign } from "@/lib/constants";
+import { DONATE_LINK, EVENT22_CAMPAIGN_PATH, MISSION_NAME, MOVEMENT_CAMPAIGNS, RUCK_CAMPAIGN_PATH, SITE_NAME, SITE_URL, isFundraisingCampaign } from "@/lib/constants";
 import { formatCurrency, formatNumber } from "@/lib/utils";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
@@ -62,7 +62,7 @@ export default async function ImpactPage() {
   const allocationByOrg = new Map(
     allocationBreakdown?.byOrganization.map((entry) => [entry.organization, entry.amount]) ?? [],
   );
-  const fundraisers = MOVEMENT_CAMPAIGNS.filter(isCurrentCampaign);
+  const fundraisers = MOVEMENT_CAMPAIGNS.filter(isFundraisingCampaign);
 
   const lastUpdated = new Date(metrics.lastUpdated).toLocaleDateString("en-US", {
     month: "long",
