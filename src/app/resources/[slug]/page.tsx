@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/shared/container";
@@ -8,6 +9,8 @@ import { CTASection } from "@/components/shared/cta-section";
 import { BackToResults } from "@/components/resources/back-to-results";
 import { DirectoryCard } from "@/components/resources/directory-card";
 import { ResourceFeedbackForm } from "@/components/resources/resource-support-forms";
+import { VowVettedExplainer } from "@/components/resources/vow-vetted-explainer";
+import { VOW, vowOrganizationUrl } from "@/lib/content/veteran-ops-watch";
 import { US_STATES_GRID, type USStateGridEntry } from "@/lib/content/us-states";
 import type { Resource } from "@/lib/content/resources";
 import { getPublishedDirectoryItems, getPublishedResourcePage } from "@/lib/data/resource-directory";
@@ -100,6 +103,7 @@ function StateResourcesView({ state, items }: { state: USStateGridEntry; items: 
           <ul className="mt-8 grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-4">
             {nationwide.map((item) => <DirectoryCard key={item.id} resource={item} />)}
           </ul>
+          {[...local, ...nationwide].some((item) => item.vowVetted) && <VowVettedExplainer className="mt-10" />}
         </Container>
       </section>
 
@@ -144,6 +148,7 @@ function ResourceDetailView({ resource, item, related }: { resource: Resource; i
   const canonicalUrl = `${SITE_URL}/resources/${item.id}`;
   const needLabel = NEED_BY_ID[item.needs[0]].label;
   const notes = accessNotes(resource);
+  const vowUrl = vowOrganizationUrl(item.id);
   const tel = resource.phone?.replace(/[^\d+]/g, "");
   const sms = resource.text?.replace(/[^\d+]/g, "");
 
@@ -196,6 +201,12 @@ function ResourceDetailView({ resource, item, related }: { resource: Resource; i
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-bold uppercase tracking-[0.1em] text-impact">{needLabel}</span>
                 {item.orgType && <span className="rounded-[3px] bg-[#eef0f4] px-2 py-0.5 text-xs font-semibold text-steel">{item.orgType}</span>}
+                {item.vowVetted && (
+                  <a href={`#${VOW.explainerId}`} className="inline-flex items-center gap-2 rounded-full border border-line py-0.5 pl-0.5 pr-3 text-xs font-semibold text-navy hover:border-navy">
+                    <Image src={VOW.logoSrc} alt="" width={28} height={28} className="h-7 w-7 rounded-full" />
+                    Vetted by {VOW.name}
+                  </a>
+                )}
               </div>
               <h1 className="font-display text-[clamp(36px,5vw,56px)] uppercase leading-[1.05] text-navy">{resource.name}</h1>
               <p className="max-w-[720px] text-lg">{resource.description}</p>
@@ -268,6 +279,11 @@ function ResourceDetailView({ resource, item, related }: { resource: Resource; i
                 .{" "}
                 <Link href="/standards" className="text-help underline underline-offset-2 hover:text-help-dark">How we review</Link>
               </span>
+              {vowUrl && (
+                <a href={vowUrl} target="_blank" rel="noopener noreferrer" className="text-help underline underline-offset-2 hover:text-help-dark">
+                  See it on {VOW.name}<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              )}
               <a href="#report" className="text-help underline underline-offset-2 hover:text-help-dark">Report outdated info</a>
             </div>
           </aside>
@@ -291,6 +307,8 @@ function ResourceDetailView({ resource, item, related }: { resource: Resource; i
             </div>
           </section>
         )}
+
+        {item.vowVetted && <VowVettedExplainer className="mt-6" />}
 
         <section id="report" aria-labelledby="report-h" className="mt-6 scroll-mt-24 rounded-xl border border-line bg-white p-6 sm:p-8">
           <h2 id="report-h" className="font-display text-2xl uppercase text-navy">Report outdated info or share feedback</h2>

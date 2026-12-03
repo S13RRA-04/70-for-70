@@ -47,6 +47,8 @@ export interface DirectoryResource {
   state?: string;
   /** Lowercased search text (name, summary, coverage) — synonyms are added client-side from the taxonomy. */
   searchText: string;
+  /** Personally vetted by Veteran Ops Watch's founder — see `src/lib/content/veteran-ops-watch.ts`. Omitted when false. */
+  vowVetted?: true;
 }
 
 /** Hand-authored synonyms per need. Situation phrases from NEED_PATHWAYS are merged in below via PATHWAY_TO_NEED. */

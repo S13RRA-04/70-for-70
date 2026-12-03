@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { VOW } from "@/lib/content/veteran-ops-watch";
 import { audienceText, NEED_BY_ID, type DirectoryResource } from "@/lib/resources/directory";
 
 /**
@@ -25,6 +27,16 @@ export function DirectoryCard({ resource, as: Tag = "li" }: { resource: Director
         )}
       </div>
       <h3 className="text-[19px] font-bold leading-tight text-navy">{resource.name}</h3>
+      {resource.vowVetted && (
+        <a
+          href={`#${VOW.explainerId}`}
+          className="inline-flex w-fit items-center gap-2 rounded-full border border-line py-0.5 pl-0.5 pr-3 text-xs font-semibold text-navy hover:border-navy"
+        >
+          <Image src={VOW.logoSrc} alt="" width={28} height={28} className="h-7 w-7 rounded-full" />
+          Vetted by {VOW.name}
+          <span className="sr-only"> — what this badge means</span>
+        </a>
+      )}
       <p className="text-[15px] text-copy">{resource.summary}</p>
       <dl className="grid grid-cols-[64px_1fr] gap-x-2 gap-y-1.5 text-sm">
         {facts.map(([label, value]) =>

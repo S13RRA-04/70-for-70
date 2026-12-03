@@ -4,6 +4,7 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { slugifyResourceName, type Resource } from "@/lib/content/resources";
 import { getRelatedResources, getResource, getResources, RESOURCE_DIRECTORY_CACHE_TAG } from "@/lib/data/resources";
+import { isVowVetted } from "@/lib/content/veteran-ops-watch";
 import { FLAGSHIP_RESOURCE_NAMES } from "@/lib/resources/flagships";
 import { classifyOrganization, organizationTypeLabel } from "@/lib/resources/organization-type";
 import {
@@ -204,6 +205,7 @@ export function toDirectoryResource(resource: Resource, rank: number): Directory
     rank,
     state: resource.state,
     searchText: `${resource.name} ${resource.description} ${coverage} ${resource.audienceTags.join(" ")}`.toLowerCase(),
+    ...(isVowVetted(slugifyResourceName(resource.name)) && { vowVetted: true as const }),
   };
 }
 

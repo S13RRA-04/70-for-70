@@ -5,6 +5,7 @@ import { PillarNextSteps } from "@/components/shared/pillar-next-steps";
 import { MobileActionBar } from "@/components/shared/mobile-action-bar";
 import { ResourceDirectory } from "@/components/resources/resource-directory";
 import { AskForThe22Form, ResourceFeedbackForm } from "@/components/resources/resource-support-forms";
+import { VowVettedExplainer } from "@/components/resources/vow-vetted-explainer";
 import { CONTACT_EMAIL } from "@/lib/constants";
 import { pageMetadata } from "@/lib/metadata";
 import { getPublishedDirectoryItems } from "@/lib/data/resource-directory";
@@ -32,6 +33,7 @@ export default async function ResourcesPage() {
           <Suspense fallback={null}>
             <ResourceDirectory resources={items} />
           </Suspense>
+          {items.some((item) => item.vowVetted) && <VowVettedExplainer className="mt-10" />}
         </Container>
       </section>
 
