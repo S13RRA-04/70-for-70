@@ -30,10 +30,10 @@ export default async function ResourcesPage() {
 
       <section className="pb-4 pt-2">
         <Container>
+          {items.some((item) => item.vowVetted) && <VowVettedExplainer className="mb-8" />}
           <Suspense fallback={null}>
             <ResourceDirectory resources={items} />
           </Suspense>
-          {items.some((item) => item.vowVetted) && <VowVettedExplainer className="mt-10" />}
         </Container>
       </section>
 
