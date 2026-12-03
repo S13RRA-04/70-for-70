@@ -36,7 +36,7 @@ export function SectionHeading({
         className={cn(
           "text-balance font-display uppercase",
           // A page's H1 gets the hero scale + worn print; section titles stay on the section step.
-          Heading === "h1" ? "text-worn text-[clamp(44px,6vw,84px)] leading-[0.95]" : "text-section leading-none",
+          Heading === "h1" ? "text-hero-lg leading-[0.95]" : "text-section leading-none",
           isDark ? "text-white" : "text-navy",
         )}
       >

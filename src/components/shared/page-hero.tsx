@@ -1,9 +1,10 @@
 import { cn } from "@/lib/utils";
+import { Container } from "@/components/shared/container";
 import { PILLAR_TEXT, getOrgPillar, pillarEyebrow, type Pillar } from "@/lib/pillars";
 
 /**
  * Inner-page opener for org pages — the homepage's section-header treatment
- * scaled up to a page H1: tracked pillar eyebrow, worn Anton headline in
+ * scaled up to a page H1: tracked pillar eyebrow, display headline in
  * navy, calm body intro, optional actions/aside. Sits on the paper grain
  * (no fill) with the brush-stroke edge art on wide screens only.
  */
@@ -15,7 +16,6 @@ export function PageHero({
   children,
   aside,
   narrow = false,
-  wide = false,
   id,
   className,
 }: {
@@ -30,8 +30,6 @@ export function PageHero({
   aside?: React.ReactNode;
   /** Constrain to a reading width — for single-column pages like /crisis. */
   narrow?: boolean;
-  /** Match a full-width page body (e.g. the /resources directory) instead of the 1240px reading width. */
-  wide?: boolean;
   /** Anchor id for in-page links (e.g. /about#founders-story). */
   id?: string;
   className?: string;
@@ -50,16 +48,17 @@ export function PageHero({
         aria-hidden="true"
         className="pointer-events-none absolute right-0 top-0 hidden h-full w-auto max-w-[14vw] object-cover object-left opacity-70 lg:block"
       />
-      <div
+      {/* Same Container as the header and every section below, so the H1 lines up with the logo and the page body. */}
+      <Container
         className={cn(
-          "relative mx-auto grid items-center gap-x-16 gap-y-10 px-6 pb-14 pt-16 sm:pb-20 sm:pt-24",
-          narrow ? "max-w-3xl" : wide ? "max-w-[min(96vw,2400px)] sm:px-6 lg:px-8" : "max-w-[1240px]",
+          "relative grid items-center gap-x-16 gap-y-10 pb-14 pt-16 sm:pb-20 sm:pt-24",
+          narrow && "max-w-3xl",
           aside ? "lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:pr-[11vw] xl:pr-[9vw]" : "lg:pr-[12vw] xl:pr-[10vw]",
         )}
       >
         <div className="flex min-w-0 flex-col gap-5">
           {label && <p className={cn("label-caps", PILLAR_TEXT[pillar])}>{label}</p>}
-          <h1 className="text-worn text-balance font-display text-[clamp(48px,6.4vw,92px)] uppercase leading-[0.95] text-navy">
+          <h1 className="text-balance font-display text-hero-lg uppercase leading-[0.95] text-navy">
             {title}
           </h1>
           {description && (
@@ -68,7 +67,7 @@ export function PageHero({
           {children && <div className="mt-2">{children}</div>}
         </div>
         {aside && <div className="min-w-0">{aside}</div>}
-      </div>
+      </Container>
     </section>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Anton, Instrument_Serif, Public_Sans } from "next/font/google";
+import { Barlow_Condensed, Instrument_Serif, Public_Sans } from "next/font/google";
 import {
   CONTACT_EMAIL,
   ORG_SUPPORTING_STATEMENT,
@@ -31,10 +31,15 @@ import "./globals.css";
  * display font is pending (FOIT). The brief flash of a fallback font is a
  * better trade than a blank headline on a slow connection.
  */
-const anton = Anton({
-  variable: "--font-anton",
+/**
+ * Display face: Barlow Condensed ExtraBold, one weight only (like Anton
+ * before it) so every `font-display` element renders the same cut no matter
+ * what font-weight it asks for.
+ */
+const displayFace = Barlow_Condensed({
+  variable: "--font-display-face",
   subsets: ["latin"],
-  weight: "400",
+  weight: "800",
   display: "swap",
 });
 
@@ -145,7 +150,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-property={mode}
       data-scroll-behavior="smooth"
-      className={`${anton.variable} ${publicSans.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${displayFace.variable} ${publicSans.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col text-jet">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(ORGANIZATION_JSON_LD)} />

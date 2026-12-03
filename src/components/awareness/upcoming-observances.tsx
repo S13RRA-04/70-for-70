@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AWARENESS_CALENDAR, getNextOccurrence, getUpcomingEntries } from "@/lib/content/awareness-calendar";
+import { Container } from "@/components/shared/container";
 
 /**
  * The next few awareness observances with a link to the full calendar.
@@ -12,7 +13,7 @@ export function UpcomingObservances({ limit = 3 }: { limit?: number }) {
 
   return (
     <section aria-labelledby="observances-heading" className="border-t border-line">
-      <div className="mx-auto flex max-w-[1240px] flex-wrap items-start gap-x-[72px] gap-y-8 px-6 py-16 sm:py-20">
+      <Container className="flex flex-wrap items-start gap-x-[72px] gap-y-8 py-16 sm:py-20">
         <div className="flex flex-[1_1_320px] flex-col gap-3">
           <span className="label-caps text-olive">Awareness calendar</span>
           <h2 id="observances-heading" className="font-display text-5xl uppercase leading-none text-navy">
@@ -46,7 +47,7 @@ export function UpcomingObservances({ limit = 3 }: { limit?: number }) {
             );
           })}
         </ol>
-      </div>
+      </Container>
     </section>
   );
 }

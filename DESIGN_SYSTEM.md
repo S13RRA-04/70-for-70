@@ -15,10 +15,14 @@ recreate hostname checks or private color systems.
   `globals.css`; `bronze` is context-aware (steel/olive on paper, gold
   inside dark bands). The full ring set appears together only in
   `BrandStripe`.
-- Typography: Public Sans for body copy, Anton (single weight) for display
-  copy. Use `text-display`, `text-section`, `text-subsection`, and the
-  hero steps; `label-caps` for tracked eyebrows; `text-outline` and
-  `text-worn` for the outlined/worn hero treatments.
+- Typography: Public Sans for body copy, Barlow Condensed ExtraBold (single
+  weight) for display copy. Use `text-display`, `text-section`,
+  `text-subsection`, and the hero steps (`text-hero-lg` is the page-H1 size
+  for `PageHero` and `SectionHeading as="h1"`) — no arbitrary `text-[clamp…]`
+  headline sizes. `label-caps` for tracked eyebrows; `text-outline` for the
+  homepage's outlined hero line. `text-worn` is reserved for the SEEN wordmark.
+- Layout width: `Container` everywhere, including heroes and full-bleed bands,
+  so every section's left edge lines up with the header logo.
 - Radii: 8px controls (`rounded-sm`), 12px cards (`rounded-xl`, `ui-card`).
 - Spacing: use `section`, `section-tight`, and `stack` spacing tokens for major
   vertical rhythm. Small component spacing continues to use Tailwind's base
@@ -33,14 +37,14 @@ recreate hostname checks or private color systems.
 - Buttons: `CTAButton` owns primary, secondary, and ghost actions.
 - Cards: `Card` owns structural surfaces. Feature components provide content,
   not new border/radius/shadow systems.
-- Page openers: `PageHero` for org pages — pillar eyebrow, worn Anton H1,
+- Page openers: `PageHero` for org pages — pillar eyebrow, display H1,
   intro, optional actions/aside. Pick the page's pillar: `connection` (help
   blue: resources, crisis, standards), `mobilization` (olive: campaigns,
   network, awareness, store), `impact` (green: impact, $70K, transparency), or
   `neutral` (steel: about, mission, press, legal). Campaign subpages use
   `CampaignPageHero` (navy band) with `SectionHeading as="h1"`.
 - Headings: `SectionHeading` owns page-section title hierarchy; `as="h1"`
-  renders at hero scale with the worn texture.
+  renders at hero scale.
 - Closing bands: `CTASection` — navy ("dark") or white with brush edge ("light").
 - Metrics: `MetricGrid` + `StatCard`; campaign fundraising uses
   `MissionProgress`/`CampaignProgress`.

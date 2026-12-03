@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ORG_PILLARS, PILLAR_BORDER, PILLAR_TEXT, pillarEyebrow, type MissionPillar } from "@/lib/pillars";
 import { cn } from "@/lib/utils";
+import { Container } from "@/components/shared/container";
 
 /**
  * Closing strip on each pillar hub (/resources, /campaigns, /impact): links
@@ -12,7 +13,7 @@ export function PillarNextSteps({ current }: { current: MissionPillar }) {
 
   return (
     <nav aria-label="Other parts of the mission" className="border-t border-line">
-      <div className="mx-auto grid max-w-[1240px] gap-5 px-6 py-14 sm:py-16 md:grid-cols-2">
+      <Container className="grid gap-5 py-14 sm:py-16 md:grid-cols-2">
         {others.map((pillar) => (
           <Link
             key={pillar.id}
@@ -28,7 +29,7 @@ export function PillarNextSteps({ current }: { current: MissionPillar }) {
             <span className="mt-1 font-bold text-navy">{pillar.hub.label} →</span>
           </Link>
         ))}
-      </div>
+      </Container>
     </nav>
   );
 }

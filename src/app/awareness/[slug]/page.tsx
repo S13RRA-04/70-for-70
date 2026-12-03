@@ -98,7 +98,7 @@ export default async function AwarenessEntryPage({
           </p>
 
           <h1
-            className={`text-worn mt-3 text-balance font-display text-[clamp(44px,6vw,80px)] uppercase leading-[0.95] ${isRemembrance ? "text-white" : "text-navy"}`}
+            className={`mt-3 text-balance font-display text-hero-lg uppercase leading-[0.95] ${isRemembrance ? "text-white" : "text-navy"}`}
           >
             {entry.name}
           </h1>

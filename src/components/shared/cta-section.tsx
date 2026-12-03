@@ -46,7 +46,7 @@ export function CTASection({
         {eyebrow && <p className={cn("label-caps", dark ? "text-mist" : "text-steel")}>{eyebrow}</p>}
         <h2
           className={cn(
-            "text-worn text-balance font-display text-[clamp(40px,5vw,64px)] uppercase leading-none",
+            "text-balance font-display text-display uppercase leading-none",
             !dark && "text-navy",
           )}
         >

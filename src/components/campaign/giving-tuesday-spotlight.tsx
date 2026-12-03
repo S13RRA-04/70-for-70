@@ -5,6 +5,7 @@ import { getCampaign } from "@/lib/data/campaign";
 import { getPartners } from "@/lib/data/partners";
 import { formatGivingTuesdayDate, getGivingTuesdayPhase } from "@/lib/giving-tuesday";
 import { MISSION_NAME } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 function listNames(names: string[]): string {
   if (names.length <= 1) return names[0] ?? "";
@@ -20,7 +21,14 @@ function listNames(names: string[]): string {
  * at a donation platform, because those cards carry each organization's
  * tracking-note instructions.
  */
-export async function GivingTuesdaySpotlight({ giveHref = "/donate#give" }: { giveHref?: string }) {
+export async function GivingTuesdaySpotlight({
+  giveHref = "/donate#give",
+  showProgress = true,
+}: {
+  giveHref?: string;
+  /** Off where the page already shows MissionProgress right above (e.g. /donate's hero). */
+  showProgress?: boolean;
+}) {
   const state = getGivingTuesdayPhase();
   if (!state) return null;
 
@@ -49,7 +57,7 @@ export async function GivingTuesdaySpotlight({ giveHref = "/donate#give" }: { gi
       // Navy, not the auction spotlight's jet: on the homepage the two bands sit back to back.
       className="scroll-mt-28 border-b border-line bg-navy py-14 text-white sm:py-16"
     >
-      <Container className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+      <Container className={cn("grid items-center gap-10", showProgress && "lg:grid-cols-[1.2fr_1fr]")}>
         <div>
           <p className="label-caps text-xs text-bronze-light">
             GivingTuesday · {dateLabel}
@@ -68,9 +76,11 @@ export async function GivingTuesdaySpotlight({ giveHref = "/donate#give" }: { gi
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-white/5 p-6">
-          <MissionProgress totalRaised={campaign.amount_raised} goal={campaign.fundraising_goal} tone="dark" />
-        </div>
+        {showProgress && (
+          <div className="rounded-xl border border-white/10 bg-white/5 p-6">
+            <MissionProgress totalRaised={campaign.amount_raised} goal={campaign.fundraising_goal} tone="dark" />
+          </div>
+        )}
       </Container>
     </section>
   );
