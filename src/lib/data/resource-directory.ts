@@ -1,8 +1,11 @@
 import "server-only";
 
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { slugifyResourceName, type Resource } from "@/lib/content/resources";
-import { getResources } from "@/lib/data/resources";
+import { getRelatedResources, getResource, getResources, RESOURCE_DIRECTORY_CACHE_TAG } from "@/lib/data/resources";
 import { FLAGSHIP_RESOURCE_NAMES } from "@/lib/resources/flagships";
+import { classifyOrganization, organizationTypeLabel } from "@/lib/resources/organization-type";
 import {
   AUDIENCE_IDS,
   AUDIENCE_TAG_MAP,
@@ -89,9 +92,8 @@ function hostOf(url: string): string {
 export function orgTypeLabel(resource: Resource): OrgTypeLabel | undefined {
   const host = hostOf(resource.url);
   if (host === "va.gov" || host.endsWith(".va.gov") || /^VA\b/.test(resource.name)) return "VA";
-  if (resource.organizationType === "government" || host.endsWith(".gov") || host.endsWith(".mil")) return "Government";
-  if (resource.organizationType === "nonprofit") return "Nonprofit";
-  return undefined;
+  const type = classifyOrganization(resource);
+  return type ? organizationTypeLabel(type) as OrgTypeLabel : undefined;
 }
 
 export function resourceNeeds(resource: Resource): NeedId[] {
@@ -184,7 +186,7 @@ function rankTier(resource: Resource): number {
   return 5;
 }
 
-function toDirectoryResource(resource: Resource, rank: number): DirectoryResource {
+export function toDirectoryResource(resource: Resource, rank: number): DirectoryResource {
   const summary = shortSummary(resource.description);
   const coverage = coverageLabel(resource);
   return {
@@ -205,7 +207,7 @@ function toDirectoryResource(resource: Resource, rank: number): DirectoryResourc
   };
 }
 
-function rankOrder(resources: Resource[]): Resource[] {
+export function rankOrder(resources: Resource[]): Resource[] {
   return resources
     .map((resource) => ({
       resource,
@@ -235,3 +237,36 @@ export async function getPublishedDirectory(): Promise<PublishedDirectory> {
   });
   return { resources: published, items: published.map((resource, index) => toDirectoryResource(resource, index + 1)) };
 }
+
+const getCachedPublishedDirectoryItems = unstable_cache(
+  async (): Promise<DirectoryResource[]> => (await getPublishedDirectory()).items,
+  ["published-resource-directory-items"],
+  { revalidate: 300, tags: [RESOURCE_DIRECTORY_CACHE_TAG] },
+);
+
+export async function getPublishedDirectoryItems(): Promise<DirectoryResource[]> {
+  return getCachedPublishedDirectoryItems();
+}
+
+export interface PublishedResourcePage {
+  resource: Resource;
+  item: DirectoryResource;
+  related: DirectoryResource[];
+}
+
+export const getPublishedResourcePage = cache(async (slug: string): Promise<PublishedResourcePage | null> => {
+  const resource = await getResource(slug);
+  if (!resource || !isPublished(resource)) return null;
+
+  const item = toDirectoryResource(resource, 1);
+  const primaryCategory = resource.needCategoryIds[0];
+  const relatedResources = primaryCategory ? await getRelatedResources(primaryCategory, resource.state) : [];
+  const related = rankOrder(relatedResources.filter(isPublished))
+    .map((candidate, index) => toDirectoryResource(candidate, index + 1))
+    .filter((candidate) => candidate.id !== item.id && candidate.needs[0] === item.needs[0])
+    .filter((candidate) => !item.audiences.length || candidate.audiences.some((audience) => item.audiences.includes(audience)))
+    .filter((candidate) => !candidate.state || candidate.state === item.state)
+    .slice(0, 3);
+
+  return { resource, item, related };
+});

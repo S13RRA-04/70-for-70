@@ -4827,7 +4827,7 @@ export const RESOURCES: Resource[] = [
   {
     // TODO(verify): confirm current regional office locations and hours.
     name: "Work for Warriors North Carolina",
-    url: "https://ng.nc.gov/services-support/work-for-warriors-north-carolina",
+    url: "https://ng.nc.gov/services-support/work-warriors-north-carolina",
     description:
       "A North Carolina National Guard program providing free employment assistance to service members, veterans, and their spouses. Services include resume preparation, career counseling, and interview preparation through regional offices.",
     needCategoryIds: ["career-education"],
@@ -5852,7 +5852,7 @@ export const RESOURCES: Resource[] = [
   },
   {
     name: "Project MEND — Veterans Program",
-    url: "https://www.projectmend.org/veterans",
+    url: "https://www.projectmend.org/services/",
     description:
       "San Antonio nonprofit providing Texas veterans, surviving spouses and dependents with free refurbished medical equipment and assistive devices — wheelchairs, power chairs, hospital beds, Hoyer lifts, walkers, scooters and more — with no VA disability-rating requirement (program supported by a Texas Veterans Commission Fund for Veterans' Assistance grant).",
     needCategoryIds: ["equipment-grants"],
@@ -7252,7 +7252,7 @@ export const RESOURCES: Resource[] = [
   },
   {
     name: "Center for Arkansas Legal Services — Veterans Legal Assistance Program",
-    url: "https://www.arkansaslegal.org/veterans-legal-assistance",
+    url: "https://arkansaslegal.org/get-help/",
     description: "A nonprofit law firm providing free civil legal help to low-income Arkansas veterans through its Veterans Legal Assistance Program. Staff and pro bono attorneys assist with VA benefit denials, discharge upgrade appeals, record sealing, housing, family law, and consumer and debt matters.",
     needCategoryIds: ["legal-benefits", "housing-transportation", "financial-assistance", "family-support"],
     audienceTags: ["Veteran", "Survivor", "Family", "Disabled"],
@@ -7694,7 +7694,7 @@ export const RESOURCES: Resource[] = [
   },
   {
     name: "William A. Brookshire Veterans Law Clinic",
-    url: "https://law.lsu.edu/experiential/clinics/veterans",
+    url: "https://law.lsu.edu/experiential/clinics/",
     description: "Law clinic at the LSU Paul M. Hebert Law Center that provides free legal representation to service members, veterans, and their families appealing disability compensation and discharge-status claims before the federal Board of Veterans' Appeals, in collaboration with the Louisiana Department of Veterans Affairs.",
     needCategoryIds: ["legal-benefits"],
     audienceTags: ["Veteran", "Active Military", "Guard/Reserve", "Family", "Survivor"],
@@ -8713,7 +8713,7 @@ export const RESOURCES: Resource[] = [
   },
   {
     name: "West Virginia Department of Veterans Assistance — Benefits Offices",
-    url: "https://veterans.wv.gov/facilities/Pages/BenefitsOffices.aspx",
+    url: "https://veterans.wv.gov/benefits-office-locations",
     description:
       "Fourteen state benefits offices plus a claims office in Huntington provide Veteran Service Officers who help veterans and families access health care, disability compensation, pension, education, housing, burial benefits, employment assistance, and appeals.",
     needCategoryIds: ["legal-benefits"],
@@ -10446,7 +10446,7 @@ export const RESOURCES: Resource[] = [
 
   {
     name: "Courage Kenny Rehabilitation Institute — Adaptive Sports & Recreation",
-    url: "https://www.allinahealth.org/courage-kenny/sports-recreation/adaptive-sports-recreation",
+    url: "https://www.allinahealth.org/courage-kenny-rehabilitation-institute/programs-and-services/share-sports-health-activity-recreation-and-exercise/courage-kenny-resources",
     description: "Minnesota-based rehabilitation program offering year-round adaptive sports, recreation, and wellness opportunities for individuals with disabilities, including veterans, with equipment, coaching, and peer support.",
     needCategoryIds: ["sports-fitness", "purpose-community"],
     audienceTags: ["Veteran", "Disabled", "First Responder"],
@@ -16620,7 +16620,7 @@ export const RESOURCES: Resource[] = [
   },
   {
     name: "Southcentral Foundation — Family Wellness Warriors (Soldier's Heart)",
-    url: "https://www.southcentralfoundation.com/the-alaska-native-health-campus/our-approach-to-care/ttm-services/",
+    url: "https://www.southcentralfoundation.com/family-wellness-warriors-nuiju/",
     description:
       "Southcentral Foundation's Family Wellness Warriors / Soldier's Heart initiative provides trauma-informed behavioral health support rooted in the Alaska Native system of care, serving veterans, service members, and their families with access to individual and group wellness services.",
     needCategoryIds: ["mental-health", "purpose-community"],
@@ -16634,7 +16634,7 @@ export const RESOURCES: Resource[] = [
   {
     // TODO(verify): program-page details appear last updated in 2020 — confirm the current Tribal HUD-VASH status, geographic coverage, and VA partnership before relying on these details.
     name: "AVCP Regional Housing Authority (AVCP RHA) — Tribal HUD-VASH",
-    url: "https://www.avcprha.com/programs/veteran-assistance",
+    url: "https://www.avcphousing.org/",
     description:
       "Kotzebue-based Alaska Native Regional Housing Authority that administers a Tribal HUD-VASH voucher program in partnership with the U.S. Department of Veterans Affairs, pairing rental assistance with case management to help Alaska Native veterans who are homeless or at risk of homelessness obtain stable housing.",
     needCategoryIds: ["housing-transportation", "financial-assistance"],
@@ -17790,7 +17790,7 @@ export const RESOURCES: Resource[] = [
   {
     // TODO(verify): contact information, award timelines, and explicit inclusion of military line-of-duty cases beyond first-responder categories are not confirmed on the org's own site.
     name: "The 200 Club of Bergen County",
-    url: "https://www.200clubbergen.org/",
+    url: "https://200club.org/",
     description:
       "Bergen County, New Jersey nonprofit supporting the families of law enforcement officers, firefighters, and EMS personnel killed in the line of duty, and providing educational scholarships to their children and grandchildren.",
     needCategoryIds: ["financial-assistance", "family-support", "career-education"],
@@ -22610,7 +22610,7 @@ verifiedDate: "2026-10-08",
   },
   {
     name: "VA Central Iowa Regional Benefit Office",
-    url: "https://www.va.gov/central-iowa-va-regional-benefit-office/",
+    url: "https://www.va.gov/des-moines-va-regional-benefit-office/",
     description:
     "VA regional benefit office in Des Moines assisting veterans and their families with disability compensation, pensions, education, home loans, and other VA benefits.",
     needCategoryIds: ["financial-assistance", "legal-benefits", "housing-transportation"],
@@ -22619,6 +22619,9 @@ verifiedDate: "2026-10-08",
     geographicScope: "Central Iowa",
     state: "Iowa",
     verifiedDate: "2026-10-09",
+    verificationStatus: "verified",
+    verificationUrl: "https://www.va.gov/des-moines-va-regional-benefit-office/",
+    organizationType: "government",
     eligibility: "Eligible veterans and dependents",
     availability: "VA Central Iowa Regional Benefit Office, 210 Walnut St, Des Moines, IA 50309. Monday–Friday, 8:00 a.m. – 4:30 p.m. (by appointment).",
     phone: "515-323-7460",
@@ -22641,16 +22644,19 @@ verifiedDate: "2026-10-08",
     hours: "Monday–Friday, 8:00 a.m. – 4:30 p.m."
   },
   {
-    name: "VA Omaha Regional Benefit Office",
-    url: "https://www.va.gov/omaha-va-regional-benefit-office/",
+    name: "VA Regional Benefit Satellite Office at Omaha VA Medical Center",
+    url: "https://www.va.gov/lincoln-va-regional-benefit-office/",
     description:
-    "VA regional benefit office in Omaha serving veterans in western Iowa and Nebraska, offering claims processing and benefits assistance.",
+    "VA benefits satellite office at the Omaha VA Medical Center, administered by the Lincoln Regional Benefit Office, offering claims and benefits assistance by appointment.",
     needCategoryIds: ["financial-assistance", "legal-benefits", "housing-transportation"],
     audienceTags: ["Veteran", "Family"],
     cost: "Not stated on the org's own site",
     geographicScope: "Western Iowa and Nebraska",
     state: "Iowa",
     verifiedDate: "2026-10-09",
+    verificationStatus: "verified",
+    verificationUrl: "https://www.va.gov/lincoln-va-regional-benefit-office/",
+    organizationType: "government",
     eligibility: "Eligible veterans and dependents",
     availability: "VA Omaha Regional Benefit Office, 4101 Woolworth Ave, Omaha, NE 68105. Monday–Friday, 8:00 a.m. – 4:30 p.m. (by appointment).",
     phone: "402-221-7301",
@@ -22714,7 +22720,7 @@ verifiedDate: "2026-10-08",
   },
   {
     name: "Illinois Department of Employment Security — Veterans Employment Services",
-    url: "https://ides.illinois.gov/services/veterans.html",
+    url: "https://ides.illinois.gov/jobs-workforce/veterans.html",
     description:
       "Illinois Department of Employment Security provides priority employment services for veterans and eligible spouses through veteran representatives, including job referrals, resume assistance, training information, and unemployment benefit guidance at no cost to veterans.",
     needCategoryIds: ["career-education", "financial-assistance"],
@@ -23534,10 +23540,10 @@ verifiedDate: "2026-10-08",
     verifiedDate: "2026-08-27",
   },
   {
-    name: "Ohio Department of Veterans Services - Military Family Relief Fund",
-    url: "https://www.ohiovet.gov/military-family-relief-fund",
+    name: "Ohio Department of Veterans Services - Military Injury Relief Fund",
+    url: "https://dvs.ohio.gov/veteran-benefits",
     description:
-      "ODVS administers the Military Family Relief Fund to provide financial assistance to Ohio veterans and their families experiencing financial hardship due to deployment, injury, or other qualifying circumstances.",
+      "ODVS administers the Military Injury Relief Fund to provide one-time financial assistance to qualifying Ohio veterans injured during active service after October 7, 2001, and eligible family members.",
     needCategoryIds: ["financial-assistance"],
     audienceTags: ["Veteran", "Military Spouse", "Family", "Caregiver", "Gold Star", "Survivor", "Guard/Reserve", "Active Military"],
     cost: "Free to applicants — a grant/relief program, not a paid service",
@@ -23547,6 +23553,9 @@ verifiedDate: "2026-10-08",
     phone: "614-644-0898",
     state: "Ohio",
     verifiedDate: "2026-10-08",
+    verificationStatus: "verified",
+    verificationUrl: "https://dvs.ohio.gov/veteran-benefits",
+    organizationType: "government",
   },
   {
     // TODO(verify): the OhioMeansJobs veterans page does not state that services are free — confirm no-fee wording before publishing a firmer cost claim.
@@ -23867,7 +23876,7 @@ verifiedDate: "2026-10-08",
   },
   {
     name: "Ohio National Guard Scholarship Program",
-    url: "https://ong.ohio.gov/ongsp",
+    url: "https://www.ong.ohio.gov/members/ohng/education/index.html",
     description:
       "State scholarship covering 100% of tuition for eligible Ohio Army and Air National Guard members and qualifying former members at participating Ohio colleges, universities and approved trade, certification and licensing programs.",
     needCategoryIds: ["career-education"],

@@ -7,7 +7,7 @@ import { ResourceDirectory } from "@/components/resources/resource-directory";
 import { AskForThe22Form, ResourceFeedbackForm } from "@/components/resources/resource-support-forms";
 import { CONTACT_EMAIL } from "@/lib/constants";
 import { pageMetadata } from "@/lib/metadata";
-import { getPublishedDirectory } from "@/lib/data/resource-directory";
+import { getPublishedDirectoryItems } from "@/lib/data/resource-directory";
 
 export const metadata = pageMetadata({
   title: "Find Support",
@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
 const SUBMIT_HREF = CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}?subject=Resource%20Submission` : "/contact";
 
 export default async function ResourcesPage() {
-  const { items } = await getPublishedDirectory();
+  const items = await getPublishedDirectoryItems();
   return (
     <>
       <PageHero

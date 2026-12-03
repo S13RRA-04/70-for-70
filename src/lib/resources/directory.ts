@@ -23,7 +23,7 @@ export const AUDIENCE_IDS = ["veteran", "military", "le", "fire", "ems", "dispat
 export type AudienceId = (typeof AUDIENCE_IDS)[number];
 export const FIRST_RESPONDER_IDS: AudienceId[] = ["le", "fire", "ems", "dispatch", "corrections"];
 
-export type OrgTypeLabel = "VA" | "Government" | "Nonprofit";
+export type OrgTypeLabel = "VA" | "Government" | "Nonprofit" | "Commercial" | "Community / peer" | "Education" | "Other organization";
 
 /** Public DTO — the only resource shape the directory client ever receives. Unknown values are omitted, never sent as placeholder text. */
 export interface DirectoryResource {

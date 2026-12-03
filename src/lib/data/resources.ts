@@ -6,6 +6,16 @@ import { createPublicClient } from "@/lib/supabase/public";
 
 type ResourceRow = Record<string, unknown>;
 
+const RESOURCE_COLUMNS = [
+  "resource_key", "name", "url", "description", "need_category_ids", "audience_tags", "cost", "geographic_scope", "state",
+  "crisis_resource", "crisis_audience", "phone", "text_contact", "hours", "eligibility", "availability", "last_verified_at",
+  "organization_type", "verification_status", "why_included", "veteran_led", "first_responder_led", "faith_based", "peer_led",
+  "faith_affiliation_source", "virtual_available", "in_person_available", "self_referral", "employer_involvement_required",
+  "anonymous_initial_contact", "outside_agency_provider", "insurance_required", "referral_required", "application_required",
+  "documentation_required", "confidentiality_policy_url", "situational_tags", "service_tags", "service_type", "delivery_methods",
+  "application_status", "review_due", "verification_url",
+].join(",");
+
 export const RESOURCE_DIRECTORY_CACHE_TAG = "resource-directory";
 
 function fromRow(row: ResourceRow): Resource {
@@ -46,8 +56,7 @@ function fromRow(row: ResourceRow): Resource {
   };
 }
 
-const getDatabaseResources = unstable_cache(
-  async (): Promise<Resource[]> => {
+async function queryDatabaseResources(): Promise<Resource[]> {
     if (!isSupabaseConfigured()) {
       throw new Error("The resource directory database is not configured.");
     }
@@ -60,14 +69,14 @@ const getDatabaseResources = unstable_cache(
       for (let from = 0; ; from += pageSize) {
         const { data, error } = await client
           .from("resource_records")
-          .select("*")
+          .select(RESOURCE_COLUMNS)
           .eq("is_active", true)
           .order("name")
           .order("resource_key")
           .range(from, from + pageSize - 1);
 
         if (error) throw error;
-        rows.push(...((data as ResourceRow[] | null) ?? []));
+        rows.push(...((data as unknown as ResourceRow[] | null) ?? []));
         if (!data || data.length < pageSize) break;
       }
 
@@ -76,11 +85,53 @@ const getDatabaseResources = unstable_cache(
     } catch (error) {
       throw new Error("The resource directory is unavailable.", { cause: error });
     }
+}
+
+const getDatabaseResource = unstable_cache(
+  async (resourceKey: string): Promise<Resource | null> => {
+    if (!isSupabaseConfigured()) throw new Error("The resource directory database is not configured.");
+    const client = createPublicClient();
+    const { data, error } = await client
+      .from("resource_records")
+      .select(RESOURCE_COLUMNS)
+      .eq("resource_key", resourceKey)
+      .eq("is_active", true)
+      .maybeSingle();
+    if (error) throw new Error("The resource directory is unavailable.", { cause: error });
+    return data ? enrichFlagship(fromRow(data as unknown as ResourceRow)) : null;
   },
-  ["active-resource-directory"],
+  ["active-resource"],
+  { revalidate: 300, tags: [RESOURCE_DIRECTORY_CACHE_TAG] },
+);
+
+const getDatabaseRelatedResources = unstable_cache(
+  async (needCategoryId: string, state: string | null): Promise<Resource[]> => {
+    if (!isSupabaseConfigured()) throw new Error("The resource directory database is not configured.");
+    const client = createPublicClient();
+    let query = client
+      .from("resource_records")
+      .select(RESOURCE_COLUMNS)
+      .eq("is_active", true)
+      .contains("need_category_ids", [needCategoryId])
+      .order("name")
+      .limit(24);
+    query = state ? query.or(`state.is.null,state.eq.${state}`) : query.is("state", null);
+    const { data, error } = await query;
+    if (error) throw new Error("The resource directory is unavailable.", { cause: error });
+    return ((data as unknown as ResourceRow[] | null) ?? []).map(fromRow).map(enrichFlagship);
+  },
+  ["related-active-resources"],
   { revalidate: 300, tags: [RESOURCE_DIRECTORY_CACHE_TAG] },
 );
 
 export async function getResources(): Promise<Resource[]> {
-  return getDatabaseResources();
+  return queryDatabaseResources();
+}
+
+export async function getResource(resourceKey: string): Promise<Resource | null> {
+  return getDatabaseResource(resourceKey);
+}
+
+export async function getRelatedResources(needCategoryId: string, state?: string): Promise<Resource[]> {
+  return getDatabaseRelatedResources(needCategoryId, state ?? null);
 }

@@ -242,6 +242,27 @@ export interface MediaAppearance {
  */
 export const MEDIA_APPEARANCES: readonly MediaAppearance[] = [
   {
+    outlet: "Chattanoogan.com",
+    title: "Navy Combat Veteran To Race IRONMAN 70.3 Chattanooga In $70,000 Fundraising Campaign",
+    date: "2026-11-18",
+    format: "News article",
+    summary:
+      "Cody's road to IRONMAN 70.3 Chattanooga on May 16, 2027, and Tri For The 22's $70,000 campaign for Mighty Oaks Foundation and Veterans and Athletes United.",
+    links: [
+      {
+        label: "Read on Chattanoogan.com",
+        url: "https://www.chattanoogan.com/2026/11/18/526310/Navy-Combat-Veteran-To-Race-IRONMAN.aspx",
+        kind: "article",
+      },
+      // Wisevoter's Huntsville "Business Desk" rewrite, sourced to this Chattanoogan story — a pickup, not separate coverage.
+      {
+        label: "Also on Wisevoter (Huntsville)",
+        url: "https://wisevoter.com/world/us/al/huntsville/2026/11/18/hitson-ironman-70-3-veteran-fundraising-campaign",
+        kind: "article",
+      },
+    ],
+  },
+  {
     outlet: "Huntsville Business Journal",
     title: "Veteran building For the 22 initiative through partnerships and community action",
     date: "2026-11-11",

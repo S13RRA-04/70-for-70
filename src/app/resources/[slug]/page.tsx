@@ -10,7 +10,7 @@ import { DirectoryCard } from "@/components/resources/directory-card";
 import { ResourceFeedbackForm } from "@/components/resources/resource-support-forms";
 import { US_STATES_GRID, type USStateGridEntry } from "@/lib/content/us-states";
 import type { Resource } from "@/lib/content/resources";
-import { getPublishedDirectory } from "@/lib/data/resource-directory";
+import { getPublishedDirectoryItems, getPublishedResourcePage } from "@/lib/data/resource-directory";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/constants";
 import { pageMetadata } from "@/lib/metadata";
 import { formatDateLong } from "@/lib/utils";
@@ -29,8 +29,7 @@ function getStateBySlug(slug: string) {
  * Only published listings resolve; anything else 404s.
  */
 export async function generateStaticParams() {
-  const { items } = await getPublishedDirectory();
-  return [...US_STATES_GRID.map((s) => ({ slug: s.code.toLowerCase() })), ...items.map((item) => ({ slug: item.id }))];
+  return US_STATES_GRID.map((s) => ({ slug: s.code.toLowerCase() }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -44,21 +43,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     });
   }
 
-  const { items } = await getPublishedDirectory();
-  const item = items.find((r) => r.id === slug);
-  if (!item) return {};
-  return pageMetadata({ title: item.name, description: item.summary, canonical: `${SITE_URL}/resources/${slug}` });
+  const detail = await getPublishedResourcePage(slug);
+  if (!detail) return {};
+  return pageMetadata({ title: detail.item.name, description: detail.item.summary, canonical: `${SITE_URL}/resources/${slug}` });
 }
 
 export default async function ResourcesSlugPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const directory = await getPublishedDirectory();
   const state = getStateBySlug(slug);
-  if (state) return <StateResourcesView state={state} items={directory.items} />;
+  if (state) return <StateResourcesView state={state} items={await getPublishedDirectoryItems()} />;
 
-  const index = directory.items.findIndex((r) => r.id === slug);
-  if (index < 0) notFound();
-  return <ResourceDetailView resource={directory.resources[index]} item={directory.items[index]} items={directory.items} />;
+  const detail = await getPublishedResourcePage(slug);
+  if (!detail) notFound();
+  return <ResourceDetailView resource={detail.resource} item={detail.item} related={detail.related} />;
 }
 
 function StateResourcesView({ state, items }: { state: USStateGridEntry; items: DirectoryResource[] }) {
@@ -120,15 +117,6 @@ function StateResourcesView({ state, items }: { state: USStateGridEntry; items: 
   );
 }
 
-/** Related: shares the primary need and at least one audience; nationwide and higher-ranked first. */
-function relatedPrograms(item: DirectoryResource, items: DirectoryResource[], limit = 3): DirectoryResource[] {
-  return items
-    .filter((other) => other.id !== item.id && other.needs[0] === item.needs[0])
-    .filter((other) => !item.audiences.length || other.audiences.some((a) => item.audiences.includes(a)))
-    .filter((other) => !other.state || other.state === item.state)
-    .slice(0, limit);
-}
-
 function hostname(url: string): string {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
@@ -152,9 +140,8 @@ function accessNotes(resource: Resource): string[] {
   return notes.flatMap(([value, yes, no]) => (value === true ? [yes] : value === false && no ? [no] : []));
 }
 
-function ResourceDetailView({ resource, item, items }: { resource: Resource; item: DirectoryResource; items: DirectoryResource[] }) {
+function ResourceDetailView({ resource, item, related }: { resource: Resource; item: DirectoryResource; related: DirectoryResource[] }) {
   const canonicalUrl = `${SITE_URL}/resources/${item.id}`;
-  const related = relatedPrograms(item, items);
   const needLabel = NEED_BY_ID[item.needs[0]].label;
   const notes = accessNotes(resource);
   const tel = resource.phone?.replace(/[^\d+]/g, "");

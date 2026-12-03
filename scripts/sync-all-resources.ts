@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import type { Resource } from "../src/lib/content/resources";
 
 const require = createRequire(import.meta.url);
+const { classifyOrganization } = require("../src/lib/resources/organization-type.ts") as typeof import("../src/lib/resources/organization-type");
 const { RESOURCES } = require("../src/lib/content/resources.ts") as typeof import("../src/lib/content/resources");
 const { VERIFIED_PATHWAY_RESOURCES } = require("../src/lib/resources/verified-pathway-resources.ts") as typeof import("../src/lib/resources/verified-pathway-resources");
 const { VERIFIED_EXPANSION_RESOURCES } = require("../src/lib/resources/verified-expansion-resources.ts") as typeof import("../src/lib/resources/verified-expansion-resources");
@@ -16,10 +17,41 @@ const { VERIFIED_GAP_RESOURCES } = require("../src/lib/resources/verified-gap-re
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const supabaseCli = resolve(projectRoot, "node_modules/supabase/dist/supabase.js");
 const RETIRED_RESOURCE_KEYS = new Set([
+  "100-club-of-minnesota",
+  "9line-veteran-services",
+  "alaska-hero-flight",
+  "alaska-native-veterans-association",
+  "alaska-state-chaplain-s-foundation",
+  "braach-shepherds-0-veterans",
+  "burlington-vet-center",
+  "buckeye-adaptive-sports",
+  "california-veterans-legal-task-force",
+  "code-blue-support",
+  "connecticut-firefighters-foundation",
+  "council-bluffs-vet-center",
+  "ct-fallen-police-officers-memorial-foundation",
+  "davenport-vet-center",
+  "dubuque-vet-center",
+  "fort-dodge-vet-center",
+  "have-alaska",
+  "indiana-gold-star-families",
+  "indiana-warrior-partnership",
+  "iowa-city-vet-center",
+  "liberty-house",
+  "maine-heroes",
+  "new-jersey-housing-and-mortgage-finance-agency-njhmfa-veterans-programs",
+  "ohio-department-of-veterans-services-military-family-relief-fund",
   "operation-code",
   "rallypoint",
+  "shepherd-s-cove-ministries",
+  "southern-law-enforcement-foundation",
+  "the-100-club-of-connecticut",
+  "the-hundred-club-of-indiana",
   "the-mission-continues",
   "us-military-endurance-sports-usmes",
+  "va-omaha-regional-benefit-office",
+  "volunteers-of-america-illinois-veterans-services",
+  "waterloo-vet-center",
 ]);
 
 function resourceKey(resource: Pick<Resource, "name">): string {
@@ -38,7 +70,7 @@ const allRows = [...resourcesByKey.entries()].map(([key, resource]) => ({
   name: resource.name,
   url: resource.url,
   description: resource.description,
-  organization_type: resource.organizationType ?? null,
+  organization_type: classifyOrganization(resource) ?? null,
   verification_status: resource.verificationStatus ?? (resource.verifiedDate ? "reviewed" : "pending-review"),
   why_included: resource.whyIncluded ?? null,
   need_category_ids: resource.needCategoryIds,
@@ -133,6 +165,17 @@ commit;
 `;
 }
 
+function buildRetirementSql(): string {
+  const payload = JSON.stringify([...RETIRED_RESOURCE_KEYS]);
+  return `
+update public.resource_records
+set is_active = false, updated_at = now()
+where resource_key in (
+  select jsonb_array_elements_text($retired_keys$${payload}$retired_keys$::jsonb)
+);
+`;
+}
+
 if (dryRun) {
   console.log(`Dry run: would sync ${rows.length} resources.`);
   for (const row of rows) console.log(`  ${row.resource_key}${row.state ? ` (${row.state})` : ""}`);
@@ -157,6 +200,12 @@ try {
     });
     console.log(`Synced ${Math.min(offset + batch.length, rows.length)} of ${rows.length} resources.`);
   }
+
+  writeFileSync(sqlPath, buildRetirementSql(), "utf8");
+  execFileSync(process.execPath, [supabaseCli, "db", "query", "--linked", "--file", sqlPath], {
+    cwd: projectRoot,
+    stdio: "inherit",
+  });
 } finally {
   rmSync(sqlPath, { force: true });
 }
