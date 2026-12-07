@@ -104,6 +104,15 @@ export const SERVICE_BRANDS: ServiceBrand[] = [
     categoryIds: ["veteran-owned"],
   },
   {
+    name: "Bilge Brew Coffee Co.",
+    typeId: "coffee-tea",
+    url: "https://bilgebrew.com",
+    product: "Specialty coffee, subscriptions & drinkware",
+    description:
+      "Founded and owned by Nathan Janusz, a U.S. Navy veteran and registered nurse. The company sells roasted-to-order single-origin coffees, blends, espresso roasts, and subscriptions nationwide.",
+    categoryIds: ["veteran-owned"],
+  },
+  {
     name: "Bombs & Blades Hot Sauce",
     typeId: "food-drink",
     url: "https://bombsandblades.com",
