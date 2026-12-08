@@ -201,11 +201,10 @@ export const MOVEMENT_CAMPAIGNS: readonly MovementCampaign[] = [
     name: RUCK_CAMPAIGN_NAME,
     slug: "ruck",
     type: "Rucking",
-    // A series of missions, not one event — individual missions and their
-    // completed/upcoming state live in src/lib/content/ruck-missions.ts.
-    status: "active",
+    // Complete. Its missions live in src/lib/content/ruck-missions.ts.
+    status: "complete",
     description:
-      "Rucking missions that carry For The 22 mile by mile, raising awareness and contributing to The $70K Mission. Mission one is complete: 22 miles at the 11th Annual RuckUp22 in Huntsville, Alabama, on October 24, 2026.",
+      "A rucking campaign that carried For The 22 mile by mile, raising awareness and contributing to The $70K Mission: 22 miles at the 11th Annual RuckUp22 in Huntsville, Alabama, on October 24, 2026.",
     url: RUCK_CAMPAIGN_URL,
     parentMission: MISSION_NAME,
     beneficiaries: ["Mighty Oaks Foundation", "Veterans and Athletes United"],
@@ -215,6 +214,7 @@ export const MOVEMENT_CAMPAIGNS: readonly MovementCampaign[] = [
     name: "For The 22: Live",
     slug: "live",
     type: "Benefit Concert Series",
+    kind: "initiative",
     status: "in-development",
     description:
       "A benefit concert series bringing together artists, veterans, first responders, families, and supporters — ticket proceeds, sponsorships, silent auctions, and merchandise all contribute to The $70K Mission.",
@@ -226,6 +226,7 @@ export const MOVEMENT_CAMPAIGNS: readonly MovementCampaign[] = [
     name: SEEN_CAMPAIGN_NAME,
     slug: "seen",
     type: "Art Initiative",
+    kind: "initiative",
     status: "in-development",
     description:
       "An art initiative pairing the stories of veterans, first responders, and their families with visual artists — exhibitions, auctions, workshops, and art sales all contribute to The $70K Mission.",
@@ -256,6 +257,7 @@ export const MOVEMENT_CAMPAIGNS: readonly MovementCampaign[] = [
     name: "Voices For The 22",
     slug: "voices",
     type: "Message Series",
+    kind: "initiative",
     status: "active",
     description:
       "Messages of support from public figures to veterans, first responders, and their families — because your life matters.",
@@ -269,6 +271,7 @@ export const MOVEMENT_CAMPAIGNS: readonly MovementCampaign[] = [
     name: "ROOTS For The 22",
     slug: "roots",
     type: "Youth Mental Health Initiative",
+    kind: "initiative",
     status: "active",
     description:
       "Mental health education, emotional resilience, and trusted support for the children of military personnel, veterans, and first responders.",

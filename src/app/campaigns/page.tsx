@@ -52,7 +52,7 @@ const GATEWAY: Record<string, { icon: LucideIcon; pitch: string; cta: string }> 
   "22": { icon: Footprints, pitch: "806 minutes of movement across 28 sessions, completed in one 22-hour window.", cta: "See the results" },
   roots: { icon: Sprout, pitch: "Mental health education and support for the children of those who serve.", cta: "Explore ROOTS" },
   voices: { icon: Mic, pitch: "Messages of support from public figures to veterans, first responders, and their families.", cta: "Watch the messages" },
-  ruck: { icon: Backpack, pitch: "Rucking missions that carry For The 22 mile by mile.", cta: "See the missions" },
+  ruck: { icon: Backpack, pitch: "22 miles at the 11th Annual RuckUp22 in Huntsville, Alabama, carrying For The 22 mile by mile.", cta: "See the missions" },
   tri: { icon: Bike, pitch: "IRONMAN 70.3 Chattanooga — the race that started The $70K Mission.", cta: "Follow the race" },
   live: { icon: Music, pitch: "A benefit concert series bringing artists, veterans, first responders, and supporters together.", cta: "See the series" },
   seen: { icon: Palette, pitch: "The stories of veterans, first responders, and their families, told through visual art.", cta: "See the art" },
@@ -101,7 +101,9 @@ const tileHref = (c: MovementCampaign & { url: string }) => (c.status === "compl
 
 export default async function CampaignsPage() {
   const metrics = await getMissionMetrics();
-  const campaigns = gatewayOrder(MOVEMENT_CAMPAIGNS.filter(isGatewayCampaign));
+  const gateway = gatewayOrder(MOVEMENT_CAMPAIGNS.filter(isGatewayCampaign));
+  const campaigns = gateway.filter((c) => c.kind !== "initiative");
+  const initiatives = gateway.filter((c) => c.kind === "initiative");
   const journalEntries = getLatestCampaignJournalEntries(3);
   const raised = metrics.totalRaised;
   const goal = metrics.fundraisingGoal ?? FUNDRAISING_GOAL;
@@ -112,8 +114,8 @@ export default async function CampaignsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(BREADCRUMB_JSON_LD)} />
       <PageHero
         pillar="mobilization"
-        title="Pick your campaign"
-        description="When we move together, we heal, rediscover purpose, and build the community that carries us forward. Every campaign is an invitation for veterans, first responders, their families, and the people who stand with them to get moving."
+        title="Campaigns & initiatives"
+        description="When we move together, we heal, rediscover purpose, and build the community that carries us forward. Every campaign and initiative is an invitation for veterans, first responders, their families, and the people who stand with them to get moving."
         aside={
           <Image
             src="/brand/movement-creates-momentum.webp"
@@ -130,15 +132,34 @@ export default async function CampaignsPage() {
 
       {/* The gateway */}
       <section id="current-campaigns" aria-labelledby="campaigns-heading" className="scroll-mt-28 pb-14 pt-4 sm:pb-16">
-        <Container>
-          <h2 id="campaigns-heading" className="sr-only">Current campaigns</h2>
+        <Container className="flex flex-col gap-6">
+          <div>
+            <h2 id="campaigns-heading" className="font-display text-[clamp(32px,4vw,48px)] uppercase leading-none text-navy">Campaigns</h2>
+            <p className="mt-2 max-w-2xl text-base text-copy">Time-bound pushes with a finish line: the one underway now, and the ones already behind us.</p>
+          </div>
           <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {campaigns.map((campaign, index) => (
-              <CampaignTile key={campaign.id} campaign={campaign} featured={index === 0} />
+              <CampaignTile key={campaign.id} campaign={campaign} featured={index === 0 && campaign.status !== "complete"} />
             ))}
           </ul>
         </Container>
       </section>
+
+      {initiatives.length > 0 && (
+        <section id="initiatives" aria-labelledby="initiatives-heading" className="scroll-mt-28 border-t border-line pb-14 pt-12 sm:pb-16">
+          <Container className="flex flex-col gap-6">
+            <div>
+              <h2 id="initiatives-heading" className="font-display text-[clamp(32px,4vw,48px)] uppercase leading-none text-navy">Initiatives</h2>
+              <p className="mt-2 max-w-2xl text-base text-copy">Ongoing programs that keep the work going between campaigns.</p>
+            </div>
+            <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {initiatives.map((initiative) => (
+                <CampaignTile key={initiative.id} campaign={initiative} featured={false} />
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
 
       {/* Mission-wide updates across every campaign. */}
       {journalEntries.length > 0 && (

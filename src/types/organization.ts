@@ -17,6 +17,12 @@ export interface MovementCampaign {
   startDate?: string;
   endDate?: string;
   location?: string;
+  /**
+   * "campaign": a time-bound push (Tri, Ruck, 22 For the 22). "initiative":
+   * an ongoing program (Live, SEEN, Voices, ROOTS). Defaults to "campaign". Drives
+   * which section of /campaigns it's shown in.
+   */
+  kind?: "campaign" | "initiative";
   /** The fundraising mission this campaign raises money for. Omit for a campaign that raises no money (e.g. Voices For The 22). */
   parentMission?: string;
   beneficiaries?: readonly string[];
