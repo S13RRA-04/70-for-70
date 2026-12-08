@@ -252,6 +252,16 @@ export function ResourceDirectory({ resources }: { resources: DirectoryResource[
         </Link>
       </div>
 
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#efeaf5] px-5 py-4">
+        <div>
+          <strong className="block text-navy">Wondering if it&apos;s depression?</strong>
+          <span className="text-sm">Learn the signs and take a private, 2-minute check-in. We&apos;ll point you to programs that fit.</span>
+        </div>
+        <Link href="/resources/check-in" className={btnOutline}>
+          TAKE THE CHECK-IN <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+
       {/* Browse by need */}
       <section aria-labelledby="needs-h" className="pb-8 pt-10">
         <h2 id="needs-h" className="mb-3.5 font-display text-[26px] uppercase text-navy">Browse by need</h2>
