@@ -301,12 +301,20 @@ export default function AboutPage() {
                 </p>
               ))}
             </div>
-            <Link
-              href="/campaigns"
-              className="mt-6 inline-flex text-sm font-semibold uppercase tracking-wide text-bronze-light hover:text-off-white"
-            >
-              See Where the Mission Is Headed &rarr;
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+              <Link
+                href="/campaigns"
+                className="inline-flex text-sm font-semibold uppercase tracking-wide text-bronze-light hover:text-off-white"
+              >
+                See Where the Mission Is Headed &rarr;
+              </Link>
+              <Link
+                href="/founding-team"
+                className="inline-flex text-sm font-semibold uppercase tracking-wide text-bronze-light hover:text-off-white"
+              >
+                Join the Founding Team &rarr;
+              </Link>
+            </div>
           </RevealOnScroll>
         </Container>
       </section>

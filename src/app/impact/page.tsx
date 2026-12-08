@@ -110,7 +110,8 @@ export default async function ImpactPage() {
               fill
               priority
               sizes="(min-width: 1024px) 34vw, 100vw"
-              className="object-cover"
+              // Portrait photo in a 4:3 frame: anchor near the top so the hiker's head isn't cropped.
+              className="object-cover object-[center_15%]"
             />
           </div>
         }
