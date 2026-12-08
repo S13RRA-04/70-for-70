@@ -11,61 +11,59 @@
  *   testimonial, figure, or logo without the source's permission.
  * - ROOTS facilitates education and resource connections; it does not
  *   provide clinical mental health services, and the page says so.
+ * - Copy spells out "children of military personnel, veterans, and first
+ *   responders" once (ROOTS_MISSION) and says "service-connected kids" or
+ *   "these families" after that.
  */
 
 export const ROOTS_NAME = "ROOTS For The 22";
 export const ROOTS_PATH = "/roots";
 export const ROOTS_TAGLINE = "Stronger Roots. Stronger Futures.";
 
+/** The one place the full audience is spelled out. */
 export const ROOTS_MISSION =
-  "ROOTS For The 22 supports the mental health and emotional well-being of children of military personnel, veterans, and first responders through education, emotional resilience, community connection, and access to trusted support resources.";
+  "ROOTS helps the children of military personnel, veterans, and first responders understand their emotions, build resilience, and ask for help, by connecting their schools and families with trusted mental health education and support.";
 
-export const ROOTS_HERO_LINES = [
-  "Those who serve are not the only ones who sacrifice.",
-  "Their children deserve the tools to understand their emotions, navigate adversity, develop resilience, and confidently seek support.",
-] as const;
+/** Short stage tag in the hero. Update as partnerships are confirmed. */
+export const ROOTS_STATUS_TAG = "Early stage · Building partnerships in Huntsville";
 
-export const ROOTS_STATUS =
-  "Launched for community engagement and exploratory outreach. Formal educational partnerships, participating schools, and program implementation are still in development.";
-
+/** Five short items, shown in two columns. */
 export const ROOTS_CHALLENGES: readonly string[] = [
-  "Parental deployments and extended absences",
-  "Exposure to the effects of parental PTSD and occupational trauma",
-  "Anxiety about a parent's safety",
-  "Frequent relocations and disrupted friendships",
-  "Parental injuries, disabilities, and changes in family dynamics",
-  "Grief, loss, and uncertainty",
-  "Difficulty expressing emotions or asking for help",
-  "Pressure to stay strong for their families",
-];
-
-export const ROOTS_APPROACH: readonly { pillar: "connection" | "mobilization" | "impact"; title: string; body: string }[] = [
-  {
-    pillar: "connection",
-    title: "Connection",
-    body: "Connect schools, educators, counselors, and service-connected families with trusted mental health education, organizations, and support resources.",
-  },
-  {
-    pillar: "mobilization",
-    title: "Mobilization",
-    body: "Bring together school districts, military installations, first responder agencies, community organizations, and mental health education partners to strengthen existing support networks.",
-  },
-  {
-    pillar: "impact",
-    title: "Impact",
-    body: "Expand access to educational opportunities that foster emotional literacy, healthy coping, empathy, resilience, and help-seeking.",
-  },
+  "Deployments and long absences",
+  "A parent's PTSD, injury, or occupational trauma",
+  "Worry about a parent's safety",
+  "Frequent moves and lost friendships",
+  "Grief, loss, and pressure to stay strong",
 ];
 
 export const ROOTS_EDUCATION_TOPICS: readonly string[] = [
-  "Emotional awareness and literacy",
-  "Understanding anxiety and depression",
-  "Healthy coping strategies",
+  "Emotional literacy",
+  "Anxiety and depression",
+  "Healthy coping",
   "Creative expression",
   "Empathy and self-compassion",
   "Normalizing vulnerability",
-  "Recognizing when to seek support",
-  "Building supportive relationships",
+  "Knowing when to seek support",
+  "Supportive relationships",
+];
+
+/** What ROOTS does, as three action cards. Educate also shows ROOTS_EDUCATION_TOPICS as tags. */
+export const ROOTS_ACTIONS: readonly { id: "connect" | "convene" | "educate"; title: string; body: string }[] = [
+  {
+    id: "connect",
+    title: "Connect",
+    body: "Link schools, counselors, and families with trusted mental health education, organizations, and support.",
+  },
+  {
+    id: "convene",
+    title: "Convene",
+    body: "Bring school districts, military installations, first responder agencies, and community organizations together to strengthen the support already there.",
+  },
+  {
+    id: "educate",
+    title: "Educate",
+    body: "Expand access to age-appropriate lessons that build emotional skills and make asking for help normal.",
+  },
 ];
 
 /** The education partner ROOTS is exploring with. Linked, never shown with its logo (no permission). */

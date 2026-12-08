@@ -32,6 +32,14 @@ test.describe("ROOTS For The 22", () => {
     await expect(form.getByText(/don.t include students.? or children.?s names/)).toBeVisible();
   });
 
+  test("hero offers schools, partners, and families a way in, plus crisis help", async ({ page }) => {
+    await page.goto("/roots");
+    await expect(page.getByRole("link", { name: "For Schools" })).toHaveAttribute("href", "/roots?topic=school#roots-form");
+    await expect(page.getByRole("link", { name: "For Partners" })).toHaveAttribute("href", "/roots?topic=partner#roots-form");
+    await expect(page.getByRole("link", { name: "For Families" })).toHaveAttribute("href", "/resources?need=family");
+    await expect(page.getByRole("link", { name: "In crisis? Get help now" })).toHaveAttribute("href", "/crisis");
+  });
+
   test("appears in the campaigns collection", async ({ page }) => {
     await page.goto("/campaigns");
     await expect(page.getByRole("heading", { name: "ROOTS For The 22" })).toBeVisible();
