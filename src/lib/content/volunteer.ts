@@ -9,7 +9,7 @@
 export const VOLUNTEER_PATH = "/volunteer";
 
 export const VOLUNTEER_HEADLINE = "Help us build what comes next";
-export const VOLUNTEER_LEAD = "I'm looking for people who want to make a difference.";
+export const VOLUNTEER_LEAD = "I'm looking for people who want to make a difference. Help when you can, with what you know. No weekly commitment.";
 
 /** The founder's letter, one paragraph per item. */
 export const VOLUNTEER_LETTER: readonly string[] = [
@@ -23,7 +23,20 @@ export const VOLUNTEER_LETTER: readonly string[] = [
 
 export const VOLUNTEER_SIGNATURE = { name: "Cody Hitson", title: "Founder, For The 22" } as const;
 
-/** Areas we most need help in. Also the form's checkbox options. */
+/**
+ * Ways to volunteer: flexible, as-available help. Standing weekly roles
+ * belong on /founding-team (see INVOLVEMENT_LANES in get-involved-lanes.ts), so nothing
+ * here is a title or a weekly commitment. Titles are also the form's
+ * checkbox options.
+ */
+export const VOLUNTEER_WAYS: readonly { title: string; body: string }[] = [
+  { title: "Events", body: "Set up, staff a table, and help out at campaign events and community gatherings." },
+  { title: "Skills-based projects", body: "Lend your professional skills to a specific, time-boxed project." },
+  { title: "Professional expertise", body: "Education, mental health, legal, or nonprofit professionals: answer questions as they come up." },
+  { title: "Outreach and introductions", body: "Open doors to schools, businesses, and community organizations near you." },
+];
+
+/** Experience we especially need (from the founder's letter), shown as chips under the ways to help. */
 export const VOLUNTEER_AREAS: readonly string[] = [
   "Organizational leadership and administration",
   "Community outreach",

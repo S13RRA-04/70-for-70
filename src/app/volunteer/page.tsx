@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container } from "@/components/shared/container";
 import { PageHero } from "@/components/shared/page-hero";
 import { PillarNextSteps } from "@/components/shared/pillar-next-steps";
+import { InvolvementLanes } from "@/components/get-involved/involvement-lanes";
 import { VolunteerForm } from "@/components/volunteer/volunteer-form";
 import {
   VOLUNTEER_AREAS,
@@ -11,6 +12,7 @@ import {
   VOLUNTEER_PATH,
   VOLUNTEER_REASSURANCE,
   VOLUNTEER_SIGNATURE,
+  VOLUNTEER_WAYS,
 } from "@/lib/content/volunteer";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -32,6 +34,8 @@ export default function VolunteerPage() {
         </Link>
       </PageHero>
 
+      <InvolvementLanes current="volunteer" formAnchor="#volunteer-form" />
+
       {/* The founder's letter */}
       <section aria-labelledby="letter-h" className="border-y border-line bg-white py-16 sm:py-20">
         <Container className="max-w-3xl">
@@ -50,22 +54,40 @@ export default function VolunteerPage() {
         </Container>
       </section>
 
-      {/* Where we need help */}
+      {/* Ways to help */}
       <section aria-labelledby="areas-h" className="py-16 sm:py-20">
         <Container className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
-            <p className="label-caps text-xs text-olive">Where we need help</p>
+            <p className="label-caps text-xs text-olive">Ways to help</p>
             <h2 id="areas-h" className="font-display text-[clamp(30px,3.6vw,44px)] uppercase leading-none text-navy">
               Bring what you know
             </h2>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {VOLUNTEER_AREAS.map((area) => (
-              <li key={area} className="rounded-lg border border-t-4 border-line border-t-olive bg-white px-5 py-4 text-base font-semibold text-navy">
-                {area}
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {VOLUNTEER_WAYS.map((way) => (
+              <li key={way.title} className="flex flex-col gap-2 rounded-xl border border-t-4 border-line border-t-olive bg-white p-6">
+                <h3 className="font-display text-[24px] uppercase leading-none text-navy">{way.title}</h3>
+                <p className="text-[15px] leading-relaxed text-copy">{way.body}</p>
               </li>
             ))}
           </ul>
+          <div className="flex flex-col gap-3">
+            <p className="text-sm font-bold uppercase tracking-[0.12em] text-navy">Experience we especially need</p>
+            <ul className="flex flex-wrap gap-2">
+              {VOLUNTEER_AREAS.map((area) => (
+                <li key={area} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold text-navy">
+                  {area}
+                </li>
+              ))}
+            </ul>
+            <p className="text-sm text-muted">
+              Have this experience and a few hours a week to commit?{" "}
+              <Link href="/founding-team" className="font-semibold text-help underline underline-offset-2 hover:text-help-dark">
+                Consider a founding team role
+              </Link>
+              .
+            </p>
+          </div>
           <p className="max-w-3xl font-display text-[clamp(22px,2.4vw,30px)] uppercase leading-tight text-navy">{VOLUNTEER_REASSURANCE}</p>
         </Container>
       </section>
@@ -78,13 +100,6 @@ export default function VolunteerPage() {
               If this mission speaks to you
             </h2>
             <p className="text-lg leading-relaxed text-copy">I&apos;d love to hear from you.</p>
-            <p className="text-sm text-muted">
-              Interested in a leadership role?{" "}
-              <Link href="/founding-team" className="font-semibold text-help underline underline-offset-2 hover:text-help-dark">
-                See the founding team roles
-              </Link>
-              .
-            </p>
           </div>
           <VolunteerForm />
         </Container>

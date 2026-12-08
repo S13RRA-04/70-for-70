@@ -1,6 +1,6 @@
 "use client";
 
-import { VOLUNTEER_AREAS } from "@/lib/content/volunteer";
+import { VOLUNTEER_WAYS } from "@/lib/content/volunteer";
 import { VOLUNTEER_INQUIRY_INTEREST, inquirySchema } from "@/lib/validation/inquiry";
 import {
   controlClassName,
@@ -106,10 +106,10 @@ export function VolunteerForm() {
 
       <fieldset>
         <legend className={label}>
-          Where could you help? <span className="font-normal text-muted">(pick any)</span>
+          How would you like to help? <span className="font-normal text-muted">(pick any)</span>
         </legend>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          {VOLUNTEER_AREAS.map((area) => (
+          {VOLUNTEER_WAYS.map(({ title: area }) => (
             <label
               key={area}
               className="flex min-h-11 cursor-pointer items-center gap-3 rounded-[4px] border border-line bg-white px-3 py-2 text-sm text-navy has-[:checked]:border-navy has-[:checked]:bg-paper"
@@ -130,7 +130,7 @@ export function VolunteerForm() {
           Tell me a little about yourself <span aria-hidden="true">*</span>
         </label>
         <p id="volunteer-message-hint" className="mt-0.5 text-xs text-muted">
-          Your experience, what draws you to the mission, and how much time you might have.
+          Your experience, what draws you to the mission, and when you&apos;re usually available.
         </p>
         <textarea
           id="volunteer-message"

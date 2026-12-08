@@ -31,13 +31,13 @@ export const DIRECTOR_ROLES: readonly LeadershipRole[] = [
   { id: "communications", title: "Communications Director", scope: "Voices For The 22, social media, press, and marketing" },
 ];
 
-export type Priority = "Critical" | "High" | "Ongoing";
+export type Priority = "Critical" | "High";
 
 export interface FirstPosition {
   title: string;
   priority: Priority;
   commitment: string;
-  /** Which leadership area it grows into, or "Advisor" / "Volunteer". */
+  /** Which leadership area it grows into, or "Advisor". */
   area: string;
   summary: string;
 }
@@ -92,13 +92,6 @@ export const FIRST_POSITIONS: readonly FirstPosition[] = [
     commitment: "As needed",
     area: "Advisor",
     summary: "Guide ROOTS and our mental health resources with professional expertise.",
-  },
-  {
-    title: "Event Volunteers",
-    priority: "Ongoing",
-    commitment: "Per event",
-    area: "Volunteer",
-    summary: "Help at campaign events and community gatherings.",
   },
 ];
 

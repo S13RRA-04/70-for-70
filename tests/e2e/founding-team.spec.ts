@@ -11,7 +11,12 @@ test.describe("founding team", () => {
     await expect(page.getByText("Founder & Executive Director")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Operations Director" })).toBeVisible();
     await expect(page.getByText("Recruiting")).toHaveCount(4);
-    await expect(page.locator("#positions li")).toHaveCount(8);
+    await expect(page.locator("#positions li")).toHaveCount(7);
+    await expect(page.locator("#positions")).not.toContainText("Event Volunteers");
+
+    const lanes = page.getByRole("region", { name: "Which is right for you?" });
+    await expect(lanes.locator("[aria-current=page]")).toContainText("Founding Team");
+    await expect(lanes.getByRole("link", { name: /^Volunteer/ })).toHaveAttribute("href", "/volunteer");
   });
 
   test("a role's interest link preselects it in the form", async ({ page }) => {

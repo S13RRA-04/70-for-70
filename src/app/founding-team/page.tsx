@@ -3,6 +3,7 @@ import { Container } from "@/components/shared/container";
 import { PageHero } from "@/components/shared/page-hero";
 import { PillarNextSteps } from "@/components/shared/pillar-next-steps";
 import { FoundingTeamForm } from "@/components/founding-team/founding-team-form";
+import { InvolvementLanes } from "@/components/get-involved/involvement-lanes";
 import { DIRECTOR_ROLES, FIRST_POSITIONS, FOUNDER, FOUNDING_TEAM_PATH, NONPROFIT_VISION, type Priority } from "@/lib/content/founding-team";
 import { pageMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
@@ -17,7 +18,6 @@ export const metadata = pageMetadata({
 const PRIORITY_STYLE: Record<Priority, string> = {
   Critical: "bg-purpose text-white",
   High: "bg-navy text-white",
-  Ongoing: "border border-navy text-navy",
 };
 
 const btn = "inline-flex min-h-12 items-center justify-center gap-2 rounded-[4px] border-2 px-6 text-[15px] font-bold";
@@ -35,8 +35,8 @@ export default async function FoundingTeamPage({ searchParams }: { searchParams:
       <PageHero
         pillar="mobilization"
         eyebrow="Founding Team"
-        title="Build For The 22 with us"
-        description="We're forming the team that will turn one veteran's mission into a lasting organization. These are the leadership roles we're filling first."
+        title="Join the founding team"
+        description="We're forming the team that will turn one veteran's mission into a lasting organization. Each role has a defined scope and a set weekly commitment, or as-needed advising."
       >
         <div className="flex flex-wrap gap-3">
           <Link href="#interest" className={`${btn} border-olive bg-olive text-white hover:bg-olive-dark`}>
@@ -47,6 +47,8 @@ export default async function FoundingTeamPage({ searchParams }: { searchParams:
           </Link>
         </div>
       </PageHero>
+
+      <InvolvementLanes current="founding-team" formAnchor="#interest" />
 
       {/* Leadership structure */}
       <section aria-labelledby="structure-h" className="border-y border-line bg-white py-16 sm:py-20">
@@ -92,7 +94,12 @@ export default async function FoundingTeamPage({ searchParams }: { searchParams:
             <p className={eyebrow}>Who we need first</p>
             <h2 id="positions-h" className={sectionHeading}>Open roles</h2>
             <p className="max-w-2xl text-base text-copy">
-              Coordinators can grow into the director roles above. Advisors lend professional expertise as needed.
+              Coordinators commit a few hours every week and can grow into the director roles above. Advisors lend professional
+              expertise as needed. Looking for something more flexible?{" "}
+              <Link href="/volunteer" className="font-semibold text-help underline underline-offset-2 hover:text-help-dark">
+                Volunteer instead
+              </Link>
+              .
             </p>
           </div>
           <ul className="grid gap-4 md:grid-cols-2">
@@ -145,9 +152,6 @@ export default async function FoundingTeamPage({ searchParams }: { searchParams:
             </p>
             <p className="text-sm text-muted">
               Referring someone from your organization? Send them this page, and ask them to add your name under &ldquo;Referred by.&rdquo;
-            </p>
-            <p className="text-sm text-muted">
-              Want to help without a leadership role? <Link href="/volunteer" className="font-semibold text-help underline underline-offset-2 hover:text-help-dark">Volunteer instead</Link>.
             </p>
           </div>
           <div className="rounded-xl border border-line bg-white p-6 sm:p-8">
