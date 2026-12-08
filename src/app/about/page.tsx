@@ -7,9 +7,11 @@ import { MarkDiagram } from "@/components/about/mark-diagram";
 import { ABOUT_CONTENT, findAboutSubsection } from "@/lib/content/about";
 import { CAMPAIGN_STATUS_LABELS, MOVEMENT_CAMPAIGNS, SITE_NAME, isCurrentCampaign } from "@/lib/constants";
 import { getMissionMetrics } from "@/lib/data/mission-metrics";
+import { getPartners } from "@/lib/data/partners";
+import { PILLAR_WORK } from "@/lib/content/pillar-work";
 import { FOUNDER_PERSON_JSON_LD, jsonLdScriptProps } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
-import { ORG_PILLARS, PILLAR_BORDER, PILLAR_TEXT } from "@/lib/pillars";
+import { PILLAR_BORDER, PILLAR_TEXT } from "@/lib/pillars";
 import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata({
@@ -75,7 +77,31 @@ function StoryChapter({ number, label, heading, paragraphs }: { number: string; 
 }
 
 export default async function AboutPage() {
-  const metrics = await getMissionMetrics();
+  const [metrics, beneficiaries] = await Promise.all([getMissionMetrics(), getPartners()]);
+  const beneficiaryNames = beneficiaries.map((partner) => partner.name);
+  const fundingLine =
+    beneficiaryNames.length > 0
+      ? ` And it raises money for ${beneficiaryNames.join(" and ")}${
+          metrics.totalRaised !== null && metrics.fundraisingGoal ? `: ${usd.format(metrics.totalRaised)} so far toward ${usd.format(metrics.fundraisingGoal)}` : ""
+        }.`
+      : " And it raises money for the nonprofits doing the work.";
+  const shortVersion = [
+    {
+      question: "What it is",
+      answer: `An independent, veteran-founded initiative started by ${ABOUT_CONTENT.name}, a Navy veteran. It isn't a registered nonprofit and doesn't take donations: every dollar goes straight to the nonprofits it supports.`,
+      link: { label: "Read the founder's story", href: "#founders-story" },
+    },
+    {
+      question: "What it does",
+      answer: `Three things. It connects people to ${metrics.resources !== null ? `${count.format(metrics.resources)} reviewed programs` : "reviewed programs"} and crisis support. It mobilizes communities through campaigns and initiatives.${fundingLine}`,
+      link: { label: "See what we're doing", href: "#what-we-do" },
+    },
+    {
+      question: "Why it exists",
+      answer: `Finding the right help at the right time is hard. ${ABOUT_CONTENT.name.split(" ")[0]} learned that firsthand after coming home from Afghanistan. Good programs already exist; ${SITE_NAME} helps people find them, and helps those programs find more support.`,
+      link: { label: "Why 22?", href: "#why-22" },
+    },
+  ];
   const campaigns = MOVEMENT_CAMPAIGNS.filter((c) => c.url && (isCurrentCampaign(c) || c.status === "complete"));
   const stats = [
     metrics.resources !== null && { value: count.format(metrics.resources), label: "reviewed programs in the directory" },
@@ -95,9 +121,8 @@ export default async function AboutPage() {
         title={`About ${SITE_NAME}`}
         description={
           <>
-            {SITE_NAME} connects veterans, first responders, and their families to trusted support, and rallies communities behind
-            the organizations doing the work. It was founded by {ABOUT_CONTENT.name}, a Navy veteran who knows firsthand how hard it
-            can be to find the right help at the right time.
+            {SITE_NAME} is an independent, veteran-founded initiative. It helps veterans, first responders, and their families find
+            trusted support, and rallies communities to fund the nonprofits already doing that work.
           </>
         }
         aside={
@@ -116,23 +141,45 @@ export default async function AboutPage() {
         <p className="label-caps text-steel">Connection · Mobilization · Impact</p>
       </PageHero>
 
-      {/* 2. What we do */}
-      <section aria-labelledby="what-h" className="border-y border-line bg-white py-16 sm:py-20">
+      {/* 2. The short version: what it is, what it does, why it exists */}
+      <section aria-labelledby="short-h" className="border-y border-line bg-white py-16 sm:py-20">
         <Container className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
-            <p className={eyebrow}>What we do</p>
-            <h2 id="what-h" className={sectionHeading}>Three ways we show up</h2>
+            <p className={eyebrow}>The short version</p>
+            <h2 id="short-h" className={sectionHeading}>{SITE_NAME} in three answers</h2>
+          </div>
+          <ol className="grid gap-5 md:grid-cols-3">
+            {shortVersion.map((item, index) => (
+              <li key={item.question} className="flex flex-col gap-3 rounded-xl border border-line bg-paper p-7">
+                <span aria-hidden="true" className="font-display text-[44px] leading-none text-navy/25">
+                  0{index + 1}
+                </span>
+                <h3 className="font-display text-[28px] uppercase leading-none text-navy">{item.question}</h3>
+                <p className="text-base leading-relaxed text-copy">{item.answer}</p>
+                <a href={item.link.href} className="mt-auto pt-2 text-sm font-bold text-help underline underline-offset-2 hover:text-help-dark">
+                  {item.link.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      {/* 3. What we're doing: the three pillars in practice, then every campaign and initiative */}
+      <section id="what-we-do" aria-labelledby="what-h" className="scroll-mt-28 py-16 sm:py-20">
+        <Container className="flex flex-col gap-10">
+          <div className="flex flex-col gap-3">
+            <p className={eyebrow}>What we&apos;re doing</p>
+            <h2 id="what-h" className={sectionHeading}>Connection. Mobilization. Impact.</h2>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
-            {ORG_PILLARS.map((pillar) => (
-              <article key={pillar.id} className={cn("flex flex-col gap-3 rounded-xl border border-t-4 border-line bg-paper p-7", PILLAR_BORDER[pillar.id])}>
-                <p className={cn("label-caps text-xs", PILLAR_TEXT[pillar.id])}>
-                  {pillar.number} · {pillar.title}
-                </p>
-                <h3 className="font-display text-[30px] uppercase leading-none text-navy">{pillar.navLabel}</h3>
-                <p className="text-base leading-relaxed text-copy">{pillar.summary}</p>
+            {PILLAR_WORK.map((item) => (
+              <article key={item.id} className={cn("flex flex-col gap-3 rounded-xl border border-t-4 border-line bg-white p-7", PILLAR_BORDER[item.id])}>
+                <p className={cn("label-caps text-xs", PILLAR_TEXT[item.id])}>{item.pillar}</p>
+                <h3 className="font-display text-[28px] uppercase leading-none text-navy">{item.title}</h3>
+                <p className="text-base leading-relaxed text-copy">{item.body}</p>
                 <ul className="mt-auto flex flex-col gap-1.5 border-t border-line pt-4 text-[15px]">
-                  {pillar.links.filter((link) => !link.section).slice(0, 4).map((link) => (
+                  {item.links.map((link) => (
                     <li key={link.href}>
                       <Link href={link.href} className="font-semibold text-navy hover:text-help hover:underline">
                         {link.label} <span aria-hidden="true">→</span>
@@ -143,55 +190,50 @@ export default async function AboutPage() {
               </article>
             ))}
           </div>
-        </Container>
-      </section>
 
-      {/* 3. Campaigns and initiatives */}
-      <section aria-labelledby="work-h" className="py-16 sm:py-20">
-        <Container className="flex flex-col gap-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex flex-col gap-3">
-              <p className={eyebrow}>The work so far</p>
-              <h2 id="work-h" className={sectionHeading}>Campaigns &amp; initiatives</h2>
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-navy">Campaigns &amp; initiatives</h3>
+              <Link href="/campaigns" className="text-sm font-bold text-navy hover:text-help hover:underline">
+                See them all →
+              </Link>
             </div>
-            <Link href="/campaigns" className="shrink-0 font-bold text-navy hover:text-help hover:underline">
-              See them all →
-            </Link>
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {campaigns.map((campaign) => {
+                const sameSite = campaign.url!.startsWith("/");
+                const label = campaign.kind === "initiative" ? "Initiative" : "Campaign";
+                const content = (
+                  <>
+                    <span className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.08em]">
+                      <span className="text-olive">{label}</span>
+                      <span className="text-muted">· {CAMPAIGN_STATUS_LABELS[campaign.status]}</span>
+                    </span>
+                    <span className="font-display text-[22px] uppercase leading-tight text-navy group-hover:text-help">{campaign.name}</span>
+                    <span className="text-sm text-muted">{campaign.type}</span>
+                  </>
+                );
+                const cls = "group flex h-full flex-col gap-1.5 rounded-lg border border-line bg-white p-5 hover:border-navy";
+                return (
+                  <li key={campaign.id}>
+                    {sameSite ? (
+                      <Link href={campaign.url!} className={cls}>{content}</Link>
+                    ) : (
+                      <a href={campaign.url} className={cls}>{content}</a>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {campaigns.map((campaign) => {
-              const sameSite = campaign.url!.startsWith("/");
-              const label = campaign.kind === "initiative" ? "Initiative" : "Campaign";
-              const content = (
-                <>
-                  <span className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.08em]">
-                    <span className="text-olive">{label}</span>
-                    <span className="text-muted">· {CAMPAIGN_STATUS_LABELS[campaign.status]}</span>
-                  </span>
-                  <span className="font-display text-[22px] uppercase leading-tight text-navy group-hover:text-help">{campaign.name}</span>
-                  <span className="text-sm text-muted">{campaign.type}</span>
-                </>
-              );
-              const cls = "group flex h-full flex-col gap-1.5 rounded-lg border border-line bg-white p-5 hover:border-navy";
-              return (
-                <li key={campaign.id}>
-                  {sameSite ? (
-                    <Link href={campaign.url!} className={cls}>{content}</Link>
-                  ) : (
-                    <a href={campaign.url} className={cls}>{content}</a>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
         </Container>
       </section>
 
-      {/* 4. Why 22 */}
+      {/* 4. Why it exists: Why 22 */}
       <section aria-labelledby="why22-h" className="bg-navy py-16 text-white sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-[0.6fr_1.4fr_1fr] lg:items-start">
           <p aria-hidden="true" className="font-display text-[8rem] leading-none text-gold sm:text-[10rem]">22</p>
           <div id="why-22" className="scroll-mt-28">
+            <p className="label-caps mb-3 text-xs text-gold">Why it exists</p>
             <h2 id="why22-h" className="font-display text-[clamp(30px,3.6vw,46px)] uppercase leading-none">{why22.heading}</h2>
             <div className="mt-5 space-y-4">
               {why22.body.map((paragraph) => (

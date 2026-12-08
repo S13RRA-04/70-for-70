@@ -30,6 +30,7 @@ import { CTASection } from "@/components/shared/cta-section";
 import { ORG_SUPPORTING_LINE, ORG_SUPPORTING_STATEMENT, ORG_TAGLINE, SITE_NAME } from "@/lib/constants";
 import { INNER_RING_COLORS, OUTER_RING_COLORS } from "@/lib/ring-colors";
 import { pageMetadata } from "@/lib/metadata";
+import { PILLAR_WORK } from "@/lib/content/pillar-work";
 
 export const metadata = pageMetadata({
   title: "Our Mission: Connection, Mobilization, Impact",
@@ -145,48 +146,12 @@ const HOW_IT_WORKS = [
   },
 ] as const;
 
-/** The three pillars, each with what it offers today. Links mirror the site nav. */
-const PILLAR_WORK = [
-  {
-    icon: Link2,
-    pillar: "Connection",
-    title: "Find Support",
-    accent: "border-t-help",
-    text: "text-help",
-    body: "A directory of reviewed programs for veterans, first responders, and their families, crisis lines, a private depression check-in, and Voices For The 22: messages of support from public figures.",
-    links: [
-      { label: "Resource directory", href: "/resources" },
-      { label: "Depression check-in", href: "/resources/check-in" },
-      { label: "Voices For The 22", href: "/voices" },
-    ],
-  },
-  {
-    icon: Megaphone,
-    pillar: "Mobilization",
-    title: "Get Involved",
-    accent: "border-t-olive",
-    text: "text-olive",
-    body: "Campaigns with a finish line, like Tri For The 22, and ongoing initiatives: ROOTS For The 22 for the children of those who serve, For The 22: Live, and For The 22: SEEN. Plus volunteers and a founding team to build it.",
-    links: [
-      { label: "Campaigns & initiatives", href: "/campaigns" },
-      { label: "ROOTS For The 22", href: "/roots" },
-      { label: "Volunteer", href: "/volunteer" },
-    ],
-  },
-  {
-    icon: HeartHandshake,
-    pillar: "Impact",
-    title: "See the Impact",
-    accent: "border-t-impact",
-    text: "text-impact",
-    body: "Every campaign raises money for confirmed nonprofits doing the work, toward one shared goal. Donors give directly to those organizations, and the totals are published.",
-    links: [
-      { label: "Impact report", href: "/impact" },
-      { label: "The $70K Mission", href: "/70k" },
-      { label: "Transparency", href: "/transparency" },
-    ],
-  },
-] as const;
+/** Icon and accent per pillar; the copy itself lives in src/lib/content/pillar-work.ts. */
+const PILLAR_STYLE = {
+  connection: { icon: Link2, accent: "border-t-help", text: "text-help" },
+  mobilization: { icon: Megaphone, accent: "border-t-olive", text: "text-olive" },
+  impact: { icon: HeartHandshake, accent: "border-t-impact", text: "text-impact" },
+} as const;
 
 const WHAT_WE_ARE_NOT = [
   {
@@ -395,10 +360,12 @@ export default function MissionPage() {
             </p>
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {PILLAR_WORK.map((item) => (
-              <div key={item.pillar} className={`flex flex-col rounded-xl border border-t-4 border-line bg-white p-7 ${item.accent}`}>
-                <item.icon className={`h-6 w-6 ${item.text}`} aria-hidden="true" />
-                <p className={`mt-4 label-caps text-xs ${item.text}`}>{item.pillar}</p>
+            {PILLAR_WORK.map((item) => {
+              const style = PILLAR_STYLE[item.id];
+              return (
+              <div key={item.id} className={`flex flex-col rounded-xl border border-t-4 border-line bg-white p-7 ${style.accent}`}>
+                <style.icon className={`h-6 w-6 ${style.text}`} aria-hidden="true" />
+                <p className={`mt-4 label-caps text-xs ${style.text}`}>{item.pillar}</p>
                 <h3 className="mt-1 font-display text-2xl uppercase text-ink">{item.title}</h3>
                 <p className="mt-2 text-base leading-relaxed text-charcoal-light">{item.body}</p>
                 <ul className="mt-auto flex flex-col gap-1.5 border-t border-line pt-4 text-sm">
@@ -411,7 +378,8 @@ export default function MissionPage() {
                   ))}
                 </ul>
               </div>
-            ))}
+              );
+            })}
           </div>
           <p className="mx-auto mt-10 max-w-2xl text-balance text-center font-display text-2xl uppercase text-ink sm:text-3xl">
             For The 22 does not exist to duplicate good programs. It exists to help people find
