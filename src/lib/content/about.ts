@@ -1,15 +1,15 @@
 /**
- * Athlete profile copy for the About page. This is Cody's own account —
- * kept as data rather than hard-coded JSX so it can be revised without
- * touching components. `portraitUrl` is unset pending photography — see
- * MediaPlaceholder for how that's handled without a visible TODO label.
+ * Copy for the About page (/about). The founder's story is Cody's own
+ * account, in his words — kept as data so it can be revised without touching
+ * components. The page leads with For The 22 as an organization (what it
+ * does, live numbers, campaigns and initiatives) and tells the founder's
+ * story after that.
  *
- * The About page itself is a hand-composed editorial arc (Service → After →
- * Turning Point → Movement → For The 22 → The Mark), not a generic loop over
- * this data — `ABOUT_CHAPTERS` below is only the rail/indicator nav metadata.
  * Content lives in the flat `SUBSECTIONS` map so `findAboutSubsection()` keeps
  * working as a stable by-id lookup for other pages (home, /advocacy) that
- * link to or excerpt specific pieces without reproducing them.
+ * link to or excerpt specific pieces without reproducing them. Anchors other
+ * pages link to (#founders-story, #my-story, #why-22, #why-black,
+ * #the-mark, #mission-going) must keep existing on the page.
  *
  * Personal/biographical content — anything about Cody himself — lives only
  * on this page (/about). Other pages that used to reproduce excerpts of it
@@ -109,8 +109,8 @@ const SUBSECTIONS = {
     id: "mission-going",
     heading: "Where the Mission Is Going",
     body: [
-      "Tri For The 22 has a finish line. For The 22 doesn't. The resource directory keeps growing, the network of beneficiaries and campaign partners keeps expanding, and new campaigns will carry the mission forward long after Chattanooga.",
-      "This started as one veteran's idea, but it isn't a one-man operation anymore — it's founder-led and supported by a growing network of volunteers, organizations, clubs, businesses, and campaign partners who've chosen to stand with it. I started it. It's meant to outlast me.",
+      "Tri For The 22 has a finish line. For The 22 doesn't. The resource directory keeps growing, ROOTS is working to bring mental health education to the children of those who serve, Voices For The 22 keeps carrying messages of support, and new campaigns will carry the mission forward long after Chattanooga.",
+      "This started as one veteran's idea, but it was never meant to be a one-man operation. I'm building a founding team, alongside a growing network of volunteers, organizations, businesses, and campaign partners who've chosen to stand with it. I started it. It's meant to outlast me.",
     ],
   },
 } as const satisfies Record<string, AboutSubsection>;
@@ -131,29 +131,6 @@ export const ABOUT_CONTENT: AboutContent = {
 export function findAboutSubsection(id: string): AboutSubsection | undefined {
   return (SUBSECTIONS as Record<string, AboutSubsection>)[id];
 }
-
-export interface AboutChapter {
-  id: string;
-  number: string;
-  label: string;
-}
-
-/**
- * The 5 chapters shown in the About page's sticky rail (desktop) / compact
- * indicator (mobile). Nav metadata only — each chapter's actual content is
- * hand-composed in the page since every chapter has a distinct layout
- * (alternating image/text, full-bleed memorial, annotated mark). The
- * endurance/training chronology ("Movement") lives on the campaign
- * subdomain's Story page, not here — see src/lib/content/the-story.ts.
- */
-export const ABOUT_CHAPTERS: AboutChapter[] = [
-  { id: "service", number: "01", label: "Service" },
-  { id: "after", number: "02", label: "After" },
-  { id: "turning-point", number: "03", label: "Turning Point" },
-  { id: "for-the-22", number: "04", label: "For The 22" },
-  { id: "the-mark", number: "05", label: "The Mark" },
-  { id: "mission-going", number: "06", label: "What's Next" },
-];
 
 /**
  * Re-exported from src/lib/ring-colors.ts, which is the canonical source now
