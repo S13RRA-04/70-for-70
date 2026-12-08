@@ -4,7 +4,7 @@ import { ArrowRight, LifeBuoy } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { PageHero } from "@/components/shared/page-hero";
 import { MarkDiagram } from "@/components/about/mark-diagram";
-import { ABOUT_CONTENT, findAboutSubsection } from "@/lib/content/about";
+import { ABOUT_CONTENT, WHY_22_MEANING, findAboutSubsection } from "@/lib/content/about";
 import { CAMPAIGN_STATUS_LABELS, MOVEMENT_CAMPAIGNS, SITE_NAME, isCurrentCampaign } from "@/lib/constants";
 import { getMissionMetrics } from "@/lib/data/mission-metrics";
 import { getPartners } from "@/lib/data/partners";
@@ -138,7 +138,13 @@ export default async function AboutPage() {
           ) : undefined
         }
       >
-        <p className="label-caps text-steel">Connection · Mobilization · Impact</p>
+        <p className="max-w-xl border-l-4 border-gold pl-4 text-base leading-relaxed text-navy">
+          <strong>The name:</strong> {WHY_22_MEANING.short}{" "}
+          <a href="#why-22" className="font-semibold text-help underline underline-offset-2 hover:text-help-dark">
+            Why 22?
+          </a>
+        </p>
+        <p className="mt-4 label-caps text-steel">Connection · Mobilization · Impact · Because 22 ≠ 0</p>
       </PageHero>
 
       {/* 2. The short version: what it is, what it does, why it exists */}
@@ -235,7 +241,12 @@ export default async function AboutPage() {
           <div id="why-22" className="scroll-mt-28">
             <p className="label-caps mb-3 text-xs text-gold">Why it exists</p>
             <h2 id="why22-h" className="font-display text-[clamp(30px,3.6vw,46px)] uppercase leading-none">{why22.heading}</h2>
-            <div className="mt-5 space-y-4">
+            <p className="mt-5 text-xl font-semibold leading-snug text-white">{WHY_22_MEANING.short}</p>
+            <p className="mt-2 text-base leading-relaxed text-mist">{WHY_22_MEANING.source}</p>
+            <p className="mt-4 border-l-4 border-gold pl-4 font-display text-[clamp(20px,2.2vw,26px)] uppercase leading-tight text-gold">
+              {WHY_22_MEANING.zero}
+            </p>
+            <div className="mt-6 space-y-4">
               {why22.body.map((paragraph) => (
                 <p key={paragraph} className="text-base leading-relaxed text-mist">{paragraph}</p>
               ))}

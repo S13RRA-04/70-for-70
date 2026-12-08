@@ -115,6 +115,17 @@ const SUBSECTIONS = {
   },
 } as const satisfies Record<string, AboutSubsection>;
 
+/**
+ * What "22" means, stated plainly. Shown in the About hero and at the top of
+ * its "Why 22?" section, ahead of the fuller context in the why-22 body
+ * (which explains that 22 is a symbol, not today's number).
+ */
+export const WHY_22_MEANING = {
+  short: "22 stands for the estimated 22 veterans lost to suicide every day.",
+  source: "The figure comes from the VA's 2012 Suicide Data Report.",
+  zero: "Because 22 ≠ 0: as long as that number isn't zero, the work isn't done.",
+} as const;
+
 export interface AboutContent {
   name: string;
   tagline: string;
