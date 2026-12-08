@@ -40,6 +40,12 @@ test.describe("ROOTS For The 22", () => {
     await expect(page.getByRole("link", { name: "In crisis? Get help now" })).toHaveAttribute("href", "/crisis");
   });
 
+  test("invites volunteers", async ({ page }) => {
+    await page.goto("/roots");
+    await expect(page.getByRole("heading", { name: "Volunteer with ROOTS" })).toBeVisible();
+    await expect(page.locator("#get-involved").getByRole("link", { name: /^Volunteer/ })).toHaveAttribute("href", "/volunteer");
+  });
+
   test("appears in the campaigns collection", async ({ page }) => {
     await page.goto("/campaigns");
     await expect(page.getByRole("heading", { name: "ROOTS For The 22" })).toBeVisible();

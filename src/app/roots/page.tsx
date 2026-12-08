@@ -283,6 +283,18 @@ export default async function RootsPage({ searchParams }: { searchParams: Promis
             </article>
           </div>
 
+          <div className="flex flex-col gap-4 rounded-xl border border-l-4 border-line border-l-roots bg-roots-tint px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 className="font-display text-[24px] uppercase leading-none text-navy">Volunteer with ROOTS</h3>
+              <p className="mt-1.5 text-[15px] text-copy">
+                Background in education, mental health, or community outreach? Lend your time and experience to help build ROOTS.
+              </p>
+            </div>
+            <Link href="/volunteer" className={cn(btnSecondary, "shrink-0")}>
+              Volunteer <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
           <div id="roots-form" className="grid scroll-mt-24 gap-8 rounded-xl border border-line bg-white p-6 sm:p-10 lg:grid-cols-[1fr_1.6fr]">
             <div className="flex flex-col gap-3">
               <h3 className="font-display text-[30px] uppercase leading-none text-navy">Reach out to ROOTS</h3>

@@ -78,6 +78,13 @@ export default function VolunteerPage() {
               If this mission speaks to you
             </h2>
             <p className="text-lg leading-relaxed text-copy">I&apos;d love to hear from you.</p>
+            <p className="text-sm text-muted">
+              Interested in a leadership role?{" "}
+              <Link href="/founding-team" className="font-semibold text-help underline underline-offset-2 hover:text-help-dark">
+                See the founding team roles
+              </Link>
+              .
+            </p>
           </div>
           <VolunteerForm />
         </Container>
