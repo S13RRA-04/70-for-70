@@ -24,7 +24,7 @@ export default function VeteranBrandsPage() {
   return (
     <>
       <PageHero
-        pillar="mobilization"
+        pillar="neutral"
         eyebrow="Shop with purpose"
         title="Brands that support veterans & first responders"
         description={`Every brand listed here is veteran-owned, first-responder-owned, gives back a share of what you spend to those causes, or some combination of the three — separated by what they actually sell, from coffee to apparel to gear. ${SITE_NAME} doesn't receive anything from these purchases — this is just a curated way to point everyday spending toward people who served.`}

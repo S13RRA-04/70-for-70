@@ -77,8 +77,6 @@ export const ORG_PILLARS: readonly OrgPillar[] = [
       { label: "Founding Team", href: "/founding-team" },
       { label: "Partners & network", href: "/network" },
       { label: "Awareness calendar", href: "/awareness" },
-      { label: "For The 22 Store", href: "/store" },
-      { label: "Shop With Purpose", href: "/veteran-brands" },
       // Initiatives: ongoing programs, as opposed to time-bound campaigns.
       // The Voices participation side (talent portal); the messages
       // themselves are under Find Support.
@@ -151,9 +149,15 @@ export function isPathWithin(pathname: string, href: string): boolean {
  * marks only the group owning the longest match, never both.
  */
 export function currentNavSection(pathname: string): string | null {
-  const hrefs = [...ORG_PILLARS.flatMap((p) => p.links), ...ORG_ABOUT_LINKS].map((link) => link.href.split("#")[0] || "/");
+  const hrefs = [...ORG_PILLARS.flatMap((p) => p.links), ...ORG_SHOP_LINKS, ...ORG_ABOUT_LINKS].map((link) => link.href.split("#")[0] || "/");
   return hrefs.filter((href) => isPathWithin(pathname, href)).sort((a, b) => b.length - a.length)[0] ?? null;
 }
+
+/** The top-bar "Shop" group: For The 22's own store and the veteran-owned brand directory. Outside the three pillars. */
+export const ORG_SHOP_LINKS: NavLink[] = [
+  { label: "For The 22 Store", href: "/store" },
+  { label: "Shop With Purpose", href: "/veteran-brands" },
+];
 
 /** The org nav/footer group that sits outside the three pillars. */
 export const ORG_ABOUT_LINKS: NavLink[] = [

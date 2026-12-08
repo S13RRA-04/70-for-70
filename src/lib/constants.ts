@@ -3,7 +3,7 @@ import type { CampaignStatus, MovementCampaign } from "@/types/organization";
 import type { CampaignSlug } from "@/lib/site-mode";
 import { HAS_LISTED_AUCTION_ITEMS } from "@/lib/content/live-auction";
 import { formatCurrency } from "@/lib/utils";
-import { ORG_ABOUT_LINKS, ORG_PILLARS } from "@/lib/pillars";
+import { ORG_ABOUT_LINKS, ORG_PILLARS, ORG_SHOP_LINKS } from "@/lib/pillars";
 
 /** The project's name — used in the header, footer, legal copy, and site-wide metadata. Not an organization name; see PROJECT_POSITIONING. */
 export const SITE_NAME = "For The 22";
@@ -322,6 +322,7 @@ export function isCurrentCampaign(
 export const ORG_NAV_LINKS: NavEntry[] = [
   // One dropdown per mission pillar — see src/lib/pillars.ts.
   ...ORG_PILLARS.map((p) => ({ label: p.navLabel, pillar: p.id, children: p.links })),
+  { label: "Shop", children: ORG_SHOP_LINKS },
   { label: "About", children: ORG_ABOUT_LINKS },
   { label: "Get Help Now", href: "/crisis" },
 ];

@@ -21,7 +21,7 @@ export default function StorePage() {
   return (
     <>
     <PageHero
-      pillar="mobilization"
+      pillar="neutral"
       eyebrow="Store"
       title="Shop the mission"
       description={`${SITE_NAME} has two independent merchandise destinations. Choose the store based on where you want your purchase to make an impact.`}
