@@ -118,7 +118,14 @@ const allRows = [...resourcesByKey.entries()].map(([key, resource]) => ({
 const onlyArgument = process.argv.find((argument) => argument.startsWith("--only="))?.slice("--only=".length);
 if (onlyArgument && onlyArgument !== "gap") throw new Error("--only supports: gap");
 const onlyKeys = onlyArgument === "gap" ? new Set(VERIFIED_GAP_RESOURCES.map(resourceKey)) : null;
-const rows = onlyKeys ? allRows.filter((row) => onlyKeys.has(row.resource_key)) : allRows;
+// --key=<resource_key> (repeatable) narrows the sync to specific records, e.g.
+// one newly added listing, so nothing else in the database is rewritten.
+const keyArguments = process.argv.filter((argument) => argument.startsWith("--key=")).map((argument) => argument.slice("--key=".length));
+const unknownKeys = keyArguments.filter((key) => !resourcesByKey.has(key));
+if (unknownKeys.length > 0) throw new Error(`Unknown resource key(s): ${unknownKeys.join(", ")}`);
+const rows = allRows
+  .filter((row) => !onlyKeys || onlyKeys.has(row.resource_key))
+  .filter((row) => keyArguments.length === 0 || keyArguments.includes(row.resource_key));
 const dryRun = process.argv.includes("--dry-run");
 
 const columns = Object.keys(rows[0]);

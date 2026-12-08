@@ -2182,4 +2182,21 @@ export const VERIFIED_GAP_RESOURCES: Resource[] = [
     serviceTags: ["peer-hotline", "critical-incident", "fire-ems"], serviceType: "Peer support", deliveryMethods: ["Telephone", "In-person"], applicationStatus: "ongoing", selfReferral: true, peerLed: true, firstResponderLed: true,
     organizationType: "government", verificationStatus: "verified", verifiedDate: VERIFIED_DATE, reviewDue: VOLATILE_REVIEW_DUE, verificationUrl: "https://fems.dc.gov/page/stress-management-resources",
   },
+
+  // ---------------------------------------------------------------------
+  // Youth & family mental health education (December 8, 2026)
+  // ---------------------------------------------------------------------
+  {
+    // Not veteran- or first-responder-specific, and not a direct service:
+    // listed for the kids and teens in these families, and the teachers and
+    // coaches around them. A fiscally sponsored fund of the Entertainment
+    // Industry Foundation (501(c)(3), EIN 95-1644609), per the site footer.
+    name: "Kevin Love Fund",
+    url: "https://kevinlovefund.org/",
+    description: "Mental health education organization founded by NBA player Kevin Love to break the stigma around mental health. It offers a school mental health curriculum for teachers, coaches, and school counselors, and a student resource page of crisis lines, apps, and places to find support.",
+    needCategoryIds: ["mental-health", "family-support"], audienceTags: ["Family"], cost: COST_NOT_STATED, geographicScope: "Nationwide and online",
+    eligibility: "Students and young people; the curriculum is for teachers, coaches, and school counselors.", availability: "Education and referral, not counseling or crisis care. In a crisis, call or text 988.", situationalTags: ["children-dependents"],
+    serviceTags: ["mental-health-education", "stigma-reduction", "school-curriculum", "information-referral"], serviceType: "Education & resource directory", deliveryMethods: ["Online"], applicationStatus: "ongoing", selfReferral: true, virtualAvailable: true,
+    organizationType: "nonprofit", verificationStatus: "verified", verifiedDate: "2026-12-08", reviewDue: "2027-06-08", verificationUrl: "https://kevinlovefund.org/about-us/",
+  },
 ];
