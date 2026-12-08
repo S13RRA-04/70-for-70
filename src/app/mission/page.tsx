@@ -138,6 +138,54 @@ const HOW_IT_WORKS = [
     title: "Every Resource Is Reviewed",
     body: "Submissions come from the community and are checked for legitimacy and relevance before going live.",
   },
+  {
+    number: "03",
+    title: "Not Sure Where to Start?",
+    body: "Answer a few private questions for a short list of programs, or take a 2-minute depression check-in. Nothing you enter is saved.",
+  },
+] as const;
+
+/** The three pillars, each with what it offers today. Links mirror the site nav. */
+const PILLAR_WORK = [
+  {
+    icon: Link2,
+    pillar: "Connection",
+    title: "Find Support",
+    accent: "border-t-help",
+    text: "text-help",
+    body: "A directory of reviewed programs for veterans, first responders, and their families, crisis lines, a private depression check-in, and Voices For The 22: messages of support from public figures.",
+    links: [
+      { label: "Resource directory", href: "/resources" },
+      { label: "Depression check-in", href: "/resources/check-in" },
+      { label: "Voices For The 22", href: "/voices" },
+    ],
+  },
+  {
+    icon: Megaphone,
+    pillar: "Mobilization",
+    title: "Get Involved",
+    accent: "border-t-olive",
+    text: "text-olive",
+    body: "Campaigns with a finish line, like Tri For The 22, and ongoing initiatives: ROOTS For The 22 for the children of those who serve, For The 22: Live, and For The 22: SEEN. Plus volunteers and a founding team to build it.",
+    links: [
+      { label: "Campaigns & initiatives", href: "/campaigns" },
+      { label: "ROOTS For The 22", href: "/roots" },
+      { label: "Volunteer", href: "/volunteer" },
+    ],
+  },
+  {
+    icon: HeartHandshake,
+    pillar: "Impact",
+    title: "See the Impact",
+    accent: "border-t-impact",
+    text: "text-impact",
+    body: "Every campaign raises money for confirmed nonprofits doing the work, toward one shared goal. Donors give directly to those organizations, and the totals are published.",
+    links: [
+      { label: "Impact report", href: "/impact" },
+      { label: "The $70K Mission", href: "/70k" },
+      { label: "Transparency", href: "/transparency" },
+    ],
+  },
 ] as const;
 
 const WHAT_WE_ARE_NOT = [
@@ -156,6 +204,10 @@ const WHAT_WE_ARE_NOT = [
   {
     title: "Not the Operator of Listed Programs",
     body: "We connect people to third-party programs and services — we don't run them.",
+  },
+  {
+    title: "Not a Charity Collecting Donations",
+    body: "We're an independent initiative, not a registered nonprofit. Donations go directly to the beneficiary nonprofits.",
   },
 ] as const;
 
@@ -298,7 +350,7 @@ export default function MissionPage() {
       <section className="border-t border-ink/10 bg-off-white py-16 sm:py-20">
         <Container>
           <SectionHeading eyebrow="The Process" title="How the Directory Works" />
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div className="mt-8 grid gap-6 sm:grid-cols-3">
             {HOW_IT_WORKS.map((step, i) => (
               <div key={step.number} className="relative border border-ink/10 bg-sand-light/40 p-8">
                 <span className="font-display text-5xl text-bronze/60">{step.number}</span>
@@ -319,60 +371,47 @@ export default function MissionPage() {
             Raising awareness of the challenges carried by those who serve supports this mission —
             it&apos;s part of why the directory exists at {SITE_NAME}, not a separate goal of its own.
           </p>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-charcoal-light">
+          <p className="mx-auto mt-3 flex max-w-2xl flex-wrap justify-center gap-x-6 gap-y-2 text-center text-sm text-charcoal-light">
             <Link href="/standards" className="font-semibold text-bronze hover:text-bronze-dark">
               How Resources Are Reviewed &rarr;
+            </Link>
+            <Link href="/resources/guide" className="font-semibold text-bronze hover:text-bronze-dark">
+              Help Me Figure It Out &rarr;
+            </Link>
+            <Link href="/resources/check-in" className="font-semibold text-bronze hover:text-bronze-dark">
+              Depression Check-In &rarr;
             </Link>
           </p>
         </Container>
       </section>
 
-      {/* How We Move the Mission Forward — the two arms of the org (Connect
-          = the directory, Mobilize = the campaigns), added so the mission
-          reads as connect + mobilize rather than directory-only. Cards carry
-          the plan's exact copy; the closing line is the anti-duplication
-          position statement. */}
+      {/* How We Move the Mission Forward: one card per pillar, matching the site's three-part structure. */}
       <section id="move-the-mission" className="scroll-mt-28 border-t border-ink/10 bg-off-white py-16 sm:py-20">
         <Container>
-          <SectionHeading eyebrow="Connect + Mobilize" title="How We Move the Mission Forward" />
+          <SectionHeading eyebrow="Connection · Mobilization · Impact" title="How We Move the Mission Forward" />
           <div className="mx-auto mt-6 max-w-2xl border-y border-bronze/30 py-6 text-center">
             <p className="font-display text-3xl uppercase text-ink sm:text-4xl">
               {ORG_SUPPORTING_LINE}
             </p>
           </div>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
-            <div className="border border-ink/10 bg-sand-light/40 p-8">
-              <Link2 className="h-6 w-6 text-bronze" aria-hidden="true" />
-              <h3 className="mt-4 font-display text-2xl uppercase text-ink">
-                Connect
-              </h3>
-              <p className="mt-2 text-base leading-relaxed text-charcoal-light">
-                We maintain and grow a directory of programs, services, and communities serving
-                veterans, first responders, and their families.
-              </p>
-              <Link
-                href="/resources"
-                className="mt-4 inline-flex text-sm font-semibold uppercase tracking-wide text-bronze hover:text-bronze-dark"
-              >
-                Explore the Directory &rarr;
-              </Link>
-            </div>
-            <div className="border border-ink/10 bg-sand-light/40 p-8">
-              <Megaphone className="h-6 w-6 text-bronze" aria-hidden="true" />
-              <h3 className="mt-4 font-display text-2xl uppercase text-ink">
-                Mobilize
-              </h3>
-              <p className="mt-2 text-base leading-relaxed text-charcoal-light">
-                We build campaigns, challenges, events, partnerships, and stories that direct
-                attention and support toward organizations already doing the work.
-              </p>
-              <Link
-                href="/campaigns"
-                className="mt-4 inline-flex text-sm font-semibold uppercase tracking-wide text-bronze hover:text-bronze-dark"
-              >
-                See the Campaigns &rarr;
-              </Link>
-            </div>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {PILLAR_WORK.map((item) => (
+              <div key={item.pillar} className={`flex flex-col rounded-xl border border-t-4 border-line bg-white p-7 ${item.accent}`}>
+                <item.icon className={`h-6 w-6 ${item.text}`} aria-hidden="true" />
+                <p className={`mt-4 label-caps text-xs ${item.text}`}>{item.pillar}</p>
+                <h3 className="mt-1 font-display text-2xl uppercase text-ink">{item.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-charcoal-light">{item.body}</p>
+                <ul className="mt-auto flex flex-col gap-1.5 border-t border-line pt-4 text-sm">
+                  {item.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className="font-semibold text-navy hover:text-help hover:underline">
+                        {link.label} &rarr;
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
           <p className="mx-auto mt-10 max-w-2xl text-balance text-center font-display text-2xl uppercase text-ink sm:text-3xl">
             For The 22 does not exist to duplicate good programs. It exists to help people find
@@ -385,7 +424,7 @@ export default function MissionPage() {
       <section className="bg-ink py-16 text-off-white sm:py-20">
         <Container>
           <SectionHeading tone="dark" eyebrow="For Clarity" title="What For The 22 Is Not" />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {WHAT_WE_ARE_NOT.map((item) => (
               <div key={item.title} className="flex gap-4 border border-off-white/15 p-6">
                 <Ban className="h-5 w-5 shrink-0 text-off-white/40" aria-hidden="true" />
@@ -402,10 +441,11 @@ export default function MissionPage() {
       </section>
 
       <CTASection
-        title="Find a Resource, or Get Help Right Now"
+        title="Find a Resource, Get Help, or Get Involved"
         buttons={[
           { label: "Find Resources", href: "/resources" },
           { label: "Need Help Now", href: "/crisis", variant: "secondary" },
+          { label: "Get Involved", href: "/campaigns", variant: "secondary" },
         ]}
       />
     </>

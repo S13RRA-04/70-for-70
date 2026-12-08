@@ -27,7 +27,7 @@ export const metadata = pageMetadata({
 
 const PILLARS = [
   { name: "Connection", detail: "Connect people with vetted resources for veterans, first responders, and their families." },
-  { name: "Mobilization", detail: "Mobilize communities through endurance, music, and awareness campaigns." },
+  { name: "Mobilization", detail: "Mobilize communities through campaigns and ongoing initiatives: endurance events, music, art, messages of support, and youth mental health education." },
   { name: "Impact", detail: "Direct support to confirmed nonprofit beneficiaries — donations go straight to them." },
 ] as const;
 
@@ -42,7 +42,9 @@ export default async function FactSheetPage() {
     getFundraisingImpactStats(),
     getPartners(),
   ]);
-  const currentCampaigns = MOVEMENT_CAMPAIGNS.filter(isCurrentCampaign);
+  const current = MOVEMENT_CAMPAIGNS.filter(isCurrentCampaign);
+  const currentCampaigns = current.filter((c) => c.kind !== "initiative");
+  const initiatives = current.filter((c) => c.kind === "initiative");
 
   return (
     <section data-print-sheet className="py-12 print:py-0">
@@ -130,6 +132,19 @@ export default async function FactSheetPage() {
               ))}
             </ul>
           </FactBlock>
+
+          {initiatives.length > 0 && (
+            <FactBlock title="Initiatives">
+              <ul className="space-y-1 text-sm">
+                {initiatives.map((initiative) => (
+                  <li key={initiative.id}>
+                    <strong>{initiative.name}</strong> — {initiative.type}
+                    {initiative.status === "in-development" ? " (in development)" : ""}
+                  </li>
+                ))}
+              </ul>
+            </FactBlock>
+          )}
 
           <FactBlock title="Status">
             <p className="text-sm">

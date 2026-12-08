@@ -25,7 +25,7 @@ import {
 import { getPartners } from "@/lib/data/partners";
 import { getMissionMetrics } from "@/lib/data/mission-metrics";
 import { getFundraisingImpactStats } from "@/lib/data/fundraising-impact";
-import { BENEFICIARY_FACT_FILES, MEDIA_APPEARANCES, PRESS_PHOTOS, PRESS_QUOTES } from "@/lib/content/press";
+import { BENEFICIARY_FACT_FILES, MEDIA_APPEARANCES, PRESS_PHOTOS, PRESS_QUOTES, STORY_ANGLES } from "@/lib/content/press";
 import {
   CAMPAIGN_STATUS_LABELS,
   CONTACT_EMAIL,
@@ -80,7 +80,12 @@ export default async function PressPage() {
     getFundraisingImpactStats(),
     getPartners(),
   ]);
-  const currentCampaigns = MOVEMENT_CAMPAIGNS.filter(isCurrentCampaign);
+  const current = MOVEMENT_CAMPAIGNS.filter(isCurrentCampaign);
+  const campaignGroups = [
+    { title: "Current campaigns", items: current.filter((c) => c.kind !== "initiative") },
+    { title: "Initiatives", items: current.filter((c) => c.kind === "initiative") },
+    { title: "Completed campaigns", items: MOVEMENT_CAMPAIGNS.filter((c) => c.status === "complete" && c.url) },
+  ].filter((group) => group.items.length > 0);
   const contactHref = mediaInquiryHref(CONTACT_EMAIL, "/contact");
   const verifiedOn = formatDateLong(fundraising.updatedAt);
 
@@ -101,7 +106,7 @@ export default async function PressPage() {
     { id: "facts", label: "Facts & verification" },
     hasQuotes && { id: "quotes", label: "Quotes" },
     hasBeneficiaries && { id: "beneficiaries", label: "Beneficiaries" },
-    { id: "campaigns", label: "Current campaigns" },
+    { id: "campaigns", label: "Campaigns & initiatives" },
     { id: "contact", label: "Media contact" },
     { id: "brand", label: "Brand reference" },
   ].filter((item): item is PressNavItem => Boolean(item));
@@ -232,8 +237,8 @@ export default async function PressPage() {
             <span className="block font-semibold text-navy">{ORG_TAGLINE}</span>
             <span className="mt-2 block">
               An independent, veteran-founded initiative connecting veterans, first responders, and
-              families with trusted resources — and mobilizing communities through endurance athletics,
-              music, and fundraising.
+              families with trusted resources, and mobilizing communities through campaigns like Tri For
+              The 22 and initiatives like Voices For The 22 and ROOTS For The 22.
             </span>
           </>
         }
@@ -262,7 +267,7 @@ export default async function PressPage() {
             <PressSection
               id="story-ideas"
               title="Current Story Opportunities"
-              description="Three angles for regional reporters, each with links to verify the facts."
+              description={`${STORY_ANGLES.length} angles for regional reporters, each with links to verify the facts.`}
             >
               <StoryAngles />
             </PressSection>
@@ -340,50 +345,42 @@ export default async function PressPage() {
                 <BeneficiaryFactFiles />
               </PressSection>
             )}
-            <PressSection id="campaigns" title="Current Campaigns">
-              <ul className="grid gap-4 sm:grid-cols-2">
-                {currentCampaigns.map((campaign) => {
-                  const isSameSite = "url" in campaign && campaign.url.startsWith("/");
-                  const statusLine = [
-                    CAMPAIGN_STATUS_LABELS[campaign.status],
-                    campaign.type,
-                    campaign.location,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ");
-                  return (
-                    <li key={campaign.name} className="rounded-xl border border-line bg-white p-5">
-                      <p className="text-xs font-bold uppercase tracking-[0.2em] text-bronze">
-                        {statusLine}
-                      </p>
-                      <p className="mt-1 font-display text-xl uppercase text-ink">
-                        {campaign.name}
-                      </p>
-                      {"description" in campaign && (
-                        <p className="mt-2 text-sm leading-relaxed text-charcoal-light">
-                          {campaign.description}
-                        </p>
-                      )}
-                      {"url" in campaign &&
-                        (isSameSite ? (
-                          <Link
-                            href={campaign.url}
-                            className="mt-3 inline-flex text-sm font-semibold uppercase tracking-wide text-bronze hover:text-bronze-dark"
-                          >
-                            {campaign.name} &rarr;
-                          </Link>
-                        ) : (
-                          <a
-                            href={campaign.url}
-                            className="mt-3 inline-flex text-sm font-semibold uppercase tracking-wide text-bronze hover:text-bronze-dark"
-                          >
-                            {campaign.name} &rarr;
-                          </a>
-                        ))}
-                    </li>
-                  );
-                })}
-              </ul>
+            <PressSection id="campaigns" title="Campaigns & Initiatives">
+              <div className="space-y-8">
+                {campaignGroups.map((group) => (
+                  <div key={group.title}>
+                    <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-charcoal-light">{group.title}</h3>
+                    <ul className="mt-3 grid gap-4 sm:grid-cols-2">
+                      {group.items.map((campaign) => {
+                        const url = campaign.url!;
+                        const isSameSite = url.startsWith("/");
+                        const statusLine = [CAMPAIGN_STATUS_LABELS[campaign.status], campaign.type, campaign.location]
+                          .filter(Boolean)
+                          .join(" · ");
+                        const linkClassName = "mt-3 inline-flex text-sm font-semibold uppercase tracking-wide text-bronze hover:text-bronze-dark";
+                        return (
+                          <li key={campaign.id} className="rounded-xl border border-line bg-white p-5">
+                            <p className="text-xs font-bold uppercase tracking-[0.2em] text-bronze">{statusLine}</p>
+                            <p className="mt-1 font-display text-xl uppercase text-ink">{campaign.name}</p>
+                            {campaign.description && (
+                              <p className="mt-2 text-sm leading-relaxed text-charcoal-light">{campaign.description}</p>
+                            )}
+                            {isSameSite ? (
+                              <Link href={url} className={linkClassName}>
+                                {campaign.name} &rarr;
+                              </Link>
+                            ) : (
+                              <a href={url} className={linkClassName}>
+                                {campaign.name} &rarr;
+                              </a>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </div>
               <p className="mt-4 text-sm text-charcoal-light">
                 Covering the triathlon specifically? The{" "}
                 <Link href="/campaigns/tri" className={linkClass}>

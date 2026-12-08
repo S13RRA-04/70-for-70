@@ -1,4 +1,5 @@
 import { LIVE_CAMPAIGN_URL, SITE_URL, TRI_PAGE_URL } from "@/lib/constants";
+import { ROOTS_PATH } from "@/lib/content/roots";
 import { HAS_LISTED_AUCTION_ITEMS } from "@/lib/content/live-auction";
 
 /** Reusable, approved organizational press copy. */
@@ -126,6 +127,24 @@ export const STORY_ANGLES: readonly StoryAngle[] = [
       HAS_LISTED_AUCTION_ITEMS
         ? { label: "Silent auction items", href: `${LIVE_CAMPAIGN_URL}/auction` }
         : { label: "For The 22: Live", href: LIVE_CAMPAIGN_URL },
+    ],
+  },
+  {
+    // Outreach only, never partnership: name no school system as a partner.
+    label: "Huntsville · Schools",
+    headline: "Stronger Roots: Supporting the Kids of Those Who Serve",
+    pitch:
+      "ROOTS For The 22 is a new, early-stage initiative to connect North Alabama schools and service-connected families with mental health education and trusted support for the children of military personnel, veterans, and first responders. Outreach has begun; formal partnerships are still in development.",
+    sources: [{ label: "ROOTS For The 22", href: `${SITE_URL}${ROOTS_PATH}` }],
+  },
+  {
+    label: "Community · Volunteers",
+    headline: "A Veteran-Founded Initiative Is Recruiting Its Founding Team",
+    pitch:
+      "For The 22 is looking for volunteers and founding team members in operations, community outreach, fundraising, communications, and nonprofit legal, financial, and mental health education roles to help turn one veteran's mission into a lasting organization.",
+    sources: [
+      { label: "Founding team roles", href: `${SITE_URL}/founding-team` },
+      { label: "Volunteer", href: `${SITE_URL}/volunteer` },
     ],
   },
 ];
