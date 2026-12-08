@@ -36,14 +36,11 @@ import type { MovementCampaign } from "@/types/organization";
  * announcements on /campaigns/journal.
  */
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { fundraisingGoal } = await getMissionMetrics();
-  return pageMetadata({
-    title: "Campaigns: Tri, Ruck, Live, SEEN & Voices For The 22",
-    description: `Tri, Ruck, Live, and SEEN raise money toward ${SITE_NAME}'s shared ${formatCurrency(fundraisingGoal ?? FUNDRAISING_GOAL)} goal for veterans and first responders; Voices For The 22 carries messages of support to them and their families.`,
-    canonical: "/campaigns",
-  });
-}
+export const metadata: Metadata = pageMetadata({
+  title: "Campaigns: Tri, Ruck, Live, SEEN & Voices For The 22",
+  description: `Movement creates momentum. ${SITE_NAME}'s campaigns (Tri, Ruck, Live, SEEN, and Voices For The 22) bring veterans, first responders, their families, and supporters together to heal, rediscover purpose, and build community.`,
+  canonical: "/campaigns",
+});
 
 const BREADCRUMB_JSON_LD = breadcrumbJsonLd([
   { name: "Home", url: SITE_URL },
@@ -115,7 +112,7 @@ export default async function CampaignsPage() {
       <PageHero
         pillar="mobilization"
         title="Pick your campaign"
-        description="Ruck it, race it, hear it, or see it. Every fundraising campaign feeds one shared goal for organizations serving veterans, first responders, and their families."
+        description="When we move together, we heal, rediscover purpose, and build the community that carries us forward. Every campaign is an invitation for veterans, first responders, their families, and the people who stand with them to get moving."
         aside={
           <Image
             src="/brand/movement-creates-momentum.webp"
