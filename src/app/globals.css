@@ -129,7 +129,7 @@
   --color-seen-room: #0e0e0f;
 
   /* ROOTS For The 22 (/roots) accent. #c5a04a is 2.5:1 on white, so it's
-     for rules, fills, and the roots motif only; text uses roots-dark
+     for rules, fills, and accents only; text uses roots-dark
      (6.6:1 on white, 5.7:1 on roots-tint). Navy text on a roots fill is 6.7:1. */
   --color-roots: #c5a04a;
   --color-roots-dark: #75591a;

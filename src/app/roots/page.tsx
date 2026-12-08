@@ -1,9 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/shared/container";
 import { PageHero } from "@/components/shared/page-hero";
 import { PillarNextSteps } from "@/components/shared/pillar-next-steps";
 import { RootsInquiryForm, type RootsInterest } from "@/components/roots/roots-inquiry-form";
-import { RootsMotif } from "@/components/roots/roots-motif";
 import {
   ROOTS_APPROACH,
   ROOTS_CHALLENGES,
@@ -88,7 +88,16 @@ export default async function RootsPage({ searchParams }: { searchParams: Promis
             ))}
           </>
         }
-        aside={<RootsMotif className="mx-auto h-auto w-40 sm:w-full sm:max-w-[300px]" />}
+        aside={
+          <Image
+            src="/brand/roots-logo.webp"
+            alt="ROOTS For The 22 logo"
+            width={640}
+            height={640}
+            priority
+            className="mx-auto h-auto w-48 sm:w-full sm:max-w-[340px]"
+          />
+        }
       >
         <div className="flex flex-wrap gap-3">
           <Link href={`${ROOTS_PATH}?topic=school#roots-form`} className={btnPrimary}>
