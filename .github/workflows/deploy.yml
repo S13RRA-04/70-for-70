@@ -9,7 +9,16 @@ jobs:
   e2e:
     name: Browser tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # Playwright's official image ships Chromium and its Linux system
+    # packages preinstalled. Installing them per run (`playwright install
+    # --with-deps`) ran apt against the runner's package mirror, which
+    # usually took ~1 minute but once stalled for 14 and hit the job
+    # timeout, which silently skipped the deploy (Dec 8, 2026). The image
+    # tag MUST match the exact @playwright/test version in package.json;
+    # the first step below fails fast if they drift.
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -18,12 +27,15 @@ jobs:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      - name: Check Playwright image matches package.json
+        run: |
+          expected="$(node -p "require('./package.json').devDependencies['@playwright/test']")"
+          if [ "$expected" != "1.56.1" ]; then
+            echo "::error::@playwright/test is $expected but the e2e container image is v1.56.1. Update the image tag in .github/workflows/deploy.yml."
+            exit 1
+          fi
 
-      # The suite only defines a Chromium project, so install that browser
-      # and its Linux system dependencies instead of downloading all three.
-      - name: Install Chromium
-        run: npx playwright install chromium --with-deps
+      - run: npm ci
 
       # resource_records is now the only directory source (no bundled
       # fallback), so the dev server needs the same public, read-only
