@@ -10,7 +10,10 @@ export interface MissionMetrics {
   resourceCategories: number | null;
   statesRepresented: number | null;
   nationalResources: number | null;
+  /** Current time-bound campaigns (kind "campaign"). */
   activeCampaigns: number | null;
+  /** Current ongoing initiatives (kind "initiative"). */
+  activeInitiatives: number | null;
   beneficiaries: number | null;
   campaignPartners: number | null;
   totalRaised: number | null;
@@ -44,7 +47,8 @@ export async function getMissionMetrics(): Promise<MissionMetrics> {
     resourceCategories: categories.size,
     statesRepresented: states.size,
     nationalResources,
-    activeCampaigns: MOVEMENT_CAMPAIGNS.filter(isCurrentCampaign).length,
+    activeCampaigns: MOVEMENT_CAMPAIGNS.filter((c) => isCurrentCampaign(c) && c.kind !== "initiative").length,
+    activeInitiatives: MOVEMENT_CAMPAIGNS.filter((c) => isCurrentCampaign(c) && c.kind === "initiative").length,
     beneficiaries: fundraising.beneficiaryCount,
     campaignPartners: fundraising.partnerCount,
     totalRaised: fundraising.amountRaised,

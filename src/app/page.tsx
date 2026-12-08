@@ -46,7 +46,10 @@ export default async function HomePage() {
   const goal = metrics.fundraisingGoal;
   const percent = raised !== null && goal ? Math.min(100, (raised / goal) * 100) : null;
 
-  const doors: Record<MissionPillar, { question: string; body: string; stat: string | null; statLabel: string }> = {
+  const doors: Record<
+    MissionPillar,
+    { question: string; body: string; stat: string | null; statLabel: string; secondStat?: { stat: string; statLabel: string } | null }
+  > = {
     connection: {
       question: "Looking for support?",
       body: "Free and low-cost programs for veterans, first responders, and their families — every one reviewed by our team.",
@@ -55,9 +58,13 @@ export default async function HomePage() {
     },
     mobilization: {
       question: "Want to get involved?",
-      body: "Ruck, race, move, or bring your team, brand, or audience into the mission. Every campaign feeds The $70K Mission.",
+      body: "Race with the current campaign, or bring your team, brand, or audience into one of our ongoing initiatives.",
       stat: metrics.activeCampaigns !== null ? String(metrics.activeCampaigns) : null,
       statLabel: metrics.activeCampaigns === 1 ? "active campaign" : "active campaigns",
+      secondStat:
+        metrics.activeInitiatives !== null
+          ? { stat: String(metrics.activeInitiatives), statLabel: metrics.activeInitiatives === 1 ? "initiative" : "initiatives" }
+          : null,
     },
     impact: {
       question: "Where does it go?",
@@ -162,9 +169,17 @@ export default async function HomePage() {
 
                   {door.stat && (
                     <div className="flex flex-col gap-2 border-t border-line pt-4">
-                      <div className="flex items-baseline gap-2.5">
-                        <span className="font-display text-[32px] leading-none text-navy">{door.stat}</span>
-                        <span className="text-[15px] text-muted">{door.statLabel}</span>
+                      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+                        <div className="flex items-baseline gap-2.5">
+                          <span className="font-display text-[32px] leading-none text-navy">{door.stat}</span>
+                          <span className="text-[15px] text-muted">{door.statLabel}</span>
+                        </div>
+                        {door.secondStat && (
+                          <div className="flex items-baseline gap-2.5 border-l border-line pl-6">
+                            <span className="font-display text-[32px] leading-none text-navy">{door.secondStat.stat}</span>
+                            <span className="text-[15px] text-muted">{door.secondStat.statLabel}</span>
+                          </div>
+                        )}
                       </div>
                       {pillar.id === "impact" && percent !== null && goal !== null && raised !== null && (
                         <div

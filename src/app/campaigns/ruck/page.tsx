@@ -20,6 +20,7 @@ import {
 } from "@/lib/content/ruck-missions";
 import {
   CAMPAIGN_NAME,
+  MOVEMENT_CAMPAIGNS,
   RUCK_CAMPAIGN_NAME,
   RUCK_CAMPAIGN_PATH,
   RUCK_CAMPAIGN_URL,
@@ -29,6 +30,7 @@ import {
   RUCK_EVENT_INFO,
   SITE_NAME,
   SITE_URL,
+  TRI_PAGE_URL,
 } from "@/lib/constants";
 import { pageMetadata } from "@/lib/metadata";
 import { formatCurrency } from "@/lib/utils";
@@ -37,14 +39,18 @@ const RUCK = {
   name: RUCK_CAMPAIGN_NAME,
   url: RUCK_CAMPAIGN_URL,
   tagline: "Rucking for Veteran Suicide Awareness",
-  description: `${RUCK_CAMPAIGN_NAME} — Cody Hitson's rucking missions raising awareness and funds for veteran-focused nonprofit organizations.`,
+  description: `${RUCK_CAMPAIGN_NAME} — Cody Hitson's rucking campaign raising awareness and funds for veteran-focused nonprofit organizations.`,
+  completeDescription: `${RUCK_CAMPAIGN_NAME} is complete: Cody Hitson's rucking campaign carried For The 22 mile by mile, raising awareness and funds for veteran-focused nonprofit organizations.`,
 };
+
+/** Driven by Ruck's status in MOVEMENT_CAMPAIGNS, so the page reads as finished (or ongoing) from one switch. */
+const RUCK_COMPLETE = MOVEMENT_CAMPAIGNS.find((c) => c.slug === "ruck")?.status === "complete";
 
 export const metadata = pageMetadata({
   // Root layout's title template already appends " | Ruck For The 22" on
   // this host (see generateMetadata in src/app/layout.tsx).
   title: RUCK.tagline,
-  description: RUCK.description,
+  description: RUCK_COMPLETE ? RUCK.completeDescription : RUCK.description,
   canonical: RUCK_CAMPAIGN_PATH,
 });
 
@@ -163,7 +169,14 @@ export default async function RuckHomePage() {
             <h1 className="mt-3 text-balance font-display text-hero uppercase leading-[0.95]">
               {RUCK.name}
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-off-white/75">{RUCK.description}</p>
+            {RUCK_COMPLETE && (
+              <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-sand/60 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-sand">
+                Campaign Complete
+              </p>
+            )}
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-off-white/75">
+              {RUCK_COMPLETE ? RUCK.completeDescription : RUCK.description}
+            </p>
 
             <div className="mt-7 grid max-w-md grid-cols-2 gap-px bg-off-white/15">
               <div className="bg-ink/90 p-5">
@@ -183,14 +196,23 @@ export default async function RuckHomePage() {
                 href="#completed"
                 className="inline-flex items-center gap-1.5 rounded-sm bg-bronze px-8 py-4 text-base font-semibold uppercase tracking-wide text-ink shadow-sm transition-colors hover:bg-bronze-light"
               >
-                View Missions
+                {RUCK_COMPLETE ? "See the Mission" : "View Missions"}
               </a>
-              <a
-                href="#beneficiaries"
-                className="rounded-sm border border-off-white/40 px-5 py-3 text-sm font-semibold uppercase tracking-wide text-off-white transition-colors hover:bg-off-white/10"
-              >
-                Donate
-              </a>
+              {RUCK_COMPLETE ? (
+                <a
+                  href={TRI_PAGE_URL}
+                  className="rounded-sm border border-off-white/40 px-5 py-3 text-sm font-semibold uppercase tracking-wide text-off-white transition-colors hover:bg-off-white/10"
+                >
+                  Follow Tri For The 22
+                </a>
+              ) : (
+                <a
+                  href="#beneficiaries"
+                  className="rounded-sm border border-off-white/40 px-5 py-3 text-sm font-semibold uppercase tracking-wide text-off-white transition-colors hover:bg-off-white/10"
+                >
+                  Donate
+                </a>
+              )}
             </div>
           </div>
 
@@ -246,6 +268,13 @@ export default async function RuckHomePage() {
             description="Each completed mission has its own page with media coverage, what For The 22 raised, and Cody's journal from the day."
           />
           <div className="mt-8">
+            {RUCK_COMPLETE ? (
+              <div className="grid gap-6">
+                {COMPLETED_RUCK_MISSIONS.map((mission) => (
+                  <CompletedMissionCard key={mission.slug} mission={mission} />
+                ))}
+              </div>
+            ) : (
             <MissionTabs
               counts={{ completed: COMPLETED_RUCK_MISSIONS.length, next: UPCOMING_RUCK_MISSIONS.length }}
               completed={
@@ -274,9 +303,33 @@ export default async function RuckHomePage() {
                 )
               }
             />
+            )}
           </div>
         </Container>
       </section>
+
+      {/* Campaign complete — thanks, and where the momentum goes next. */}
+      {RUCK_COMPLETE && (
+        <section aria-labelledby="ruck-complete-h" className="border-b border-ink/10 bg-ink py-14 text-off-white sm:py-16">
+          <Container className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-sand">Mission Accomplished</p>
+              <h2 id="ruck-complete-h" className="mt-2 font-display text-4xl uppercase">The Ruck Is Complete</h2>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-off-white/75">
+                {RUCK.name} is complete. Thank you to everyone who donated, shared, and showed up along the way. The momentum
+                carries into Tri For The 22 at IRONMAN 70.3 Chattanooga on May 16, 2027.
+              </p>
+            </div>
+            <a
+              href={TRI_PAGE_URL}
+              className="inline-flex items-center justify-center gap-1.5 self-start rounded-sm bg-bronze px-8 py-4 text-base font-semibold uppercase tracking-wide text-ink shadow-sm transition-colors hover:bg-bronze-light lg:justify-self-end"
+            >
+              Follow Tri For The 22
+              <ArrowRight size={16} aria-hidden />
+            </a>
+          </Container>
+        </section>
+      )}
 
       {/* Campaign partners — e.g. GORUCK supporting the campaign with gear. */}
       {campaignPartners.length > 0 && (
@@ -355,7 +408,11 @@ export default async function RuckHomePage() {
           <SectionHeading
             eyebrow="Cody's Ruck Campaign"
             title={`A Path Into ${MISSION_NAME}`}
-            description={`${RUCK.name} supports the same causes as ${CAMPAIGN_NAME} — and contributes to ${SITE_NAME}'s shared ${formatCurrency(fundraisingStats.fundraisingGoal)} mission goal.`}
+            description={
+              RUCK_COMPLETE
+                ? `${RUCK.name} supported the same causes as ${CAMPAIGN_NAME} and contributed to ${SITE_NAME}'s shared ${formatCurrency(fundraisingStats.fundraisingGoal)} mission goal. You can still give directly to its beneficiaries.`
+                : `${RUCK.name} supports the same causes as ${CAMPAIGN_NAME} — and contributes to ${SITE_NAME}'s shared ${formatCurrency(fundraisingStats.fundraisingGoal)} mission goal.`
+            }
           />
           <div className="mt-6 rounded-sm border border-ink/10 bg-sand-light p-6 lg:max-w-3xl">
             <MissionProgress totalRaised={fundraisingStats.amountRaised} goal={fundraisingStats.fundraisingGoal} />

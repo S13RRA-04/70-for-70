@@ -789,8 +789,8 @@ export const RUCK_EVENT_BENEFICIARIES = [
  * completed mission's own page lives at /missions/<slug>.
  */
 export const RUCK_NAV_LINKS: NavLink[] = [
+  // The campaign is complete, so there's no "Next Missions" link.
   { label: "Completed Missions", href: "/#completed" },
-  { label: "Next Missions", href: "/#next" },
   { label: "Beneficiaries", href: "/#beneficiaries" },
 ];
 
