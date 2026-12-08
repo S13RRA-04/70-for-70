@@ -4,6 +4,8 @@ import type { MissionPillar } from "@/lib/pillars";
 export interface NavLink {
   label: string;
   href: string;
+  /** Sub-heading this link sits under inside a dropdown (e.g. "Initiatives"). Unset links come first, ungrouped. */
+  section?: string;
 }
 
 /** A dropdown group of nav links (header desktop dropdown / mobile drawer section). */

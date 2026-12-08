@@ -8,7 +8,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { DONATE_LINK, ORG_NAV_LINKS, SITE_NAME } from "@/lib/constants";
 import { isNavGroup, type NavGroup } from "@/types/content";
 import { cn } from "@/lib/utils";
-import { PILLAR_BORDER, PILLAR_TEXT, currentNavSection, getOrgPillar, pillarEyebrow } from "@/lib/pillars";
+import { PILLAR_BORDER, PILLAR_TEXT, currentNavSection, getOrgPillar, navSections, pillarEyebrow } from "@/lib/pillars";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { Container } from "@/components/shared/container";
 import { CTAButton } from "@/components/shared/cta-button";
@@ -278,19 +278,26 @@ function NavDropdown({
               <p className="mt-1 text-sm leading-snug text-copy">{pillar.summary}</p>
             </div>
           )}
-          {group.children.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={pathname === link.href ? "page" : undefined}
-              className={cn(
-                "block px-4 py-2.5 text-[15px] font-semibold text-jet transition-colors hover:bg-paper hover:text-help",
-                pathname === link.href && "text-navy underline underline-offset-4",
+          {navSections(group.children).map((part) => (
+            <div key={part.section ?? "main"} className={cn(part.section && "mt-1 border-t border-line pt-2")}>
+              {part.section && (
+                <p className="px-4 pb-1 pt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">{part.section}</p>
               )}
-              onClick={() => onOpenChange(false)}
-            >
-              {link.label}
-            </Link>
+              {part.links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className={cn(
+                    "block px-4 py-2.5 text-[15px] font-semibold text-jet transition-colors hover:bg-paper hover:text-help",
+                    pathname === link.href && "text-navy underline underline-offset-4",
+                  )}
+                  onClick={() => onOpenChange(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
           ))}
         </div>
       )}

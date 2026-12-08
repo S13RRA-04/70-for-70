@@ -20,6 +20,7 @@ const ORG_ROUTES = [
   "/network", "/impact", "/standards", "/transparency", "/70k", "/donate",
   "/contact", "/privacy", "/terms", "/press", "/voices",
   "/voices/talent", "/voices/talent/recording-guide", "/voices/talent/permissions",
+  "/roots", "/resources/check-in",
 ];
 
 /**

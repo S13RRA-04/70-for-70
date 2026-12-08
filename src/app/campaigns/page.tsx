@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Backpack, Bike, Footprints, Mic, Music, Palette, type LucideIcon } from "lucide-react";
+import { Backpack, Bike, Footprints, Mic, Music, Palette, Sprout, type LucideIcon } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { PageHero } from "@/components/shared/page-hero";
 import { PillarNextSteps } from "@/components/shared/pillar-next-steps";
@@ -37,8 +37,8 @@ import type { MovementCampaign } from "@/types/organization";
  */
 
 export const metadata: Metadata = pageMetadata({
-  title: "Campaigns: Tri, Ruck, Live, SEEN & Voices For The 22",
-  description: `Movement creates momentum. ${SITE_NAME}'s campaigns (Tri, Ruck, Live, SEEN, and Voices For The 22) bring veterans, first responders, their families, and supporters together to heal, rediscover purpose, and build community.`,
+  title: "Campaigns & Initiatives: Tri, Ruck, Live, SEEN, Voices & ROOTS",
+  description: `Movement creates momentum. ${SITE_NAME}'s campaigns and initiatives (Tri, Ruck, Live, SEEN, Voices, and ROOTS For The 22) bring veterans, first responders, their families, and supporters together to heal, rediscover purpose, and build community.`,
   canonical: "/campaigns",
 });
 
@@ -50,6 +50,7 @@ const BREADCRUMB_JSON_LD = breadcrumbJsonLd([
 /** Gateway-length copy per campaign; the full descriptions live on each campaign's own page. */
 const GATEWAY: Record<string, { icon: LucideIcon; pitch: string; cta: string }> = {
   "22": { icon: Footprints, pitch: "806 minutes of movement across 28 sessions, completed in one 22-hour window.", cta: "See the results" },
+  roots: { icon: Sprout, pitch: "Mental health education and support for the children of those who serve.", cta: "Explore ROOTS" },
   voices: { icon: Mic, pitch: "Messages of support from public figures to veterans, first responders, and their families.", cta: "Watch the messages" },
   ruck: { icon: Backpack, pitch: "Rucking missions that carry For The 22 mile by mile.", cta: "See the missions" },
   tri: { icon: Bike, pitch: "IRONMAN 70.3 Chattanooga — the race that started The $70K Mission.", cta: "Follow the race" },

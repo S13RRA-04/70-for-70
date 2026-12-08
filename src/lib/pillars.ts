@@ -78,6 +78,8 @@ export const ORG_PILLARS: readonly OrgPillar[] = [
       { label: "Awareness calendar", href: "/awareness" },
       { label: "For The 22 Store", href: "/store" },
       { label: "Shop With Purpose", href: "/veteran-brands" },
+      // Ongoing programs that aren't fundraising campaigns.
+      { label: "ROOTS For The 22", href: "/roots", section: "Initiatives" },
     ],
   }),
   pillar({
@@ -100,6 +102,25 @@ export function getOrgPillar(id: MissionPillar): OrgPillar {
   const found = ORG_PILLARS.find((p) => p.id === id);
   if (!found) throw new Error(`Unknown pillar: ${id}`);
   return found;
+}
+
+/**
+ * Splits a dropdown's links into its ungrouped links followed by each
+ * `section` (e.g. "Initiatives") in first-appearance order, for the desktop
+ * and mobile menus. Link order within each part is preserved.
+ */
+export function navSections(links: NavLink[]): { section: string | null; links: NavLink[] }[] {
+  const order: (string | null)[] = [null];
+  const bySection = new Map<string | null, NavLink[]>([[null, []]]);
+  for (const link of links) {
+    const key = link.section ?? null;
+    if (!bySection.has(key)) {
+      bySection.set(key, []);
+      order.push(key);
+    }
+    bySection.get(key)!.push(link);
+  }
+  return order.map((section) => ({ section, links: bySection.get(section)! })).filter((part) => part.links.length > 0);
 }
 
 /** "01 · Connection" — the eyebrow every pillar surface uses. */

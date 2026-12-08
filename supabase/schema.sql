@@ -1092,18 +1092,20 @@ create table if not exists public.inquiries (
   email text not null,
   phone text,
   website text,
-  -- Sponsor inquiries, "Join the Movement" interest (/join), and partner
-  -- inquiries (/partners/inquire) all share this table for now — see
-  -- JOIN_INTEREST_TYPES / PARTNER_INQUIRY_INTERESTS in
-  -- src/lib/validation/inquiry.ts.
-  interest text not null check (
+  -- /contact topics, /get-involved volunteer categories, and /roots
+  -- (ROOTS For The 22) inquiries share this table — must match
+  -- INQUIRY_INTERESTS in src/lib/validation/inquiry.ts. Retired values stay
+  -- so historical rows remain valid. Existing databases: see
+  -- 2026-12-08-inquiries-interest-check.sql.
+  interest text not null constraint inquiries_interest_check check (
     interest in (
-      'Corporate Sponsor', 'Mile Sponsor', 'In-Kind Sponsor',
-      'Community Partner', 'Media', 'Other',
-      'Veteran Athlete', 'First Responder Athlete', 'Civilian Supporter',
-      'Local Chapter/Event Interest',
-      'Beneficiary Organization', 'Mission Partnership', 'Sponsorship',
-      'In-Kind Support', 'Community Collaboration'
+      'Media', 'General Question', 'Mission Partnership', 'Sponsorship', 'In-Kind Support', 'Other',
+      'Race Crew', 'Campaign Tent', 'Cheer Squad', 'Social Media Team', 'Invite For The 22',
+      'ROOTS: School or District', 'ROOTS: Educator or Counselor', 'ROOTS: Community Organization',
+      'ROOTS: Family', 'ROOTS: Partnership',
+      'Corporate Sponsor', 'Mile Sponsor', 'In-Kind Sponsor', 'Community Partner',
+      'Veteran Athlete', 'First Responder Athlete', 'Civilian Supporter', 'Local Chapter/Event Interest',
+      'Beneficiary Organization', 'Community Collaboration'
     )
   ),
   message text not null,

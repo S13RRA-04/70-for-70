@@ -47,7 +47,20 @@ export const GET_INVOLVED_INTEREST_TYPES = [
  * as are `sponsorship_requests` rows and their admin review queue
  * (/admin/sponsorships).
  */
-export const INQUIRY_INTERESTS = [...SPONSOR_INQUIRY_INTERESTS, ...GET_INVOLVED_INTEREST_TYPES] as const;
+/**
+ * /roots inquiry categories (ROOTS For The 22). The form collects only an
+ * adult's name, email, optional organization, a category, and a message;
+ * never anything about a child.
+ */
+export const ROOTS_INQUIRY_INTERESTS = [
+  "ROOTS: School or District",
+  "ROOTS: Educator or Counselor",
+  "ROOTS: Community Organization",
+  "ROOTS: Family",
+  "ROOTS: Partnership",
+] as const;
+
+export const INQUIRY_INTERESTS = [...SPONSOR_INQUIRY_INTERESTS, ...GET_INVOLVED_INTEREST_TYPES, ...ROOTS_INQUIRY_INTERESTS] as const;
 
 export const inquirySchema = z
   .object({

@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { DONATE_LINK } from "@/lib/constants";
 import { isNavGroup, type NavEntry, type NavLink } from "@/types/content";
 import { cn } from "@/lib/utils";
-import { PILLAR_TEXT, getOrgPillar, pillarEyebrow, type MissionPillar } from "@/lib/pillars";
+import { PILLAR_TEXT, getOrgPillar, navSections, pillarEyebrow, type MissionPillar } from "@/lib/pillars";
 
 interface MobileMenuProps {
   open: boolean;
@@ -218,22 +218,29 @@ function MobileNavGroup({
         </p>
       )}
       <p className="px-3 text-xs font-bold uppercase tracking-[0.2em] text-charcoal-light">{label}</p>
-      <ul className="mt-2 flex flex-col gap-1">
-        {links.map((link) => (
-          <li key={link.href}>
-            <Link
-              href={link.href}
-              className={cn(
-                "block rounded-sm px-3 py-3 text-base font-medium uppercase tracking-wide text-charcoal hover:bg-sand-light",
-                pathname === link.href && "text-bronze",
-              )}
-              aria-current={pathname === link.href ? "page" : undefined}
-            >
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {navSections(links).map((part) => (
+        <div key={part.section ?? "main"}>
+          {part.section && (
+            <p className="mt-3 px-3 text-[11px] font-bold uppercase tracking-[0.2em] text-charcoal-light">{part.section}</p>
+          )}
+          <ul className="mt-2 flex flex-col gap-1">
+            {part.links.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className={cn(
+                    "block rounded-sm px-3 py-3 text-base font-medium uppercase tracking-wide text-charcoal hover:bg-sand-light",
+                    pathname === link.href && "text-bronze",
+                  )}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }

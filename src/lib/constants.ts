@@ -261,6 +261,19 @@ export const MOVEMENT_CAMPAIGNS: readonly MovementCampaign[] = [
       "Messages of support from public figures to veterans, first responders, and their families — because your life matters.",
     url: "/voices",
   },
+  {
+    // Also not a fundraiser (no parentMission): youth mental health
+    // education for service-connected children. Content lives in
+    // src/lib/content/roots.ts.
+    id: "roots-for-the-22",
+    name: "ROOTS For The 22",
+    slug: "roots",
+    type: "Youth Mental Health Initiative",
+    status: "active",
+    description:
+      "Mental health education, emotional resilience, and trusted support for the children of military personnel, veterans, and first responders.",
+    url: "/roots",
+  },
 ];
 
 /** A current campaign that raises money for a parent mission — what /70k and /impact list as feeding the total. */
