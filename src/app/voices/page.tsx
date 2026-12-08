@@ -61,7 +61,7 @@ export default async function VoicesPage(props: PageProps<"/voices">) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(BREADCRUMB_JSON_LD)} />
       <PageHero
-        pillar="connection"
+        pillar="mobilization"
         eyebrow="Video series"
         title={VOICES_SERIES_NAME}
         description="Messages of hope from voices across entertainment, music, athletics, military service and public life — to veterans, first responders and their families. Your life matters."

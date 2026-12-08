@@ -60,7 +60,6 @@ export const ORG_PILLARS: readonly OrgPillar[] = [
       { label: "Crisis support", href: "/crisis" },
       { label: "First responder support", href: "/crisis#first-responders" },
       { label: "Resource standards", href: "/standards" },
-      { label: "Voices For The 22", href: "/voices" },
     ],
   }),
   pillar({
@@ -72,13 +71,13 @@ export const ORG_PILLARS: readonly OrgPillar[] = [
     hub: { label: "Campaigns", href: "/campaigns" },
     more: [
       { label: "Partners & network", href: "/network" },
-      // The Voices *participation* side (talent portal). The published
-      // messages themselves live under Connection as "Voices For The 22".
-      { label: "Voices: Talent & Media", href: "/voices/talent" },
       { label: "Awareness calendar", href: "/awareness" },
       { label: "For The 22 Store", href: "/store" },
       { label: "Shop With Purpose", href: "/veteran-brands" },
       // Ongoing programs that aren't fundraising campaigns.
+      { label: "Voices For The 22", href: "/voices", section: "Initiatives" },
+      // The Voices participation side (talent portal).
+      { label: "Voices: Talent & Media", href: "/voices/talent", section: "Initiatives" },
       { label: "ROOTS For The 22", href: "/roots", section: "Initiatives" },
     ],
   }),
@@ -140,9 +139,9 @@ export function isPathWithin(pathname: string, href: string): boolean {
 
 /**
  * The single most specific nav href containing `pathname` (compared without
- * #fragments), or null. Nested sections can live in different pillars —
- * /voices is Connection while /voices/talent is Mobilization — so the header
- * marks only the group owning the longest match, never both.
+ * #fragments), or null. Nested sections could live in different pillars
+ * (e.g. /voices vs /voices/talent), so the header marks only the group
+ * owning the longest match, never two.
  */
 export function currentNavSection(pathname: string): string | null {
   const hrefs = [...ORG_PILLARS.flatMap((p) => p.links), ...ORG_ABOUT_LINKS].map((link) => link.href.split("#")[0] || "/");
