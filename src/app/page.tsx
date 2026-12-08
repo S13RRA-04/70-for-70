@@ -225,6 +225,11 @@ export default async function HomePage() {
                   >
                     {pillar.navLabel} →
                   </Link>
+                  {pillar.id === "mobilization" && (
+                    <Link href="/volunteer" className="-mt-1 text-center text-sm font-bold text-olive underline underline-offset-4 hover:text-olive-dark">
+                      Or volunteer to help build For The 22
+                    </Link>
+                  )}
                 </article>
               );
             })}

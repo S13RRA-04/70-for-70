@@ -60,7 +60,15 @@ export const ROOTS_INQUIRY_INTERESTS = [
   "ROOTS: Partnership",
 ] as const;
 
-export const INQUIRY_INTERESTS = [...SPONSOR_INQUIRY_INTERESTS, ...GET_INVOLVED_INTEREST_TYPES, ...ROOTS_INQUIRY_INTERESTS] as const;
+/** /volunteer sign-ups (the areas someone picks are prepended to the message). */
+export const VOLUNTEER_INQUIRY_INTEREST = "Volunteer" as const;
+
+export const INQUIRY_INTERESTS = [
+  ...SPONSOR_INQUIRY_INTERESTS,
+  ...GET_INVOLVED_INTEREST_TYPES,
+  ...ROOTS_INQUIRY_INTERESTS,
+  VOLUNTEER_INQUIRY_INTEREST,
+] as const;
 
 export const inquirySchema = z
   .object({

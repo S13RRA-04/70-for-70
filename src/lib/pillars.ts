@@ -73,6 +73,7 @@ export const ORG_PILLARS: readonly OrgPillar[] = [
     summary: "Campaigns, partners, and everyday ways to turn awareness into action.",
     hub: { label: "Campaigns", href: "/campaigns" },
     more: [
+      { label: "Volunteer", href: "/volunteer" },
       { label: "Partners & network", href: "/network" },
       { label: "Awareness calendar", href: "/awareness" },
       { label: "For The 22 Store", href: "/store" },

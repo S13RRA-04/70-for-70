@@ -59,6 +59,7 @@ const GATEWAY: Record<string, { icon: LucideIcon; pitch: string; cta: string }> 
 };
 
 const OTHER_WAYS: { title: string; body: string; href: string }[] = [
+  { title: "Volunteer", body: "Lend your time and experience to help build For The 22.", href: "/volunteer" },
   { title: "Partner with us", body: "Brands, artists, and organizations: gear, services, funding, or reach.", href: "/network#partners" },
   { title: "Donate", body: "Give directly to a beneficiary organization.", href: "/donate" },
   { title: "Shop", body: "Apparel and gear that funds the mission.", href: "/store" },

@@ -1096,13 +1096,15 @@ create table if not exists public.inquiries (
   -- (ROOTS For The 22) inquiries share this table — must match
   -- INQUIRY_INTERESTS in src/lib/validation/inquiry.ts. Retired values stay
   -- so historical rows remain valid. Existing databases: see
-  -- 2026-12-08-inquiries-interest-check.sql.
+  -- 2026-12-08-inquiries-interest-check.sql and
+  -- 2026-12-08-inquiries-volunteer-interest.sql.
   interest text not null constraint inquiries_interest_check check (
     interest in (
       'Media', 'General Question', 'Mission Partnership', 'Sponsorship', 'In-Kind Support', 'Other',
       'Race Crew', 'Campaign Tent', 'Cheer Squad', 'Social Media Team', 'Invite For The 22',
       'ROOTS: School or District', 'ROOTS: Educator or Counselor', 'ROOTS: Community Organization',
       'ROOTS: Family', 'ROOTS: Partnership',
+      'Volunteer',
       'Corporate Sponsor', 'Mile Sponsor', 'In-Kind Sponsor', 'Community Partner',
       'Veteran Athlete', 'First Responder Athlete', 'Civilian Supporter', 'Local Chapter/Event Interest',
       'Beneficiary Organization', 'Community Collaboration'
