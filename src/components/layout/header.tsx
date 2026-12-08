@@ -73,7 +73,7 @@ export function Header({ awarenessMonth = false }: { awarenessMonth?: boolean })
         </Link>
 
         <div className="hidden items-center gap-5 xl:flex 2xl:gap-6">
-          <nav aria-label="Primary" className="flex items-center gap-5 2xl:gap-6">
+          <nav aria-label="Primary" className="flex items-center gap-4 2xl:gap-6">
             {navLinks.map((entry) => {
               if (isNavGroup(entry)) {
                 return (
@@ -92,13 +92,20 @@ export function Header({ awarenessMonth = false }: { awarenessMonth?: boolean })
               // in src/lib/constants.ts.
               if (entry.href === "/crisis") {
                 return (
-                  <div key={entry.href} className="flex items-center gap-2.5">
+                  <div key={entry.href} className="flex items-center gap-2 2xl:gap-2.5">
+                  <Link
+                    href="/volunteer"
+                    aria-current={pathname === "/volunteer" ? "page" : undefined}
+                    className="action-control inline-flex items-center whitespace-nowrap border-2 border-olive bg-white/60 px-4 text-[15px] font-bold text-olive hover:bg-white 2xl:px-5"
+                  >
+                    Volunteer
+                  </Link>
                   {/* No fundraising CTA inside the Voices talent portal (a talent-relations surface). */}
                   {!pathname.startsWith("/voices/talent") && (
                   <Link
                     href={DONATE_LINK.href}
                     aria-current={pathname === DONATE_LINK.href ? "page" : undefined}
-                    className="action-control inline-flex items-center border-2 border-navy bg-white/60 px-5 text-[15px] font-bold text-navy hover:bg-white"
+                    className="action-control inline-flex items-center whitespace-nowrap border-2 border-navy bg-white/60 px-4 text-[15px] font-bold text-navy hover:bg-white 2xl:px-5"
                   >
                     Donate
                   </Link>
@@ -107,6 +114,7 @@ export function Header({ awarenessMonth = false }: { awarenessMonth?: boolean })
                     href={entry.href}
                     accent="emergency"
                     size="md"
+                    className="whitespace-nowrap"
                     aria-current={pathname === entry.href ? "page" : undefined}
                   >
                     {entry.label}

@@ -134,6 +134,9 @@ export default async function HomePage() {
             <CTAButton href={DONATE_LINK.href} size="lg" variant="secondary">
               Donate
             </CTAButton>
+            <CTAButton href="/volunteer" size="lg" variant="secondary">
+              Volunteer
+            </CTAButton>
           </div>
         </div>
       </section>

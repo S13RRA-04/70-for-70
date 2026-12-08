@@ -33,28 +33,31 @@ export function MobileMenu({ open, onClose, navLinks, pathname, triggerRef }: Mo
   // Header's pathname-change handling just below. Only the genuinely
   // deferred parts (the next-frame flip to `visible`, and the delayed
   // unmount) belong in an effect.
-  const [rendered, setRendered] = useState(open);
+  //
+  // The drawer is mounted whenever `open` is true, so opening never depends
+  // on a state update landing first. (The previous version mirrored `open`
+  // into a `rendered` state during render; in production that update was
+  // dropped, so tapping the menu button locked page scroll but never showed
+  // the drawer.) `mounted` keeps it in the DOM through the 300ms slide-out
+  // after `open` turns false.
   const [visible, setVisible] = useState(false);
-  const [prevOpen, setPrevOpen] = useState(open);
-  if (open !== prevOpen) {
-    setPrevOpen(open);
+  const [mounted, setMounted] = useState(false);
+  const rendered = open || mounted;
+
+  useEffect(() => {
     if (open) {
-      setRendered(true);
-    } else {
-      setVisible(false);
+      const raf = requestAnimationFrame(() => {
+        setMounted(true);
+        setVisible(true);
+      });
+      return () => cancelAnimationFrame(raf);
     }
-  }
-
-  useEffect(() => {
-    if (!open) return;
-    const raf = requestAnimationFrame(() => setVisible(true));
-    return () => cancelAnimationFrame(raf);
-  }, [open]);
-
-  useEffect(() => {
-    if (open) return;
-    const timeout = setTimeout(() => setRendered(false), 300);
-    return () => clearTimeout(timeout);
+    const raf = requestAnimationFrame(() => setVisible(false));
+    const timeout = setTimeout(() => setMounted(false), 300);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timeout);
+    };
   }, [open]);
 
   useEffect(() => {
@@ -186,6 +189,12 @@ export function MobileMenu({ open, onClose, navLinks, pathname, triggerRef }: Mo
                   Donate
                 </Link>
                 )}
+                <Link
+                  href="/volunteer"
+                  className="block rounded-sm border-2 border-olive bg-white px-3 py-3 text-center text-base font-semibold uppercase tracking-wide text-olive hover:bg-paper"
+                >
+                  Volunteer
+                </Link>
               </div>
           </>
         </nav>
