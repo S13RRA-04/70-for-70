@@ -1854,6 +1854,11 @@ create policy "active resource records are publicly readable" on public.resource
 revoke all on table public.resource_records from anon, authenticated;
 grant select on table public.resource_records to anon, authenticated;
 
+-- Veteran Ops Watch overlap (kept current by the monthly VOW sync; see
+-- 2026-12-09-resource-records-vow-overlap.sql and scripts/sync-vow-overlap.ts).
+alter table public.resource_records add column if not exists vow_slug text;
+alter table public.resource_records add column if not exists vow_matched_at timestamptz;
+
 -- service-role-write model used throughout the rest of this file.
 -- ---------------------------------------------------------------------------
 alter table public.profiles enable row level security;

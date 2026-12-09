@@ -13,7 +13,7 @@ const RESOURCE_COLUMNS = [
   "faith_affiliation_source", "virtual_available", "in_person_available", "self_referral", "employer_involvement_required",
   "anonymous_initial_contact", "outside_agency_provider", "insurance_required", "referral_required", "application_required",
   "documentation_required", "confidentiality_policy_url", "situational_tags", "service_tags", "service_type", "delivery_methods",
-  "application_status", "review_due", "verification_url",
+  "application_status", "review_due", "verification_url", "vow_slug",
 ].join(",");
 
 export const RESOURCE_DIRECTORY_CACHE_TAG = "resource-directory";
@@ -53,6 +53,7 @@ function fromRow(row: ResourceRow): Resource {
     applicationStatus: (row.application_status as Resource["applicationStatus"]) ?? undefined,
     reviewDue: (row.review_due as string | null) ?? undefined,
     verificationUrl: (row.verification_url as string | null) ?? undefined,
+    vowSlug: (row.vow_slug as string | null) ?? undefined,
   };
 }
 

@@ -148,7 +148,7 @@ function ResourceDetailView({ resource, item, related }: { resource: Resource; i
   const canonicalUrl = `${SITE_URL}/resources/${item.id}`;
   const needLabel = NEED_BY_ID[item.needs[0]].label;
   const notes = accessNotes(resource);
-  const vowUrl = vowOrganizationUrl(item.id);
+  const vowUrl = vowOrganizationUrl(resource.vowSlug);
   const tel = resource.phone?.replace(/[^\d+]/g, "");
   const sms = resource.text?.replace(/[^\d+]/g, "");
 

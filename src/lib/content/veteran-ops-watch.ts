@@ -1,5 +1,3 @@
-import { VOW_VETTED_LISTINGS } from "@/lib/content/veteran-ops-watch-listings";
-
 /**
  * Veteran Ops Watch (VOW) — an independent, veteran-owned directory
  * (https://veteranopswatch.org/). A "Vetted by Veteran Ops Watch" badge on a
@@ -11,7 +9,8 @@ import { VOW_VETTED_LISTINGS } from "@/lib/content/veteran-ops-watch-listings";
  *
  * The overlap is per listing, not per website: shared domains (va.gov, .mil,
  * a national org's chapter pages) would otherwise badge listings VOW doesn't
- * carry. See `veteran-ops-watch-listings.ts` for how it's built.
+ * carry. It's stored on each resource_records row (vow_slug) and kept
+ * current monthly by scripts/sync-vow-overlap.ts.
  */
 export const VOW = {
   name: "Veteran Ops Watch",
@@ -23,13 +22,7 @@ export const VOW = {
   explainerId: "vow-vetted",
 } as const;
 
-/** True when this directory listing (by its /resources/:id slug) is one VOW also lists. */
-export function isVowVetted(listingId: string): boolean {
-  return Object.hasOwn(VOW_VETTED_LISTINGS, listingId);
-}
-
-/** The matching organization page on VOW, for listings it also carries. */
-export function vowOrganizationUrl(listingId: string): string | undefined {
-  const slug = VOW_VETTED_LISTINGS[listingId];
-  return slug ? `${VOW.url}organizations/${slug}` : undefined;
+/** The matching organization page on VOW, for a listing the monthly sync matched. */
+export function vowOrganizationUrl(vowSlug: string | undefined): string | undefined {
+  return vowSlug ? `${VOW.url}organizations/${vowSlug}` : undefined;
 }

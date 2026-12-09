@@ -102,6 +102,8 @@ export interface Resource {
   applicationStatus?: "open" | "closed" | "scheduled" | "ongoing" | "unknown";
   reviewDue?: string;
   verificationUrl?: string;
+  /** Matching Veteran Ops Watch organization slug, kept current by the monthly VOW sync (scripts/sync-vow-overlap.ts). Database-only. */
+  vowSlug?: string;
 }
 
 /**

@@ -1,0 +1,46 @@
+name: Veteran Ops Watch sync
+
+# Monthly: refresh which directory listings are also on Veteran Ops Watch
+# (resource_records.vow_slug, which drives the "Vetted by Veteran Ops Watch"
+# badge). See scripts/sync-vow-overlap.ts. Results are written to the run's
+# summary. Run it by hand from the Actions tab, optionally as a dry run.
+
+on:
+  schedule:
+    # 10:00 UTC on the 1st of every month.
+    - cron: "0 10 1 * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report changes without writing them"
+        type: boolean
+        default: true
+      force:
+        description: "Allow removing more than 15% of current badges"
+        type: boolean
+        default: false
+
+concurrency:
+  group: vow-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # The script has no dependencies; Node 22 runs the .ts file directly.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sync VOW overlap
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          args=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then args="$args --dry-run"; fi
+          if [ "${{ inputs.force }}" = "true" ]; then args="$args --force"; fi
+          node scripts/sync-vow-overlap.ts $args
