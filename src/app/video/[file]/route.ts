@@ -25,6 +25,7 @@ const FILMS: Record<string, { asset: string; type: string }> = {
   // Voices For The 22 messages — see src/lib/content/voices.ts.
   "voices-jon-stewart.mp4": { asset: "/media/voices-jon-stewart.mp4", type: "video/mp4" },
   "voices-huntsville-havoc.mp4": { asset: "/media/voices-huntsville-havoc.mp4", type: "video/mp4" },
+  "voices-johnny-gandy.mp4": { asset: "/media/voices-johnny-gandy.mp4", type: "video/mp4" },
 };
 
 const CACHE_CONTROL = "public, max-age=86400";

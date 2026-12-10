@@ -49,8 +49,19 @@ function fromPublication(row: PublicVoicesPublication): VoiceGalleryItem | null 
   };
 }
 
+/** Today as YYYY-MM-DD in US Central time — For The 22's home time zone. */
+function todayCentral(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(new Date());
+}
+
+/**
+ * Hand-published entries go live at midnight Central on their publishedOn
+ * date, so a message can be deployed ahead of its release day. Every page
+ * that reads the gallery renders per request, so no redeploy is needed.
+ */
 function contentItems(): VoiceGalleryItem[] {
-  return VOICE_MESSAGES.map((message) => ({
+  const today = todayCentral();
+  return VOICE_MESSAGES.filter((message) => message.publishedOn <= today).map((message) => ({
     slug: message.id,
     name: message.name,
     descriptor: message.descriptor,
