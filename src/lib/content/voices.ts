@@ -51,6 +51,19 @@ export const VOICE_MESSAGES: readonly VoiceMessage[] = [
       poster: "/media/voices-jon-stewart-poster.webp",
     },
   },
+  {
+    id: "huntsville-havoc",
+    name: "Huntsville Havoc",
+    descriptor: "Professional hockey team (SPHL), Huntsville, Alabama",
+    publishedOn: "2026-12-09",
+    summary:
+      "A special holiday message from the Huntsville Havoc: captain Connor Fries and assistant captain Gio Procopio speak to veterans, first responders, and their families.",
+    video: {
+      src: "/video/voices-huntsville-havoc.mp4",
+      type: 'video/mp4; codecs="avc1.64001f, mp4a.40.2"',
+      poster: "/media/voices-huntsville-havoc-poster.webp",
+    },
+  },
 ];
 
 /** The most recently published message — featured on the homepage. */
