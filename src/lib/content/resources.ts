@@ -10402,7 +10402,7 @@ export const RESOURCES: Resource[] = [
 
   {
     name: "St. Paul Vet Center",
-    url: "https://www.va.gov/st-paul-vet-center/",
+    url: "https://www.va.gov/twin-cities-vet-center/",
     description: "VA Vet Center offering free, confidential readjustment counseling for combat veterans, MST survivors, and families, including PTSD care, grief counseling, and referral services in a community-based setting.",
     needCategoryIds: ["mental-health", "family-support"],
     audienceTags: ["Veteran", "Active Military", "Guard/Reserve", "Military Spouse", "Family", "Caregiver", "Survivor"],

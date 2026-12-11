@@ -13,6 +13,7 @@ const { RESOURCES } = require("../src/lib/content/resources.ts") as typeof impor
 const { VERIFIED_PATHWAY_RESOURCES } = require("../src/lib/resources/verified-pathway-resources.ts") as typeof import("../src/lib/resources/verified-pathway-resources");
 const { VERIFIED_EXPANSION_RESOURCES } = require("../src/lib/resources/verified-expansion-resources.ts") as typeof import("../src/lib/resources/verified-expansion-resources");
 const { VERIFIED_GAP_RESOURCES } = require("../src/lib/resources/verified-gap-resources.ts") as typeof import("../src/lib/resources/verified-gap-resources");
+const { VERIFIED_VET_CENTER_RESOURCES } = require("../src/lib/resources/verified-vet-center-resources.ts") as typeof import("../src/lib/resources/verified-vet-center-resources");
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const supabaseCli = resolve(projectRoot, "node_modules/supabase/dist/supabase.js");
@@ -60,7 +61,7 @@ function resourceKey(resource: Pick<Resource, "name">): string {
 
 // Later, more deeply verified sources enrich matching bundled records.
 const resourcesByKey = new Map<string, Resource>();
-for (const resource of [...RESOURCES, ...VERIFIED_EXPANSION_RESOURCES, ...VERIFIED_PATHWAY_RESOURCES, ...VERIFIED_GAP_RESOURCES]) {
+for (const resource of [...RESOURCES, ...VERIFIED_EXPANSION_RESOURCES, ...VERIFIED_PATHWAY_RESOURCES, ...VERIFIED_GAP_RESOURCES, ...VERIFIED_VET_CENTER_RESOURCES]) {
   const key = resourceKey(resource);
   resourcesByKey.set(key, { ...(resourcesByKey.get(key) ?? {}), ...resource } as Resource);
 }
@@ -113,11 +114,12 @@ const allRows = [...resourcesByKey.entries()].map(([key, resource]) => ({
   is_active: !RETIRED_RESOURCE_KEYS.has(key),
 }));
 
-// --only=gap syncs just the records in verified-gap-resources.ts, leaving every
+// --only=gap / --only=vet-centers syncs just the records in that file, leaving every
 // other row (including fixes applied directly in the database) untouched.
 const onlyArgument = process.argv.find((argument) => argument.startsWith("--only="))?.slice("--only=".length);
-if (onlyArgument && onlyArgument !== "gap") throw new Error("--only supports: gap");
-const onlyKeys = onlyArgument === "gap" ? new Set(VERIFIED_GAP_RESOURCES.map(resourceKey)) : null;
+const ONLY_SOURCES: Record<string, Resource[]> = { gap: VERIFIED_GAP_RESOURCES, "vet-centers": VERIFIED_VET_CENTER_RESOURCES };
+if (onlyArgument && !ONLY_SOURCES[onlyArgument]) throw new Error(`--only supports: ${Object.keys(ONLY_SOURCES).join(", ")}`);
+const onlyKeys = onlyArgument ? new Set(ONLY_SOURCES[onlyArgument].map(resourceKey)) : null;
 // --key=<resource_key> (repeatable) narrows the sync to specific records, e.g.
 // one newly added listing, so nothing else in the database is rewritten.
 const keyArguments = process.argv.filter((argument) => argument.startsWith("--key=")).map((argument) => argument.slice("--key=".length));
