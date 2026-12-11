@@ -78,7 +78,7 @@ export default async function SeenCampaignPage() {
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-5.5">
             <span className={EYEBROW}>{SITE_NAME} presents</span>
             <h1 id="hero-heading" className="relative">
-              <span className="text-worn seen-reveal block font-display text-[clamp(140px,17vw,240px)] uppercase leading-[0.85] tracking-[0.02em]">
+              <span className="text-worn seen-reveal block font-brand text-[clamp(140px,17vw,240px)] uppercase leading-[0.85] tracking-[0.02em]">
                 Seen
               </span>
               <span
@@ -130,7 +130,7 @@ export default async function SeenCampaignPage() {
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div className="flex flex-col gap-3.5">
               <span className={EYEBROW}>How it works</span>
-              <h2 id="how-heading" className="text-worn font-display text-[clamp(56px,7vw,100px)] uppercase leading-none">
+              <h2 id="how-heading" className="text-worn font-brand text-[clamp(56px,7vw,100px)] uppercase leading-none">
                 Story. Artwork. Impact.
               </h2>
             </div>

@@ -59,7 +59,7 @@ export function PageHero({
       >
         <div className="flex min-w-0 flex-col gap-5">
           {label && <p className={cn("label-caps", PILLAR_TEXT[pillar])}>{label}</p>}
-          <h1 className="text-worn text-balance font-display text-[clamp(48px,6.4vw,92px)] uppercase leading-[0.95] text-navy">
+          <h1 className="text-worn text-balance font-brand text-[clamp(48px,6.4vw,92px)] uppercase leading-[0.95] text-navy">
             {title}
           </h1>
           {description && (

@@ -497,10 +497,11 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  /* "22 Brush" — the org's hand-painted display face. Anton stays loaded as
-     the fallback so any glyph 22 Brush lacks (accented letters etc.) still
-     renders in a condensed display face. */
-  --font-display: var(--font-22-brush), var(--font-anton);
+  --font-display: var(--font-anton);
+  /* "22 Brush" — the org's hand-painted face, only on the major worn-print
+     headlines (`text-worn font-brand`). Anton is the fallback so any glyph
+     22 Brush lacks (accented letters etc.) still renders. */
+  --font-brand: var(--font-22-brush), var(--font-anton);
   --font-sans: var(--font-public-sans);
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 

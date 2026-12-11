@@ -60,11 +60,11 @@ const instrumentSerif = Instrument_Serif({
 
 /**
  * "22 Brush" — the org's own hand-painted display face (A–Z, 0–9, the
- * punctuation headlines use; lowercase maps to capitals). It is the site's
- * display/heading face via `--font-display` in globals.css; characters it
- * lacks (accented letters, etc.) fall back to Anton, which stays loaded for
- * that. Source + rebuild script live outside the repo in the brand folder;
- * replace the woff2 to update it.
+ * punctuation headlines use; lowercase maps to capitals). Used only on the
+ * major worn-print headlines via `font-brand` (`--font-brand` in
+ * globals.css); Anton stays the global heading face and is the fallback for
+ * characters 22 Brush lacks. Source + rebuild script live outside the repo
+ * in the brand folder; replace the woff2 to update it.
  */
 const brush = localFont({
   src: "./fonts/22-Brush-Regular.woff2",

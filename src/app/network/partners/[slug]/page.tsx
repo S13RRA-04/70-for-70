@@ -98,7 +98,7 @@ export default async function PartnerProfilePage({ params }: { params: Promise<{
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-bronze">
                 {kind === "beneficiary" ? "Official Campaign Beneficiary" : "Mission Partner"}
               </p>
-              <h1 className="text-worn mt-2 text-balance font-display text-[clamp(40px,5vw,64px)] uppercase leading-[0.95] text-navy">
+              <h1 className="text-worn mt-2 text-balance font-brand text-[clamp(40px,5vw,64px)] uppercase leading-[0.95] text-navy">
                 {partner.name}
               </h1>
 

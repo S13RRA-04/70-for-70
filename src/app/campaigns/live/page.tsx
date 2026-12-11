@@ -149,7 +149,7 @@ export default async function LiveCampaignPage() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2
               id="shows-heading"
-              className="text-worn font-display text-[clamp(3.25rem,6.6vw,5.75rem)] uppercase leading-[1.02]"
+              className="text-worn font-brand text-[clamp(3.25rem,6.6vw,5.75rem)] uppercase leading-[1.02]"
             >
               <span className="block">One stage.</span>
               <span className="block">One community.</span>
@@ -211,7 +211,7 @@ export default async function LiveCampaignPage() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="flex flex-col gap-3.5">
               <span className="label-caps text-live-red">Where it goes</span>
-              <h2 id="impact-heading" className="text-worn font-display text-[clamp(3.25rem,6.6vw,5.75rem)] uppercase leading-none">
+              <h2 id="impact-heading" className="text-worn font-brand text-[clamp(3.25rem,6.6vw,5.75rem)] uppercase leading-none">
                 <span className="text-outline">Invest in more</span>
                 <br />
                 than a show.
@@ -273,7 +273,7 @@ export default async function LiveCampaignPage() {
       <section id="join" aria-labelledby="join-heading" className="scroll-mt-24 border-y-2 border-jet bg-white">
         <Container className="flex flex-col gap-12 py-section">
           <div className="flex flex-col items-center gap-3 text-center">
-            <h2 id="join-heading" className="text-worn font-display text-[clamp(4rem,8vw,7.5rem)] uppercase leading-none">
+            <h2 id="join-heading" className="text-worn font-brand text-[clamp(4rem,8vw,7.5rem)] uppercase leading-none">
               <span className="text-outline">Turn up</span>
             </h2>
             <p className="font-display text-[clamp(1.625rem,3vw,2.5rem)] uppercase leading-none">For those who served</p>
