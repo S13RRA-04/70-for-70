@@ -114,7 +114,7 @@ export default async function HomePage() {
             <span className="text-help">Connection</span> · <span className="text-olive">Mobilization</span> ·{" "}
             <span className="text-impact">Impact</span>
           </Label>
-          <h1 className="hero-rise text-worn font-display text-[clamp(56px,7.4vw,108px)] uppercase leading-none [animation-delay:600ms]">
+          <h1 className="hero-rise text-worn font-display text-[clamp(44px,5.6vw,86px)] uppercase leading-none [animation-delay:600ms]">
             <span className="text-outline">{taglineFirst}</span>
             {taglineRest.length > 0 && (
               <>

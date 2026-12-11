@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Anton, Instrument_Serif, Public_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import {
   CONTACT_EMAIL,
   ORG_SUPPORTING_STATEMENT,
@@ -55,6 +56,22 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
   display: "swap",
   preload: false,
+});
+
+/**
+ * "22 Brush" — the org's own hand-painted display face (A–Z, 0–9, the
+ * punctuation headlines use; lowercase maps to capitals). It is the site's
+ * display/heading face via `--font-display` in globals.css; characters it
+ * lacks (accented letters, etc.) fall back to Anton, which stays loaded for
+ * that. Source + rebuild script live outside the repo in the brand folder;
+ * replace the woff2 to update it.
+ */
+const brush = localFont({
+  src: "./fonts/22-Brush-Regular.woff2",
+  variable: "--font-22-brush",
+  weight: "400",
+  style: "normal",
+  display: "swap",
 });
 
 
@@ -145,7 +162,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-property={mode}
       data-scroll-behavior="smooth"
-      className={`${anton.variable} ${publicSans.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${anton.variable} ${publicSans.variable} ${instrumentSerif.variable} ${brush.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col text-jet">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(ORGANIZATION_JSON_LD)} />
