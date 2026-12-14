@@ -18,6 +18,7 @@ const { VERIFIED_VA_HEALTH_CARE_RESOURCES } = require("../src/lib/resources/veri
 const { VERIFIED_VA_BENEFIT_OFFICE_RESOURCES } = require("../src/lib/resources/verified-va-benefit-office-resources.ts") as typeof import("../src/lib/resources/verified-va-benefit-office-resources");
 const { VERIFIED_FISHER_HOUSE_RESOURCES } = require("../src/lib/resources/verified-fisher-house-resources.ts") as typeof import("../src/lib/resources/verified-fisher-house-resources");
 const { VERIFIED_NONPROFIT_EXPANSION_RESOURCES } = require("../src/lib/resources/verified-nonprofit-expansion-resources.ts") as typeof import("../src/lib/resources/verified-nonprofit-expansion-resources");
+const { VERIFIED_SSVF_RESOURCES } = require("../src/lib/resources/verified-ssvf-resources.ts") as typeof import("../src/lib/resources/verified-ssvf-resources");
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const supabaseCli = resolve(projectRoot, "node_modules/supabase/dist/supabase.js");
@@ -65,7 +66,7 @@ function resourceKey(resource: Pick<Resource, "name">): string {
 
 // Later, more deeply verified sources enrich matching bundled records.
 const resourcesByKey = new Map<string, Resource>();
-for (const resource of [...RESOURCES, ...VERIFIED_EXPANSION_RESOURCES, ...VERIFIED_PATHWAY_RESOURCES, ...VERIFIED_GAP_RESOURCES, ...VERIFIED_VET_CENTER_RESOURCES, ...VERIFIED_VA_HEALTH_CARE_RESOURCES, ...VERIFIED_VA_BENEFIT_OFFICE_RESOURCES, ...VERIFIED_FISHER_HOUSE_RESOURCES, ...VERIFIED_NONPROFIT_EXPANSION_RESOURCES]) {
+for (const resource of [...RESOURCES, ...VERIFIED_EXPANSION_RESOURCES, ...VERIFIED_PATHWAY_RESOURCES, ...VERIFIED_GAP_RESOURCES, ...VERIFIED_VET_CENTER_RESOURCES, ...VERIFIED_VA_HEALTH_CARE_RESOURCES, ...VERIFIED_VA_BENEFIT_OFFICE_RESOURCES, ...VERIFIED_FISHER_HOUSE_RESOURCES, ...VERIFIED_NONPROFIT_EXPANSION_RESOURCES, ...VERIFIED_SSVF_RESOURCES]) {
   const key = resourceKey(resource);
   resourcesByKey.set(key, { ...(resourcesByKey.get(key) ?? {}), ...resource } as Resource);
 }
@@ -121,7 +122,7 @@ const allRows = [...resourcesByKey.entries()].map(([key, resource]) => ({
 // --only=gap / --only=vet-centers syncs just the records in that file, leaving every
 // other row (including fixes applied directly in the database) untouched.
 const onlyArgument = process.argv.find((argument) => argument.startsWith("--only="))?.slice("--only=".length);
-const ONLY_SOURCES: Record<string, Resource[]> = { gap: VERIFIED_GAP_RESOURCES, "vet-centers": VERIFIED_VET_CENTER_RESOURCES, "va-health-care": VERIFIED_VA_HEALTH_CARE_RESOURCES, "va-benefit-offices": VERIFIED_VA_BENEFIT_OFFICE_RESOURCES, "fisher-houses": VERIFIED_FISHER_HOUSE_RESOURCES, "nonprofits": VERIFIED_NONPROFIT_EXPANSION_RESOURCES };
+const ONLY_SOURCES: Record<string, Resource[]> = { gap: VERIFIED_GAP_RESOURCES, "vet-centers": VERIFIED_VET_CENTER_RESOURCES, "va-health-care": VERIFIED_VA_HEALTH_CARE_RESOURCES, "va-benefit-offices": VERIFIED_VA_BENEFIT_OFFICE_RESOURCES, "fisher-houses": VERIFIED_FISHER_HOUSE_RESOURCES, "nonprofits": VERIFIED_NONPROFIT_EXPANSION_RESOURCES, "ssvf": VERIFIED_SSVF_RESOURCES };
 if (onlyArgument && !ONLY_SOURCES[onlyArgument]) throw new Error(`--only supports: ${Object.keys(ONLY_SOURCES).join(", ")}`);
 const onlyKeys = onlyArgument ? new Set(ONLY_SOURCES[onlyArgument].map(resourceKey)) : null;
 // --key=<resource_key> (repeatable) narrows the sync to specific records, e.g.
