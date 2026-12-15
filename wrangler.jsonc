@@ -20,6 +20,24 @@
     }
   ],
   /**
+   * Next's data cache (unstable_cache — e.g. the resource directory in
+   * src/lib/data/resource-directory.ts). Without these, OpenNext's default
+   * cache is a no-op and every request re-queried Supabase. R2 holds the
+   * entries; D1 records revalidateTag() calls so admin edits invalidate them
+   * immediately. Binding names are fixed by OpenNext — see open-next.config.ts.
+   * `opennextjs-cloudflare deploy` creates the D1 `revalidations` table.
+   */
+  "r2_buckets": [
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "forthe22-next-cache" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "NEXT_TAG_CACHE_D1",
+      "database_name": "forthe22-next-tag-cache",
+      "database_id": "4f6c756b-6014-4eb5-adb2-3781cdf023b0"
+    }
+  ],
+  /**
    * Distributed burst protection for the public write endpoints (forms,
    * app auth, admin sign-in). Counters are shared across isolates within a
    * Cloudflare location, so this closes the "one Map per isolate" gap in
