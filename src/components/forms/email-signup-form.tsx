@@ -6,7 +6,7 @@ import { useFormSubmit } from "@/components/forms/use-form-submit";
 import { emailSignupSchema } from "@/lib/validation/email-signup";
 
 const INPUT_BASE =
-  "w-36 rounded-sm border border-ink/20 bg-off-white px-3 py-2.5 text-sm text-ink outline-none focus-visible:border-bronze focus-visible:ring-2 focus-visible:ring-bronze/40";
+  "w-full rounded-sm border border-ink/20 bg-off-white px-3 py-2.5 text-sm text-ink outline-none focus-visible:border-bronze focus-visible:ring-2 focus-visible:ring-bronze/40";
 
 /**
  * `tone` describes the surface this form is embedded in, not the button. The
@@ -41,10 +41,10 @@ export function EmailSignupForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-wrap items-start gap-3">
+    <form onSubmit={handleSubmit} noValidate className="flex w-full flex-wrap items-start gap-3 sm:w-auto">
       <HoneypotField id="signup-companyWebsite" />
 
-      <div className="flex flex-col gap-1">
+      <div className="flex w-full flex-col gap-1 sm:w-36">
         <label className="sr-only" htmlFor="signup-firstName">
           First Name
         </label>
@@ -64,7 +64,7 @@ export function EmailSignupForm({
         )}
       </div>
 
-      <div className="flex flex-col gap-1">
+      <div className="flex w-full flex-col gap-1 sm:w-52">
         <label className="sr-only" htmlFor="signup-email">
           Email
         </label>
@@ -74,7 +74,7 @@ export function EmailSignupForm({
           type="email"
           placeholder="Email address"
           required
-          className={controlClassName("w-52 rounded-sm border border-ink/20 bg-off-white px-3 py-2.5 text-sm text-ink outline-none focus-visible:border-bronze focus-visible:ring-2 focus-visible:ring-bronze/40", fieldErrors.email)}
+          className={controlClassName(INPUT_BASE, fieldErrors.email)}
           {...fieldA11yProps("signup-email", fieldErrors.email)}
         />
         {fieldErrors.email && (
@@ -84,13 +84,6 @@ export function EmailSignupForm({
         )}
       </div>
 
-      <TurnstileWidget
-        ref={turnstileRef}
-        action="email_signup"
-        onToken={setTurnstileToken}
-        className="min-w-0"
-      />
-
       <FormSubmitButton
         disabled={submitDisabled}
         submitting={status === "submitting"}
@@ -98,6 +91,14 @@ export function EmailSignupForm({
         submittingLabel="Subscribing…"
         data-analytics-event="mailing_list_signup"
         className={tone === "dark" ? "bg-bronze text-ink hover:bg-bronze-light" : undefined}
+      />
+
+      {/* Own row below the controls: inline, the 300px widget pushes the button onto a second line. */}
+      <TurnstileWidget
+        ref={turnstileRef}
+        action="email_signup"
+        onToken={setTurnstileToken}
+        className="w-0 min-w-full"
       />
 
       <FormError message={status === "error" ? errorMessage : null} />

@@ -9,16 +9,9 @@ import { LIVE_REGISTRATION_URL } from "@/lib/constants";
 
 export const LIVE_CAMPAIGN_TAGLINE = "A Night of Community and Connection Through Music";
 
-/** The four-word pillar line under the hero wordmark. */
-export const LIVE_PILLARS = ["Music", "Community", "Connection", "Support"] as const;
-
-/** Phrases for the red marquee band. Rendered twice back-to-back so the loop is seamless. */
-export const LIVE_MARQUEE_PHRASES = [
-  "For those who serve",
-  "For what comes next",
-  "Because 22 ≠ 0",
-  "Veterans · First responders · Families",
-] as const;
+/** Short hero paragraph under the tagline. */
+export const LIVE_HERO_INTRO =
+  "Live music that brings veterans, first responders, their families, and the communities that support them together, starting with a flagship benefit concert.";
 
 export const LIVE_CAMPAIGN_DESCRIPTION =
   "STAGES For the 22 harnesses the power of live music to bring veterans, first responders, their families, and the communities that support them together — starting with a flagship benefit concert targeted for April 2027 in Huntsville, Alabama.";
@@ -36,7 +29,13 @@ export const FLAGSHIP_CONCERT = {
   announced: false,
   dateLabel: "Apr 2027",
   headliner: "Flagship benefit concert",
-  detail: "Huntsville, Alabama · Audience goal 5,000+ · Venue, date & lineup to be announced",
+  detail: "Huntsville, Alabama · Venue, date, and lineup to be announced",
+  /** Hero fact strip. */
+  facts: [
+    { label: "Flagship concert", value: "Targeted for April 2027" },
+    { label: "Location", value: "Huntsville, Alabama" },
+    { label: "Audience goal", value: "5,000+" },
+  ],
 } as const;
 
 /** "Where things stand" — the initiative update, as of the date below. Edit in place as it progresses. */

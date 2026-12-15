@@ -17,7 +17,7 @@ export interface TicketStubProps {
 
 /**
  * One show as an admit-one ticket: paper body with the punched notches
- * (.live-ticket-stub), and a jet tear-off end. The tear-off is decoration
+ * (.live-ticket-stub), and a red tear-off end. The tear-off is decoration
  * and drops away on small screens, where it would wrap under the body.
  */
 export function TicketStub({ number, dateLabel, headliner, detail, action, detailHref }: TicketStubProps) {
@@ -25,11 +25,11 @@ export function TicketStub({ number, dateLabel, headliner, detail, action, detai
     <article className="live-ticket-stub flex rounded-[4px] bg-paper text-jet">
       <div className="flex flex-1 flex-wrap items-center gap-x-10 gap-y-3 px-7 py-6 sm:px-10">
         <div className="flex min-w-[120px] flex-col gap-0.5">
-          <span className="label-caps text-xs text-muted">{number}</span>
+          <span className="text-sm font-semibold text-muted">{number}</span>
           <span className="font-display text-[32px] uppercase leading-none">{dateLabel}</span>
         </div>
         <div className="flex min-w-0 flex-[1_1_280px] flex-col gap-1">
-          <h3 className="font-display text-[clamp(1.875rem,4vw,2.5rem)] uppercase leading-none">
+          <h3 className="font-display text-[clamp(1.875rem,4vw,2.5rem)] uppercase leading-[1.1]">
             {detailHref ? (
               <Link href={detailHref} className="hover:text-live-red">
                 {headliner}
@@ -51,17 +51,17 @@ export function TicketStub({ number, dateLabel, headliner, detail, action, detai
             {action.external && <span className="sr-only">(opens in a new tab)</span>}
           </a>
         ) : (
-          <span className="label-caps rounded-full bg-live-red px-3 py-1.5 text-xs text-white">Announcing soon</span>
+          <span className="rounded-[4px] border border-jet/30 px-3 py-1.5 text-sm font-semibold text-jet">Announcing soon</span>
         )}
       </div>
       <div
         aria-hidden="true"
-        className="hidden w-[132px] shrink-0 flex-col items-center justify-center gap-1.5 border-l-2 border-dashed border-paper bg-jet p-4 sm:flex"
+        className="hidden w-[132px] shrink-0 flex-col items-center justify-center gap-1.5 border-l-2 border-dashed border-paper bg-live-red-dark p-4 text-white sm:flex"
       >
-        <span className="font-stage-worn text-[22px] uppercase leading-none text-white [-webkit-text-stroke:1px_var(--color-live-red)]">
+        <span className="font-display text-2xl uppercase leading-none">
           Stages
         </span>
-        <span className="label-caps text-[11px] text-[#8c8c8c]">Admit one</span>
+        <span className="text-sm font-semibold">Admit one</span>
       </div>
     </article>
   );

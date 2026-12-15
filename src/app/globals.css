@@ -979,17 +979,6 @@ body {
       radial-gradient(circle 14px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
   }
 
-  .live-eq-bar {
-    width: 5px;
-    border-radius: 3px;
-    transform-origin: 50% 50%;
-  }
-
-  .live-marquee {
-    display: flex;
-    width: max-content;
-  }
-
   /* Stage-light beams swaying over a premiere hero — each is a conic wedge hung from its top center. */
   .live-beam {
     position: absolute;
@@ -1002,8 +991,6 @@ body {
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .live-eq-bar { animation: live-pulse 1.1s ease-in-out infinite alternate; }
-    .live-marquee { animation: live-marquee 50s linear infinite; }
     .live-beam-sway-1 { animation: live-sway 9s ease-in-out infinite alternate; }
     .live-beam-sway-2 { animation: live-sway 11s ease-in-out -4s infinite alternate-reverse; }
     .live-beam-sway-3 { animation: live-sway 13s ease-in-out -7s infinite alternate; }
@@ -1018,17 +1005,6 @@ body {
   @keyframes live-on-air {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.35; }
-  }
-
-  @keyframes live-pulse {
-    from { transform: scaleY(0.35); }
-    to { transform: scaleY(1); }
-  }
-
-  /* The track holds the phrase set twice, so -50% lands on an identical frame. */
-  @keyframes live-marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
   }
 }
 

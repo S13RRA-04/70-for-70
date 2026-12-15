@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Gavel, Guitar, Handshake, Video, type LucideIcon } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { CTAButton } from "@/components/shared/cta-button";
 import { RevealGrid, RevealOnScroll } from "@/components/shared/reveal-on-scroll";
 import { EmailSignupForm } from "@/components/forms/email-signup-form";
-import { EqualizerBars } from "@/components/live/equalizer-bars";
 import { StageLoopVideo } from "@/components/live/stage-loop-video";
 import { TicketStub, type TicketStubProps } from "@/components/live/ticket-stub";
 import { getFundraisingImpactStats } from "@/lib/data/fundraising-impact";
@@ -15,9 +15,8 @@ import {
   LIVE_CAMPAIGN_TAGLINE,
   LIVE_CONTRIBUTION_METHODS,
   LIVE_FUNDS_DISCLOSURE,
+  LIVE_HERO_INTRO,
   LIVE_JOIN_PATHS,
-  LIVE_MARQUEE_PHRASES,
-  LIVE_PILLARS,
   LIVE_SIGNOFF,
   LIVE_STATUS_AS_OF,
   LIVE_STATUS_ITEMS,
@@ -38,6 +37,10 @@ export const metadata = pageMetadata({
 });
 
 const BREADCRUMB_JSON_LD = breadcrumbJsonLd([{ name: LIVE_CAMPAIGN_NAME, url: LIVE_CAMPAIGN_URL }]);
+
+/** One headline treatment for every section, one for every card. */
+const SECTION_HEADING = "text-balance font-display text-[clamp(2.25rem,4.6vw,3.75rem)] uppercase leading-[1.08]";
+const CARD_HEADING = "font-display text-[1.75rem] uppercase leading-tight";
 
 const SHORT_DATE = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
 
@@ -97,118 +100,100 @@ export default async function LiveCampaignPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(BREADCRUMB_JSON_LD)} />
 
-      {/* Hero — the STAGES logo. public/brand/stages/logo-hero.webp is the
-          source art (brand/stages-logo-source.png) with everything outside
-          the ring and lettering faded to exactly this section's #080808, so
-          no image edge shows. Re-export it that way if the art changes. */}
-      <section className="relative overflow-hidden bg-[#080808] text-white">
-        <Container className="relative flex max-w-[1080px] flex-col items-center gap-5 pb-20 pt-6 text-center sm:pb-22 sm:pt-8">
-          <h1 className="w-full">
-            <Image
-              src="/brand/stages/logo-hero.webp"
-              alt={LIVE_CAMPAIGN_NAME}
-              width={1536}
-              height={1120}
-              priority
-              sizes="(min-width: 1080px) 900px, 100vw"
-              className="mx-auto h-auto w-full max-w-[900px]"
-            />
-          </h1>
-          <EqualizerBars tone="dark" className="-mt-2" />
-          <p className="max-w-[760px] font-stage text-[clamp(1rem,2vw,1.375rem)] uppercase tracking-[0.12em]">
-            {LIVE_CAMPAIGN_TAGLINE}
-          </p>
-          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#a8a8a8]">
-            {LIVE_PILLARS.join("  |  ")}
-          </p>
-          <div className="mt-2 flex flex-wrap justify-center gap-3">
-            <CTAButton href="#list" size="lg" magnetic>
-              Get on the list
-            </CTAButton>
-            <CTAButton href="#join" size="lg" variant="secondary" tone="dark">
-              Get involved
-            </CTAButton>
-          </div>
-        </Container>
-      </section>
-
-      {/* One stage — the concert scene and the show lineup. */}
-      <section id="shows" aria-labelledby="shows-heading" className="relative scroll-mt-24 overflow-hidden bg-live-stage text-white">
-        {/* Concert-footage loop, bottom-anchored so the crowd stays in frame
-            however tall the lineup grows. The gradient darkens the top, where
-            the heading and copy sit, and lets the lights and crowd read at the
-            bottom. */}
-        <StageLoopVideo className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom" />
+      {/* Hero — logo and the essentials over the concert loop.
+          logo-transparent.webp is brand/stages-logo-source.png with the
+          backdrop removed and its glow faded out before the image edge, so it
+          can sit on footage. Re-export it that way if the art changes. */}
+      <section className="relative isolate overflow-hidden bg-live-stage text-white">
+        <StageLoopVideo className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-bottom" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-live-stage/85 via-live-stage/55 to-live-stage/10"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-live-stage/90 via-live-stage/70 to-live-stage/60"
         />
-        <Container className="relative z-10 flex flex-col gap-11 pb-56 pt-section">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2
-              id="shows-heading"
-              className="font-stage-worn text-[clamp(2.5rem,5.4vw,4.75rem)] uppercase leading-[1.04]"
-            >
-              <span className="block">One stage.</span>
-              <span className="block">One community.</span>
-              <span className="block">One mission.</span>
-            </h2>
-            <div className="flex max-w-[400px] flex-col gap-3.5">
-              <div aria-hidden="true" className="flex h-1.5 gap-1.5">
-                <span className="flex-1 bg-impact" />
-                <span className="flex-1 bg-[#1e78c8]" />
-                <span className="flex-1 bg-live-red" />
-              </div>
-              <p className="text-[#cfcfcf]">
-                Our inaugural flagship benefit concert is targeted for April 2027 in Huntsville, Alabama, with an
-                audience goal of more than 5,000. The venue, date, and lineup will be announced here first.
-              </p>
+        <Container className="grid items-center gap-x-12 gap-y-8 pb-14 pt-8 lg:min-h-[560px] lg:grid-cols-2 lg:py-16">
+          <h1 className="lg:order-last">
+            <Image
+              src="/brand/stages/logo-transparent.webp"
+              alt={LIVE_CAMPAIGN_NAME}
+              width={1200}
+              height={800}
+              priority
+              sizes="(min-width: 1024px) 50vw, 94vw"
+              className="mx-auto h-auto w-full max-w-[440px] lg:max-w-[680px]"
+            />
+          </h1>
+          <div className="flex flex-col items-start gap-6">
+            <p className="text-balance font-display text-[clamp(2.25rem,4.2vw,4rem)] uppercase leading-[1.08]">
+              {LIVE_CAMPAIGN_TAGLINE}
+            </p>
+            <p className="max-w-[52ch] text-lg text-[#d6d6d6]">{LIVE_HERO_INTRO}</p>
+            <div className="flex flex-wrap gap-3">
+              <CTAButton href="#list" size="lg">
+                Get on the list
+              </CTAButton>
+              <CTAButton href="#join" size="lg" variant="secondary" tone="dark">
+                Get involved
+              </CTAButton>
             </div>
           </div>
+        </Container>
+        {!FLAGSHIP_CONCERT.announced && (
+          <div className="border-t border-white/15 bg-live-stage/80">
+            <Container>
+              <dl className="grid gap-x-12 gap-y-5 py-6 sm:grid-cols-3">
+                {FLAGSHIP_CONCERT.facts.map((fact) => (
+                  <div key={fact.label} className="flex flex-col gap-1">
+                    <dt className="text-sm text-[#b5b5b5]">{fact.label}</dt>
+                    <dd className="text-lg font-bold">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Container>
+          </div>
+        )}
+      </section>
 
-          <div className="flex flex-col gap-3.5">
+      {/* The show lineup. */}
+      <section id="shows" aria-labelledby="shows-heading" className="scroll-mt-24 border-t border-white/15 bg-live-stage text-white">
+        <Container className="flex flex-col gap-10 py-section">
+          <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-[1.4fr_1fr]">
+            <h2 id="shows-heading" className={SECTION_HEADING}>
+              <span className="block">One stage. One community.</span>
+              <span className="block">One mission.</span>
+            </h2>
+            <p className="max-w-[52ch] text-[#cfcfcf]">
+              The venue, date, and lineup for our flagship concert will be announced here first.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-4">
             {shows.map((show) => (
               <TicketStub key={show.number} {...show} />
             ))}
           </div>
 
-          <Link href={`${LIVE_CAMPAIGN_PATH}/events`} className="self-start font-bold text-white underline underline-offset-4 hover:text-live-red">
-            Every show &amp; performer &rarr;
+          <Link href={`${LIVE_CAMPAIGN_PATH}/events`} className="self-start font-bold text-white underline underline-offset-4 hover:text-[#cfcfcf]">
+            See every show and performer
           </Link>
         </Container>
       </section>
 
-      {/* Marquee. The visible track is decorative; the sr-only line carries the words once. */}
-      <div className="relative overflow-hidden bg-live-red py-4.5 text-white">
-        <p className="sr-only">{LIVE_MARQUEE_PHRASES.join(". ")}.</p>
-        <div aria-hidden="true" className="live-marquee gap-9 whitespace-nowrap font-display text-[38px] uppercase leading-none">
-          {Array.from({ length: 4 }, (_, copy) =>
-            LIVE_MARQUEE_PHRASES.map((phrase) => (
-              <span key={`${copy}-${phrase}`} className="flex items-center gap-9">
-                <span>{phrase}</span>
-                <span className="text-jet">&#9733;</span>
-              </span>
-            )),
-          )}
-        </div>
-      </div>
-
       {/* Where things stand — the initiative update. */}
-      <section id="status" aria-labelledby="status-heading" className="scroll-mt-24 border-b-2 border-jet bg-white">
+      <section id="status" aria-labelledby="status-heading" className="scroll-mt-24 bg-white">
         <Container className="grid gap-x-16 gap-y-10 py-section lg:grid-cols-[1fr_1.1fr]">
           <div className="flex flex-col gap-4">
-            <span className="label-caps text-live-red">Where things stand · {LIVE_STATUS_AS_OF}</span>
-            <h2 id="status-heading" className="font-display text-[clamp(2.5rem,4.6vw,3.75rem)] uppercase leading-none">
-              Taking shape.
+            <h2 id="status-heading" className={SECTION_HEADING}>
+              Taking shape
             </h2>
+            <p className="text-sm font-semibold text-muted">Updated {LIVE_STATUS_AS_OF}</p>
             <p className="text-copy">{LIVE_VISION}</p>
             <p className="font-display text-2xl uppercase leading-tight">{LIVE_SIGNOFF}</p>
           </div>
           <div className="flex flex-col gap-4">
-            <ul className="flex flex-col divide-y-2 divide-jet/10 border-y-2 border-jet">
+            <ul className="flex flex-col divide-y divide-line border-y border-line">
               {LIVE_STATUS_ITEMS.map((item) => (
                 <li key={item} className="flex gap-4 py-4">
-                  <span aria-hidden="true" className="pt-0.5 text-live-red">&#9733;</span>
+                  <span aria-hidden="true" className="text-live-red">&#9733;</span>
                   <span className="text-copy">{item}</span>
                 </li>
               ))}
@@ -226,32 +211,23 @@ export default async function LiveCampaignPage() {
       </section>
 
       {/* Where it goes. */}
-      <section id="impact" aria-labelledby="impact-heading" className="scroll-mt-24">
-        <Container className="flex flex-col gap-11 py-section">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="flex flex-col gap-3.5">
-              <span className="label-caps text-live-red">Where it goes</span>
-              <h2 id="impact-heading" className="font-stage-worn text-[clamp(2.5rem,5.4vw,4.75rem)] uppercase leading-[1.04]">
-                <span className="text-outline">Invest in more</span>
-                <br />
-                than a show.
-              </h2>
-            </div>
-            <p className="max-w-[420px] text-copy">
+      <section id="impact" aria-labelledby="impact-heading" className="scroll-mt-24 bg-paper">
+        <Container className="flex flex-col gap-10 py-section">
+          <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-[1.4fr_1fr]">
+            <h2 id="impact-heading" className={SECTION_HEADING}>
+              Invest in more than a show
+            </h2>
+            <p className="max-w-[52ch] text-copy">
               Every part of {LIVE_CAMPAIGN_NAME} feeds {MISSION_NAME} — the shared goal behind every For The 22
               campaign.
             </p>
           </div>
-          <div aria-hidden="true" className="h-1 border-y-2 border-jet" />
           <RevealGrid>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {LIVE_CONTRIBUTION_METHODS.map((method, i) => (
-                <div key={method.label} className="flex flex-col gap-2.5 rounded-[4px] border-2 border-jet bg-white p-7">
-                  <span aria-hidden="true" className="font-display text-[54px] leading-none text-live-red">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="font-display text-[30px] uppercase leading-none">{method.label}</h3>
-                  <p className="text-base text-copy">{method.description}</p>
+            <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+              {LIVE_CONTRIBUTION_METHODS.map((method) => (
+                <div key={method.label} className="flex flex-col gap-2 border-t-2 border-jet pt-5">
+                  <h3 className={CARD_HEADING}>{method.label}</h3>
+                  <p className="text-copy">{method.description}</p>
                 </div>
               ))}
             </div>
@@ -259,14 +235,13 @@ export default async function LiveCampaignPage() {
           <RevealOnScroll>
             <div className="flex flex-col gap-3.5 rounded-[4px] bg-jet px-7 py-8 text-white sm:px-9">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <div className="flex flex-wrap items-baseline gap-3.5">
-                  <span className="label-caps text-[#bdbdbd]">{MISSION_NAME}</span>
+                <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
                   <span className="font-display text-[56px] leading-none text-gold tabular-nums">
                     {formatCurrency(amountRaised)}
                   </span>
-                  <span className="text-[#cfcfcf]">raised</span>
+                  <span className="text-[#cfcfcf]">raised for {MISSION_NAME}</span>
                 </div>
-                <span className="label-caps text-[#bdbdbd]">Goal · {formatCurrency(fundraisingGoal)}</span>
+                <span className="text-[#cfcfcf]">Goal: {formatCurrency(fundraisingGoal)}</span>
               </div>
               <div
                 role="progressbar"
@@ -283,79 +258,25 @@ export default async function LiveCampaignPage() {
           <p className="max-w-3xl text-sm text-copy">
             {LIVE_FUNDS_DISCLOSURE}{" "}
             <a href={`${SITE_URL}/beneficiaries`} className="font-bold text-jet underline underline-offset-4 hover:text-live-red">
-              See the beneficiaries &rarr;
+              See the beneficiaries
             </a>
           </p>
         </Container>
       </section>
 
-      {/* Turn up — ways to take part in the series. */}
-      <section id="join" aria-labelledby="join-heading" className="scroll-mt-24 border-y-2 border-jet bg-white">
-        <Container className="flex flex-col gap-12 py-section">
-          <div className="flex flex-col items-center gap-3 text-center">
-            <h2 id="join-heading" className="font-stage-worn text-[clamp(3.25rem,7vw,6.25rem)] uppercase leading-none">
-              <span className="text-outline">Turn up</span>
-            </h2>
-            <p className="font-display text-[clamp(1.625rem,3vw,2.5rem)] uppercase leading-none">For those who served</p>
-            <span aria-hidden="true" className="flex w-80 max-w-full items-center gap-3.5">
-              <span className="h-[3px] flex-1 bg-jet" />
-              <span className="text-[22px]">&#9733;</span>
-              <span className="h-[3px] flex-1 bg-jet" />
-            </span>
-          </div>
+      {/* Ways to take part in the series. */}
+      <section id="join" aria-labelledby="join-heading" className="scroll-mt-24 bg-white">
+        <Container className="flex flex-col gap-10 py-section">
+          <h2 id="join-heading" className={SECTION_HEADING}>
+            Turn up for those who serve
+          </h2>
           <RevealGrid>
-            <div className={`grid gap-5 sm:grid-cols-2 ${HAS_LISTED_AUCTION_ITEMS ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-              {STORY_MAILTO && (
-                <JoinCard
-                  icon={
-                    <svg aria-hidden="true" width="58" height="50" viewBox="0 0 116 100">
-                      <rect x="5" y="20" width="76" height="62" rx="8" fill="#111111" />
-                      <path d="M81 39 L111 25 V77 L81 63 Z" fill="#111111" />
-                      <circle cx="43" cy="51" r="15" fill="#F2F1EC" />
-                    </svg>
-                  }
-                  {...LIVE_JOIN_PATHS.storytellers}
-                  href={STORY_MAILTO}
-                  external
-                  primary
-                />
-              )}
-              {ARTIST_MAILTO && (
-                <JoinCard
-                  icon={
-                    <svg aria-hidden="true" width="44" height="50" viewBox="0 0 100 112">
-                      <path d="M50 4 C78 4 96 18 96 40 C96 70 66 96 50 108 C34 96 4 70 4 40 C4 18 22 4 50 4 Z" fill="#111111" />
-                      <path d="M50 26 L56 44 L75 44 L60 55 L66 73 L50 62 L34 73 L40 55 L25 44 L44 44 Z" fill="#F2F1EC" />
-                    </svg>
-                  }
-                  {...LIVE_JOIN_PATHS.artists}
-                  href={ARTIST_MAILTO}
-                  external
-                />
-              )}
-              <JoinCard
-                icon={
-                  <svg aria-hidden="true" width="44" height="50" viewBox="0 0 100 112">
-                    <path d="M50 8 L61 40 L95 40 L67 60 L78 94 L50 73 L22 94 L33 60 L5 40 L39 40 Z" fill="#111111" />
-                  </svg>
-                }
-                {...LIVE_JOIN_PATHS.sponsors}
-                href={`${SITE_URL}/network#partners`}
-                external
-              />
+            <div className={`grid gap-5 sm:grid-cols-2 ${HAS_LISTED_AUCTION_ITEMS ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
+              {STORY_MAILTO && <JoinCard icon={Video} {...LIVE_JOIN_PATHS.storytellers} href={STORY_MAILTO} />}
+              {ARTIST_MAILTO && <JoinCard icon={Guitar} {...LIVE_JOIN_PATHS.artists} href={ARTIST_MAILTO} />}
+              <JoinCard icon={Handshake} {...LIVE_JOIN_PATHS.sponsors} href={`${SITE_URL}/network#partners`} />
               {HAS_LISTED_AUCTION_ITEMS && (
-              <JoinCard
-                icon={
-                  <svg aria-hidden="true" width="64" height="50" viewBox="0 0 128 100">
-                    <path d="M6 14 H122 V38 A12 12 0 0 0 122 62 V86 H6 V62 A12 12 0 0 0 6 38 Z" fill="#111111" />
-                    <text x="64" y="61" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="30" fill="#F2F1EC">
-                      BID
-                    </text>
-                  </svg>
-                }
-                {...LIVE_JOIN_PATHS.auction}
-                href={`${LIVE_CAMPAIGN_PATH}/auction`}
-              />
+                <JoinCard icon={Gavel} {...LIVE_JOIN_PATHS.auction} href={`${LIVE_CAMPAIGN_PATH}/auction`} />
               )}
             </div>
           </RevealGrid>
@@ -376,31 +297,30 @@ export default async function LiveCampaignPage() {
             />
           </div>
           <div className="flex min-w-0 flex-[999_1_420px] flex-col gap-4.5">
-            <span className="label-caps text-[#8c8c8c]">Lives have value. Always.</span>
-            <h2 id="why-heading" className="font-display text-[clamp(2.5rem,4.6vw,3.75rem)] uppercase leading-none">
-              Every song is for someone.
+            <h2 id="why-heading" className={SECTION_HEADING}>
+              Every song is for someone
             </h2>
-            <p className="text-[#cfcfcf]">
-              The 22 is a symbol of the veterans and first responders we&apos;ve lost. We play so the people still
+            <p className="max-w-[65ch] text-[#cfcfcf]">
+              Lives have value. Always. The 22 is a symbol of the veterans and first responders we&apos;ve lost. We play so the people still
               here know they&apos;re not alone — and so the organizations helping them can keep going.
             </p>
-            <a href={`${SITE_URL}/about#why-black`} className="self-start font-bold text-white underline-offset-4 hover:underline">
-              Why we wear black &rarr;
+            <a href={`${SITE_URL}/about#why-black`} className="self-start font-bold text-white underline underline-offset-4 hover:text-[#cfcfcf]">
+              Why we wear black
             </a>
           </div>
         </Container>
       </section>
 
       {/* Get on the list. */}
-      <section id="list" aria-labelledby="list-heading" className="scroll-mt-24">
-        <Container className="flex max-w-[820px] flex-col items-center gap-5 py-section text-center">
-          <h2 id="list-heading" className="font-display text-[clamp(2.75rem,5vw,4.25rem)] uppercase leading-none">
-            Get on the list.
+      <section id="list" aria-labelledby="list-heading" className="scroll-mt-24 bg-paper">
+        <Container className="flex max-w-[min(94vw,820px)] flex-col items-center gap-5 py-section text-center">
+          <h2 id="list-heading" className={SECTION_HEADING}>
+            Get on the list
           </h2>
           <p className="text-copy">
             First word on the venue, date, lineup, and tickets, along with For The 22&apos;s other updates.
           </p>
-          <div className="mt-1.5 flex justify-center">
+          <div className="mt-1.5 flex w-full justify-center text-left">
             <EmailSignupForm idleLabel="Count me in" />
           </div>
         </Container>
@@ -410,28 +330,24 @@ export default async function LiveCampaignPage() {
 }
 
 function JoinCard({
-  icon,
+  icon: Icon,
   title,
   description,
   cta,
   href,
-  external = false,
-  primary = false,
 }: {
-  icon: React.ReactNode;
+  icon: LucideIcon;
   title: string;
   description: string;
   cta: string;
   href: string;
-  external?: boolean;
-  primary?: boolean;
 }) {
   return (
-    <div className="flex h-full flex-col gap-3.5 rounded-[4px] border-2 border-jet bg-paper p-8">
-      {icon}
-      <h3 className="font-display text-4xl uppercase leading-none">{title}</h3>
+    <div className="flex h-full flex-col gap-3.5 rounded-[4px] border border-line bg-paper p-7">
+      <Icon aria-hidden="true" className="h-8 w-8 text-live-red" strokeWidth={1.75} />
+      <h3 className={CARD_HEADING}>{title}</h3>
       <p className="flex-grow text-copy">{description}</p>
-      <CTAButton href={href} external={external} size="lg" accent={primary ? "bronze" : "black"} className="self-start">
+      <CTAButton href={href} accent="black" className="mt-2 self-start">
         {cta}
       </CTAButton>
     </div>
