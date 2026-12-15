@@ -239,15 +239,48 @@ export async function getPublishedDirectory(): Promise<PublishedDirectory> {
   return { resources: published, items: published.map((resource, index) => toDirectoryResource(resource, index + 1)) };
 }
 
-const getCachedPublishedDirectoryItems = unstable_cache(
-  async (): Promise<DirectoryResource[]> => (await getPublishedDirectory()).items,
-  ["published-resource-directory-items"],
+/**
+ * Next's data cache refuses any single entry over 2 MB, and the full item
+ * list passed that at ~2,500 listings (≈1 KB each, mostly searchText) — the
+ * cache write failed and every /resources request went to the database. So
+ * the list is cached in fixed-size shards instead, each far under the limit
+ * however large the directory grows. Shard 0 also reports the shard count.
+ */
+const DIRECTORY_SHARD_SIZE = 500;
+
+/** One DB read per request, however many shards miss at once. */
+const getPublishedDirectoryOnce = cache(getPublishedDirectory);
+
+interface DirectoryShard {
+  items: DirectoryResource[];
+  shardCount: number;
+}
+
+const getCachedDirectoryShard = unstable_cache(
+  async (shard: number): Promise<DirectoryShard> => {
+    const { items } = await getPublishedDirectoryOnce();
+    return {
+      items: items.slice(shard * DIRECTORY_SHARD_SIZE, (shard + 1) * DIRECTORY_SHARD_SIZE),
+      shardCount: Math.max(1, Math.ceil(items.length / DIRECTORY_SHARD_SIZE)),
+    };
+  },
+  ["published-resource-directory-shard"],
   { revalidate: 300, tags: [RESOURCE_DIRECTORY_CACHE_TAG] },
 );
 
-export async function getPublishedDirectoryItems(): Promise<DirectoryResource[]> {
-  return getCachedPublishedDirectoryItems();
-}
+export const getPublishedDirectoryItems = cache(async (): Promise<DirectoryResource[]> => {
+  const first = await getCachedDirectoryShard(0);
+  const rest = await Promise.all(
+    Array.from({ length: first.shardCount - 1 }, (_, i) => getCachedDirectoryShard(i + 1)),
+  );
+  // Shards can briefly come from different snapshots after an edit (each
+  // expires on its own clock); dedupe by id so a boundary shift can't list
+  // a resource twice.
+  const seen = new Set<string>();
+  return [first, ...rest]
+    .flatMap((shard) => shard.items)
+    .filter((item) => !seen.has(item.id) && Boolean(seen.add(item.id)));
+});
 
 export interface PublishedResourcePage {
   resource: Resource;
