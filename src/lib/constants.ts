@@ -61,7 +61,7 @@ export const SITE_TAGLINE = `70.3 miles. One campaign in For The 22's shared ${f
 /**
  * Unified mission branding — the $70,000 goal belongs to For The 22 (the
  * org), not to any single campaign. Tri For The 22 inspired the number via
- * its 70.3-mile distance, but Tri, Ruck For The 22, For The 22: Live, For The
+ * its 70.3-mile distance, but Tri, Ruck For The 22, STAGES For the 22, For The
  * 22: SEEN, 22 For
  * the 22, auctions, merchandise, sponsorships, and direct giving are all
  * framed as mechanisms contributing to this one shared goal — never as
@@ -129,10 +129,16 @@ export const RUCK_CAMPAIGN_PATH = "/campaigns/ruck";
 export const RUCK_CAMPAIGN_URL = `${SITE_URL}${RUCK_CAMPAIGN_PATH}`;
 export const RUCK_CAMPAIGN_NAME = "Ruck For The 22";
 
-/** For The 22: Live benefit-concert series (src/app/campaigns/live). */
-export const LIVE_CAMPAIGN_PATH = "/campaigns/live";
+/**
+ * STAGES For the 22 — the live-music initiative (src/app/campaigns/stages),
+ * formerly "STAGES For the 22" (renamed Dec 2026; /campaigns/stages 308s here —
+ * see applyLegacyPathRedirect in src/middleware.ts). Internal identifiers
+ * (LIVE_*, the `live` slug, live_events tables, data-property="live") keep
+ * the old name so DB rows, partner tags, and styles carry over untouched.
+ */
+export const LIVE_CAMPAIGN_PATH = "/campaigns/stages";
 export const LIVE_CAMPAIGN_URL = `${SITE_URL}${LIVE_CAMPAIGN_PATH}`;
-export const LIVE_CAMPAIGN_NAME = "For The 22: Live";
+export const LIVE_CAMPAIGN_NAME = "STAGES For the 22";
 export const LIVE_REGISTRATION_URL =
   "https://www.zeffy.com/en-US/ticketing/for-the-22-presents-the-scooter-brown-band";
 
@@ -211,13 +217,13 @@ export const MOVEMENT_CAMPAIGNS: readonly MovementCampaign[] = [
   },
   {
     id: "for-the-22-live",
-    name: "For The 22: Live",
+    name: LIVE_CAMPAIGN_NAME,
     slug: "live",
-    type: "Benefit Concert Series",
+    type: "Live Music Initiative",
     kind: "initiative",
     status: "in-development",
     description:
-      "A benefit concert series bringing together artists, veterans, first responders, families, and supporters — ticket proceeds, sponsorships, silent auctions, and merchandise all contribute to The $70K Mission.",
+      "A live-music initiative bringing veterans, first responders, their families, and the communities that support them together — starting with a flagship benefit concert targeted for April 2027 in Huntsville, Alabama.",
     url: LIVE_CAMPAIGN_URL,
     parentMission: MISSION_NAME,
   },
@@ -340,7 +346,7 @@ export const EVENT22_NAV_LINKS: NavLink[] = [
   { label: "Rules", href: "/rules" },
 ];
 
-/** Mixes routes with anchors on the Live home page (#impact, #join, #list — see src/app/campaigns/live/page.tsx). */
+/** Mixes routes with anchors on the STAGES home page (#impact, #join, #list — see src/app/campaigns/stages/page.tsx). */
 export const LIVE_NAV_LINKS: NavLink[] = [
   { label: "Shows", href: "/events" },
   { label: "Where It Goes", href: "/#impact" },
@@ -845,15 +851,14 @@ export const CAMPAIGNS: Record<
   live: {
     name: LIVE_CAMPAIGN_NAME,
     url: LIVE_CAMPAIGN_URL,
-    tagline: "Music With a Mission",
+    tagline: "A Night of Community and Connection Through Music",
     description:
-      "A virtual benefit concert series built around music, veteran stories, and direct support for organizations serving the veteran community.",
+      "A live-music initiative bringing veterans, first responders, their families, and the communities that support them together — starting with a flagship benefit concert in Huntsville, Alabama.",
     navLinks: LIVE_NAV_LINKS,
-    // One badge for both surfaces — it carries its own white field, so it
-    // reads on paper and on jet alike.
-    logoLight: "/brand/live/badge.webp",
-    logoDark: "/brand/live/badge.webp",
-    logoCarriesName: true,
+    // The old Live badge spells "LIVE"; no STAGES mark exists yet, so the
+    // org logo stands in and the text name shows beside it.
+    logoLight: "/logo.png",
+    logoDark: "/logo-white.png",
     primaryCta: { label: "Get on the List", href: "/#list" },
     parentLink: PARENT_EVENT_LINK,
     crisisLink: CRISIS_LINK,

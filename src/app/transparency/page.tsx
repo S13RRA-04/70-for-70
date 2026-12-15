@@ -315,7 +315,7 @@ export default async function TransparencyPage() {
               go directly to the beneficiary organization selected by the donor, not to {SITE_NAME}.
             </p>
             <p>
-              Tri For The 22, Ruck For The 22, 22 For the 22, and For The 22: Live operate as campaigns
+              Tri For The 22, Ruck For The 22, 22 For the 22, and STAGES For the 22 operate as campaigns
               under the {SITE_NAME} name — programs of one initiative, not separate legal entities or
               competing organizations.
             </p>

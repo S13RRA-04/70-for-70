@@ -732,8 +732,8 @@ export const SEED_EVENT_REGISTRATION_STATS: EventRegistrationStatsRow = {
   team_count: 0,
 };
 
-// Empty, not fabricated — no real "For The 22: Live" show has been
-// announced yet. /campaigns/live/events renders a real EmptyState for this
+// Empty, not fabricated — no real "STAGES For the 22" show has been
+// announced yet. /campaigns/stages/events renders a real EmptyState for this
 // case rather than invented event copy. See README's "Eliminating
 // Placeholder Content".
 export const SEED_LIVE_EVENTS: LiveEventRow[] = [];

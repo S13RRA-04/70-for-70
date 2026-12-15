@@ -22,7 +22,7 @@ const STATUS_CTA_LABEL: Record<AuctionStatus, string> = {
  * One silent-auction listing — status (coming soon / bidding open / closed)
  * is derived from the item's bidding window (see live-auction-status.ts),
  * never hand-written, so the card can't go stale once bidding opens or
- * closes. Always a dark card: the entire For The 22: Live property renders
+ * closes. Always a dark card: the entire STAGES For the 22 property renders
  * on a dark/cinematic surface (see globals.css's `data-property="live"`
  * rules and every section on this page), so this intentionally hardcodes
  * that treatment rather than trying to stay surface-agnostic for a card

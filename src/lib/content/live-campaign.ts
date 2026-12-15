@@ -1,36 +1,68 @@
 import { LIVE_REGISTRATION_URL } from "@/lib/constants";
 
 /**
- * Evergreen "For The 22: Live" series copy — the stuff that's true whether
- * or not a specific concert is currently scheduled. Per-show details
+ * STAGES For the 22 copy (formerly "For The 22: Live" — renamed Dec 2026;
+ * the LIVE_* export names are kept so imports didn't churn). Evergreen
+ * initiative copy plus the flagship-concert status. Per-show details
  * (performers, dates, tickets) are real DB rows, see src/lib/data/live-events.ts.
  */
 
-export const LIVE_CAMPAIGN_TAGLINE = "Music With a Mission";
+export const LIVE_CAMPAIGN_TAGLINE = "A Night of Community and Connection Through Music";
 
 /** The four-word pillar line under the hero wordmark. */
-export const LIVE_PILLARS = ["Music", "Community", "Fundraising", "Veteran support"] as const;
+export const LIVE_PILLARS = ["Music", "Community", "Connection", "Support"] as const;
 
 /** Phrases for the red marquee band. Rendered twice back-to-back so the loop is seamless. */
 export const LIVE_MARQUEE_PHRASES = [
-  "Music with a mission",
-  "Turn up for those who served",
+  "For those who serve",
+  "For what comes next",
   "Because 22 ≠ 0",
   "Veterans · First responders · Families",
 ] as const;
 
 export const LIVE_CAMPAIGN_DESCRIPTION =
-  "For The 22: Live is a benefit concert series bringing together artists, veterans, first responders, families, and supporters to raise awareness and direct support for The $70K Mission.";
+  "STAGES For the 22 harnesses the power of live music to bring veterans, first responders, their families, and the communities that support them together — starting with a flagship benefit concert targeted for April 2027 in Huntsville, Alabama.";
+
+/** The closing line from the initiative's own materials. */
+export const LIVE_SIGNOFF = "For those who serve. For what comes next.";
 
 /**
- * Funds disclosure for For The 22: Live — covers ticket proceeds, the
+ * The inaugural flagship concert, before it has a DB show row. Only what the
+ * Dec 15, 2026 initiative update states publicly — venue, date, and lineup are
+ * NOT announced, so none are named here. Once the show is published in
+ * /admin/live, set `announced: true` (or delete this) so it isn't listed twice.
+ */
+export const FLAGSHIP_CONCERT = {
+  announced: false,
+  dateLabel: "Apr 2027",
+  headliner: "Flagship benefit concert",
+  detail: "Huntsville, Alabama · Audience goal 5,000+ · Venue, date & lineup to be announced",
+} as const;
+
+/** "Where things stand" — the initiative update, as of the date below. Edit in place as it progresses. */
+export const LIVE_STATUS_AS_OF = "December 15, 2026";
+export const LIVE_STATUS_ITEMS = [
+  "Active discussions with major regional entertainment venues",
+  "Engagement with nationally recognized recording artists and their representatives, with encouraging initial responses",
+  "A prospective lineup of established and emerging musical talent",
+  "Preliminary event production, logistics, and financial planning",
+  "Corporate sponsorship and strategic partnership outreach",
+  "Exploration of charitable beneficiary arrangements to maximize the event's impact",
+] as const;
+
+/** The "more than a concert" statement under the status list. */
+export const LIVE_VISION =
+  "STAGES is about considerably more than a concert. It is a space where those who dedicate their lives to serving others can experience belonging, community, and connection — a chance to celebrate service, raise awareness, mobilize communities, and generate meaningful support for organizations serving veterans, first responders, and their families. Our ambition is to make STAGES For the 22 a recurring initiative with lasting regional and, ultimately, national impact.";
+
+/**
+ * Funds disclosure for STAGES For the 22 — covers ticket proceeds, the
  * online silent auction, and any in-person/event giving alike, since all
  * of it follows the same path. Shared between the campaign page and the
  * auction page (see live-auction.ts) rather than restated separately, so
  * the two can't drift into different claims about the same mechanism.
  */
 export const LIVE_FUNDS_DISCLOSURE =
-  "For The 22 is the initial recipient of proceeds from For The 22: Live — ticket sales, the online silent auction, and event-day giving alike. After the event, those proceeds are distributed evenly across the mission's beneficiary organizations.";
+  "For The 22 is the initial recipient of proceeds from STAGES For the 22 — ticket sales, the online silent auction, and event-day giving alike. After the event, those proceeds are distributed evenly across the mission's beneficiary organizations. Any beneficiary arrangement specific to the flagship concert will be published here before tickets go on sale.";
 
 export interface UpcomingLivePerformer {
   name: string;
@@ -44,7 +76,7 @@ export const UPCOMING_LIVE_PERFORMERS: UpcomingLivePerformer[] = [
   {
     name: "Scooter Brown Band",
     details:
-      "Featured in the first For The 22: LIVE virtual benefit concert. The event date and streaming details will be announced as they are confirmed.",
+      "Featured in the first STAGES For the 22 virtual benefit concert (announced as For The 22: LIVE). The event date and streaming details will be announced as they are confirmed.",
     format: "Virtual benefit concert · Streaming online",
     registrationUrl: LIVE_REGISTRATION_URL,
   },
@@ -74,18 +106,18 @@ export const LIVE_JOIN_PATHS = {
   storytellers: {
     title: "Share your story",
     description:
-      "Veterans and first responders: join us on camera and share only what you are comfortable sharing for the For The 22: Live series.",
+      "Veterans and first responders: join us on camera and share only what you are comfortable sharing for STAGES For the 22.",
     cta: "Start a conversation",
   },
   artists: {
     title: "Artists & bands",
-    description: "Play for a crowd of veterans, first responders, and families who will remember the night.",
+    description: "Play for a crowd of veterans, first responders, and families who will remember the night. Artists and representatives: we'd like to hear from you.",
     cta: "Bring your band",
   },
   sponsors: {
     title: "Sponsors & brands",
-    description: "Your name on the stream, the stage, and the merch — next to the people you showed up for.",
-    cta: "Sponsor a show",
+    description: "Corporate sponsors and community organizations: put your name on the stage, next to the people you showed up for.",
+    cta: "Sponsor STAGES",
   },
   auction: {
     title: "Auction items",

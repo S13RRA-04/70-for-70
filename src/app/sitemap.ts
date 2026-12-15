@@ -14,8 +14,8 @@ import { getVoiceGallery } from "@/lib/data/voices";
 
 const ORG_ROUTES = [
   "", "/about", "/mission", "/resources", "/veteran-brands", "/crisis",
-  "/campaigns", TRI_PAGE_PATH, TRI_JOURNAL_PATH, "/campaigns/ruck", "/campaigns/live",
-  "/campaigns/live/events", "/campaigns/seen", "/campaigns/22-for-the-22",
+  "/campaigns", TRI_PAGE_PATH, TRI_JOURNAL_PATH, "/campaigns/ruck", "/campaigns/stages",
+  "/campaigns/stages/events", "/campaigns/seen", "/campaigns/22-for-the-22",
   "/campaigns/22-for-the-22/promokit", "/campaigns/22-for-the-22/rules",
   "/network", "/impact", "/standards", "/transparency", "/70k", "/donate",
   "/contact", "/privacy", "/terms", "/press", "/voices",
@@ -54,11 +54,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}/campaigns/ruck/missions/${mission.slug}`,
       lastModified: new Date(mission.date),
     })),
-    ...(HAS_LISTED_AUCTION_ITEMS ? [{ url: `${SITE_URL}/campaigns/live/auction` }] : []),
+    ...(HAS_LISTED_AUCTION_ITEMS ? [{ url: `${SITE_URL}/campaigns/stages/auction` }] : []),
     ...PREMIERES.map((premiere) => ({ url: `${SITE_URL}${TRI_PAGE_PATH}/premiere/${premiere.slug}` })),
     ...voices.map((voice) => ({ url: `${SITE_URL}/voices/${voice.slug}`, lastModified: new Date(`${voice.publishedOn}T00:00:00Z`) })),
     ...liveEvents.map((event) => ({
-      url: `${SITE_URL}/campaigns/live/${event.slug}`,
+      url: `${SITE_URL}/campaigns/stages/${event.slug}`,
       lastModified: new Date(event.updated_at),
     })),
   ];

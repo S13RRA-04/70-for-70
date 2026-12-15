@@ -27,7 +27,7 @@ export const PILLAR_WORK: readonly PillarWork[] = [
     id: "mobilization",
     pillar: "Mobilization",
     title: "Get Involved",
-    body: "Campaigns with a finish line, like Tri For The 22, and ongoing initiatives: ROOTS For The 22 for the children of those who serve, For The 22: Live, and For The 22: SEEN. Plus volunteers and a founding team to build it.",
+    body: "Campaigns with a finish line, like Tri For The 22, and ongoing initiatives: ROOTS For The 22 for the children of those who serve, STAGES For the 22, and For The 22: SEEN. Plus volunteers and a founding team to build it.",
     links: [
       { label: "Campaigns & initiatives", href: "/campaigns" },
       { label: "ROOTS For The 22", href: "/roots" },

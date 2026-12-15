@@ -4,7 +4,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { SEED_LIVE_EVENTS } from "./seed-data";
 import type { LiveAuctionItemRow, LiveEventRow, LivePerformerRow } from "@/types/database";
 
-/** Every published "For The 22: Live" show, soonest first. Empty (not fabricated) until a real show is announced — see SEED_LIVE_EVENTS. */
+/** Every published "STAGES For the 22" show, soonest first. Empty (not fabricated) until a real show is announced — see SEED_LIVE_EVENTS. */
 export async function getPublishedLiveEvents(): Promise<LiveEventRow[]> {
   if (!isSupabaseConfigured()) {
     return SEED_LIVE_EVENTS.filter((e) => e.published);
@@ -26,7 +26,7 @@ export async function getPublishedLiveEvents(): Promise<LiveEventRow[]> {
   return data;
 }
 
-/** A single published show by slug, or null (unpublished/unknown slugs 404 — see src/app/campaigns/live/[slug]/page.tsx). */
+/** A single published show by slug, or null (unpublished/unknown slugs 404 — see src/app/campaigns/stages/[slug]/page.tsx). */
 export async function getLiveEventBySlug(slug: string): Promise<LiveEventRow | null> {
   if (!isSupabaseConfigured()) {
     return SEED_LIVE_EVENTS.find((e) => e.slug === slug && e.published) ?? null;

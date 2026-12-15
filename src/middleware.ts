@@ -328,7 +328,7 @@ function retiredHostDestination(host: RetiredCampaignHost, pathname: string): st
     const premiere = movedPremiereDestination(pathname.slice(1));
     if (premiere) return premiere;
     // Live's /events, /auction, and /<event-slug> keep their shape under
-    // /campaigns/live; an unknown slug 404s there, as it did before.
+    // /campaigns/stages (STAGES For the 22); an unknown slug 404s there.
     if (/^\/[a-z0-9-]+$/.test(pathname)) return `${home}${pathname}`;
   }
   return home;
@@ -372,6 +372,12 @@ function applyLegacyPathRedirect(request: NextRequest): Response | null {
   const livePremiere = /^\/campaigns\/live\/([a-z0-9-]+)$/.exec(pathname);
   const premiereDestination = livePremiere && movedPremiereDestination(livePremiere[1]);
   if (premiereDestination) return NextResponse.redirect(`${SITE_URL}${premiereDestination}${search}`, 308);
+  // For The 22: Live became STAGES For the 22 (Dec 2026); its pages moved
+  // from /campaigns/live to /campaigns/stages with the same sub-paths.
+  if (pathname === "/campaigns/live" || pathname.startsWith("/campaigns/live/")) {
+    const rest = pathname.slice("/campaigns/live".length);
+    return NextResponse.redirect(`${SITE_URL}${LIVE_CAMPAIGN_PATH}${rest}${search}`, 308);
+  }
   if (pathname === "/22forthe22" || pathname.startsWith("/22forthe22/")) {
     const rest = pathname.slice("/22forthe22".length); // "" | "/rules" | "/promokit"
     return NextResponse.redirect(`${SITE_URL}${EVENT22_CAMPAIGN_PATH}${rest}${search}`, 308);

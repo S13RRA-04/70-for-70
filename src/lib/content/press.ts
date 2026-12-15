@@ -126,7 +126,7 @@ export const STORY_ANGLES: readonly StoryAngle[] = [
     sources: [
       HAS_LISTED_AUCTION_ITEMS
         ? { label: "Silent auction items", href: `${LIVE_CAMPAIGN_URL}/auction` }
-        : { label: "For The 22: Live", href: LIVE_CAMPAIGN_URL },
+        : { label: "STAGES For the 22", href: LIVE_CAMPAIGN_URL },
     ],
   },
   {

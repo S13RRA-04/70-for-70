@@ -11,11 +11,11 @@ import { getLiveEventBySlug, getLiveEventPerformers, getLiveAuctionItems } from 
 import { getMissionPartners } from "@/lib/data/mission-partners";
 import { getFundraisingImpactStats } from "@/lib/data/fundraising-impact";
 import { formatCurrency, formatDateLong } from "@/lib/utils";
-import { LIVE_CAMPAIGN_URL, MISSION_NAME, DONATE_URL } from "@/lib/constants";
+import { LIVE_CAMPAIGN_NAME, LIVE_CAMPAIGN_URL, MISSION_NAME, DONATE_URL } from "@/lib/constants";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
 
-export async function generateMetadata(props: PageProps<"/campaigns/live/[slug]">): Promise<Metadata> {
+export async function generateMetadata(props: PageProps<"/campaigns/stages/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
 
   const event = await getLiveEventBySlug(slug);
@@ -23,13 +23,13 @@ export async function generateMetadata(props: PageProps<"/campaigns/live/[slug]"
 
   return pageMetadata({
     title: event.title,
-    description: event.tagline ?? `${event.title} — a For The 22: Live benefit concert.`,
+    description: event.tagline ?? `${event.title} — a ${LIVE_CAMPAIGN_NAME} benefit concert.`,
     canonical: `${LIVE_CAMPAIGN_URL}/${event.slug}`,
-    image: event.hero_image_url ?? "/og-live.png",
+    image: event.hero_image_url ?? undefined,
   });
 }
 
-export default async function LiveEventPage(props: PageProps<"/campaigns/live/[slug]">) {
+export default async function LiveEventPage(props: PageProps<"/campaigns/stages/[slug]">) {
   const { slug } = await props.params;
 
   const event = await getLiveEventBySlug(slug);
@@ -44,7 +44,7 @@ export default async function LiveEventPage(props: PageProps<"/campaigns/live/[s
   const sponsors = missionPartners.filter((p) => p.associated_campaigns?.includes("live"));
 
   const breadcrumbJsonLdData = breadcrumbJsonLd([
-    { name: "For The 22: Live", url: LIVE_CAMPAIGN_URL },
+    { name: LIVE_CAMPAIGN_NAME, url: LIVE_CAMPAIGN_URL },
     { name: "Shows", url: `${LIVE_CAMPAIGN_URL}/events` },
     { name: event.title, url: `${LIVE_CAMPAIGN_URL}/${event.slug}` },
   ]);
@@ -54,7 +54,7 @@ export default async function LiveEventPage(props: PageProps<"/campaigns/live/[s
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(breadcrumbJsonLdData)} />
       <section className="border-b border-ink/10 bg-ink py-16 text-off-white sm:py-20">
         <Container className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-bronze-light">For The 22: Live</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-bronze-light">{LIVE_CAMPAIGN_NAME}</p>
           <h1 className="mt-3 text-balance font-display text-4xl uppercase sm:text-4xl">
             {event.title}
           </h1>

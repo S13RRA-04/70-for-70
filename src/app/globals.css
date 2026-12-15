@@ -120,7 +120,7 @@
   --color-awareness-purple: #562d89;
   --color-awareness-navy: #2b2d70;
 
-  /* For The 22: Live identity only — see [data-property="live"]. */
+  /* STAGES For the 22 identity only — see [data-property="live"]. */
   --color-live-red: #d3202a;
   --color-live-red-dark: #b0141e;
   --color-live-stage: #0b0b0c;
@@ -221,7 +221,7 @@
 }
 
 /*
- * For The 22: Live — "Live v3" identity. Concert-poster palette: paper,
+ * STAGES For the 22 — "Live v3" identity. Concert-poster palette: paper,
  * jet, and the badge's stage red (#D3202A, brighter than the org's
  * purpose red — here red IS the action color, the way navy is on the
  * org). Navy has no role in this identity, so it's re-pointed at jet and
@@ -959,7 +959,7 @@ body {
 }
 
 /*
- * For The 22: Live identity pieces (src/app/campaigns/live, src/components/live).
+ * STAGES For the 22 identity pieces (src/app/campaigns/stages, src/components/live).
  * Motion only runs when the visitor hasn't asked for reduced motion — the
  * static frame of each is the designed resting state, not a broken one.
  */

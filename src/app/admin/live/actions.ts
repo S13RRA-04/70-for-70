@@ -131,9 +131,9 @@ export async function saveLiveEventAction(
   }
 
   revalidatePath(LIST_PATH);
-  revalidatePath("/campaigns/live");
-  revalidatePath("/campaigns/live/events");
-  if (eventId) revalidatePath(`/campaigns/live/${patch.slug}`);
+  revalidatePath("/campaigns/stages");
+  revalidatePath("/campaigns/stages/events");
+  if (eventId) revalidatePath(`/campaigns/stages/${patch.slug}`);
   redirect(LIST_PATH);
 }
 
@@ -146,7 +146,7 @@ export async function deleteLiveEventAction(formData: FormData) {
   await admin.from("live_events").delete().eq("id", id);
 
   revalidatePath(LIST_PATH);
-  revalidatePath("/campaigns/live");
-  revalidatePath("/campaigns/live/events");
+  revalidatePath("/campaigns/stages");
+  revalidatePath("/campaigns/stages/events");
   redirect(LIST_PATH);
 }

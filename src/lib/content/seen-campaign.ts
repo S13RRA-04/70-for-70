@@ -20,7 +20,7 @@ export const SEEN_MEDIA = ["Charcoal", "Paint", "Photography", "Sculpture"] as c
 /** Wall label beside the hero's empty frames. */
 export const SEEN_FIRST_WALL_NOTE = "The first pieces are being made now.";
 
-/** "The idea" section. The page appends the link to For The 22: Live after `companion`. */
+/** "The idea" section. The page appends the link to STAGES For the 22 after `companion`. */
 export const SEEN_CONCEPT = {
   lead: "Not just military-themed artwork.",
   leadEmphasis: "Something more personal.",

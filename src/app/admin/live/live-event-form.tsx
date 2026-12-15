@@ -172,7 +172,7 @@ export function LiveEventForm({
             defaultChecked={event?.published ?? false}
             className="h-4 w-4 accent-bronze"
           />
-          Published (visible on /campaigns/live)
+          Published (visible on /campaigns/stages)
         </label>
         <div>
           <label htmlFor="displayOrder" className="text-sm font-medium text-ink">Display Order</label>

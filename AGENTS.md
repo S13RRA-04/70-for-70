@@ -70,7 +70,7 @@ One app, host-driven. `src/lib/site-mode.ts` is the single source of truth for h
   308s · Ruck/22/Live/SEEN guards. Org-only prefixes are `ORG_PATH_PREFIXES`. API routes,
   `/admin`, and `/crisis` intentionally work on every host.
 - Campaign roots are rewrites to real routes (`CAMPAIGN_HOME_ROUTES`: `/` → `/ruck-home`,
-  `/22forthe22`, `/campaigns/live`, `/campaigns/seen`). Ruck is one page; 22 For the 22 is three (`/`, `/promokit`,
+  `/22forthe22`, `/campaigns/stages`, `/campaigns/seen`). Ruck is one page; 22 For the 22 is three (`/`, `/promokit`,
   `/rules`) — their content is data in `constants.ts` / `src/lib/content`, not routes.
 - Cross-domain links must be absolute URLs built from `SITE_URL` / `DONATE_URL` / `TRI_PAGE_URL` /
   `RUCK_CAMPAIGN_URL` / `APP_URL` / `EVENT22_CAMPAIGN_URL` (never `CAMPAIGN_URL` — that's the

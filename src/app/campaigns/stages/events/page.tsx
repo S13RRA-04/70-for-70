@@ -8,7 +8,7 @@ import { getPublishedLiveEvents } from "@/lib/data/live-events";
 import { formatDateLong } from "@/lib/utils";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
-import { LIVE_CAMPAIGN_URL, LIVE_CAMPAIGN_PATH } from "@/lib/constants";
+import { LIVE_CAMPAIGN_NAME, LIVE_CAMPAIGN_URL, LIVE_CAMPAIGN_PATH } from "@/lib/constants";
 import { UPCOMING_LIVE_PERFORMERS } from "@/lib/content/live-campaign";
 import { CTAButton } from "@/components/shared/cta-button";
 
@@ -18,15 +18,15 @@ import { CTAButton } from "@/components/shared/cta-button";
 export async function generateMetadata(): Promise<Metadata> {
   const events = await getPublishedLiveEvents();
   return pageMetadata({
-    title: "For The 22: Live — Upcoming Shows",
-    description: "Upcoming For The 22: Live benefit concerts — dates, venues, and ticket links.",
+    title: `${LIVE_CAMPAIGN_NAME} — Upcoming Shows`,
+    description: `Upcoming ${LIVE_CAMPAIGN_NAME} benefit concerts — dates, venues, and ticket links.`,
     canonical: `${LIVE_CAMPAIGN_URL}/events`,
-    image: events[0]?.hero_image_url ?? "/og-live.png",
+    image: events[0]?.hero_image_url ?? undefined,
   });
 }
 
 const BREADCRUMB_JSON_LD = breadcrumbJsonLd([
-  { name: "For The 22: Live", url: LIVE_CAMPAIGN_URL },
+  { name: LIVE_CAMPAIGN_NAME, url: LIVE_CAMPAIGN_URL },
   { name: "Shows", url: `${LIVE_CAMPAIGN_URL}/events` },
 ]);
 
@@ -38,7 +38,7 @@ export default async function LiveEventsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(BREADCRUMB_JSON_LD)} />
       <section className="border-b border-ink/10 bg-sand-light py-16 sm:py-20">
         <Container className="max-w-2xl">
-          <SectionHeading as="h1" eyebrow="For The 22: Live" title="Upcoming Shows" />
+          <SectionHeading as="h1" eyebrow={LIVE_CAMPAIGN_NAME} title="Upcoming Shows" />
         </Container>
       </section>
 
@@ -48,7 +48,7 @@ export default async function LiveEventsPage() {
           <SectionHeading
             eyebrow="Artist Roster"
             title="Upcoming Performers"
-            description="Confirmed artists joining For The 22: Live. Dates, venues, and ticket details will be published as they are finalized."
+            description={`Confirmed artists joining ${LIVE_CAMPAIGN_NAME}. Dates, venues, and ticket details will be published as they are finalized.`}
           />
           <RevealGrid>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -75,7 +75,7 @@ export default async function LiveEventsPage() {
           {events.length === 0 ? (
             <EmptyState
               title="No Concerts Scheduled Yet"
-              description="For The 22: Live shows will appear here as they're announced."
+              description={`${LIVE_CAMPAIGN_NAME} shows will appear here as they're announced. The flagship concert — Huntsville, Alabama, targeted for April 2027 — will be listed once its venue and date are confirmed.`}
               cta={{ label: "See the Bigger Mission", href: "/70k" }}
             />
           ) : (

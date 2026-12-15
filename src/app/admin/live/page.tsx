@@ -24,9 +24,9 @@ export default async function LiveAdminPage() {
           <Link href="/admin" className="text-sm font-semibold uppercase tracking-wide text-charcoal-light hover:text-ink">
             &larr; Back to Overview
           </Link>
-          <h1 className="mt-4 font-display text-2xl font-semibold uppercase text-ink">For The 22: Live</h1>
+          <h1 className="mt-4 font-display text-2xl font-semibold uppercase text-ink">STAGES For the 22</h1>
           <p className="mt-1 text-sm text-charcoal-light">
-            Concert dates for the For The 22: Live series — public at /campaigns/live/events once published.
+            Concert dates for the STAGES For the 22 series — public at /campaigns/stages/events once published.
           </p>
         </div>
         <Link

@@ -10,6 +10,7 @@ import { TicketStub, type TicketStubProps } from "@/components/live/ticket-stub"
 import { getFundraisingImpactStats } from "@/lib/data/fundraising-impact";
 import { getPublishedLiveEvents } from "@/lib/data/live-events";
 import {
+  FLAGSHIP_CONCERT,
   LIVE_CAMPAIGN_DESCRIPTION,
   LIVE_CAMPAIGN_TAGLINE,
   LIVE_CONTRIBUTION_METHODS,
@@ -17,6 +18,10 @@ import {
   LIVE_JOIN_PATHS,
   LIVE_MARQUEE_PHRASES,
   LIVE_PILLARS,
+  LIVE_SIGNOFF,
+  LIVE_STATUS_AS_OF,
+  LIVE_STATUS_ITEMS,
+  LIVE_VISION,
   UPCOMING_LIVE_PERFORMERS,
 } from "@/lib/content/live-campaign";
 import { HAS_LISTED_AUCTION_ITEMS } from "@/lib/content/live-auction";
@@ -29,7 +34,6 @@ export const metadata = pageMetadata({
   title: `${LIVE_CAMPAIGN_NAME} | ${LIVE_CAMPAIGN_TAGLINE}`,
   description: LIVE_CAMPAIGN_DESCRIPTION,
   canonical: LIVE_CAMPAIGN_PATH,
-  image: "/og-live.png",
 });
 
 const BREADCRUMB_JSON_LD = breadcrumbJsonLd([{ name: LIVE_CAMPAIGN_NAME, url: LIVE_CAMPAIGN_URL }]);
@@ -45,8 +49,8 @@ const STORY_MAILTO = CONTACT_EMAIL
   : null;
 
 /**
- * Published DB shows first (they carry dates and ticket links), then any
- * confirmed performer from live-campaign.ts that doesn't have a show row yet — matched by name in the show title, so a performer stops being
+ * Published DB shows first (they carry dates and ticket links), then the
+ * flagship concert until it has its own show row, then any confirmed performer from live-campaign.ts that doesn't have a show row yet — matched by name in the show title, so a performer stops being
  * listed separately the moment their show is published.
  */
 async function getShowStubs(): Promise<TicketStubProps[]> {
@@ -67,6 +71,9 @@ async function getShowStubs(): Promise<TicketStubProps[]> {
       action: event.ticket_url ? { label: "Get tickets", href: event.ticket_url, external: true } : undefined,
       detailHref: `${LIVE_CAMPAIGN_PATH}/${event.slug}`,
     })),
+    ...(FLAGSHIP_CONCERT.announced
+      ? []
+      : [{ dateLabel: FLAGSHIP_CONCERT.dateLabel, headliner: FLAGSHIP_CONCERT.headliner, detail: FLAGSHIP_CONCERT.detail }]),
     ...unscheduled.map((performer) => ({
       dateLabel: "Date TBA",
       headliner: performer.name,
@@ -107,19 +114,18 @@ export default async function LiveCampaignPage() {
           className="pointer-events-none absolute right-0 top-0 h-full w-auto opacity-35 md:opacity-100"
         />
         <Container className="relative flex max-w-[1080px] flex-col items-center gap-5 pb-20 pt-16 text-center sm:pb-22 sm:pt-18">
-          <h1 className="w-full">
-            <Image
-              src="/brand/live/wordmark.webp"
-              alt={LIVE_CAMPAIGN_NAME}
-              width={1092}
-              height={297}
-              priority
-              sizes="(min-width: 1080px) 960px, 100vw"
-              className="mx-auto h-auto w-full max-w-[960px]"
-            />
+          {/* Type-only lockup until a STAGES mark exists (the old wordmark
+              image spells "STAGES For the 22"). */}
+          <h1 className="flex w-full flex-col items-center gap-1">
+            <span className="text-worn font-brand text-[clamp(5rem,17vw,11.5rem)] uppercase leading-[0.9] text-live-red">
+              Stages
+            </span>
+            <span className="font-display text-[clamp(1.75rem,4.4vw,3rem)] uppercase leading-none tracking-[0.12em]">
+              For the 22
+            </span>
           </h1>
           <EqualizerBars />
-          <p className="text-[15px] font-bold uppercase tracking-[0.42em]">{LIVE_CAMPAIGN_TAGLINE}</p>
+          <p className="max-w-[760px] text-[15px] font-bold uppercase tracking-[0.3em]">{LIVE_CAMPAIGN_TAGLINE}</p>
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-muted">
             {LIVE_PILLARS.join("  |  ")}
           </p>
@@ -128,7 +134,7 @@ export default async function LiveCampaignPage() {
               Get on the list
             </CTAButton>
             <CTAButton href="#join" size="lg" variant="secondary" className="bg-transparent">
-              Bring your band
+              Get involved
             </CTAButton>
           </div>
         </Container>
@@ -162,8 +168,8 @@ export default async function LiveCampaignPage() {
                 <span className="flex-1 bg-live-red" />
               </div>
               <p className="text-[#cfcfcf]">
-                We&apos;re starting as a streamed series so anyone, anywhere can pull up a chair. Live stages come
-                next. Lineups drop here first.
+                Our inaugural flagship benefit concert is targeted for April 2027 in Huntsville, Alabama, with an
+                audience goal of more than 5,000. The venue, date, and lineup will be announced here first.
               </p>
             </div>
           </div>
@@ -172,16 +178,6 @@ export default async function LiveCampaignPage() {
             {shows.map((show) => (
               <TicketStub key={show.number} {...show} />
             ))}
-            <div className="flex flex-wrap items-center gap-x-10 gap-y-3 rounded-[4px] border-2 border-dashed border-[#5a5a5a] px-7 py-6 sm:px-10">
-              <div className="flex min-w-[120px] flex-col gap-0.5">
-                <span className="label-caps text-xs text-[#bdbdbd]">Down the road</span>
-                <span className="font-display text-[32px] uppercase leading-none">In person</span>
-              </div>
-              <div className="flex flex-[1_1_280px] flex-col gap-1">
-                <p className="font-display text-[clamp(1.875rem,4vw,2.5rem)] uppercase leading-none">A live stage</p>
-                <p className="text-[#cfcfcf]">When the artists are ready, so are we.</p>
-              </div>
-            </div>
           </div>
 
           <Link href={`${LIVE_CAMPAIGN_PATH}/events`} className="self-start font-bold text-white underline underline-offset-4 hover:text-live-red">
@@ -204,6 +200,38 @@ export default async function LiveCampaignPage() {
           )}
         </div>
       </div>
+
+      {/* Where things stand — the initiative update. */}
+      <section id="status" aria-labelledby="status-heading" className="scroll-mt-24 border-b-2 border-jet bg-white">
+        <Container className="grid gap-x-16 gap-y-10 py-section lg:grid-cols-[1fr_1.1fr]">
+          <div className="flex flex-col gap-4">
+            <span className="label-caps text-live-red">Where things stand · {LIVE_STATUS_AS_OF}</span>
+            <h2 id="status-heading" className="font-display text-[clamp(2.5rem,4.6vw,3.75rem)] uppercase leading-none">
+              Taking shape.
+            </h2>
+            <p className="text-copy">{LIVE_VISION}</p>
+            <p className="font-display text-2xl uppercase leading-tight">{LIVE_SIGNOFF}</p>
+          </div>
+          <div className="flex flex-col gap-4">
+            <ul className="flex flex-col divide-y-2 divide-jet/10 border-y-2 border-jet">
+              {LIVE_STATUS_ITEMS.map((item) => (
+                <li key={item} className="flex gap-4 py-4">
+                  <span aria-hidden="true" className="pt-0.5 text-live-red">&#9733;</span>
+                  <span className="text-copy">{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-sm text-copy">
+              The final venue, date, and artist lineup have yet to be announced. We&apos;re welcoming inquiries from
+              corporate sponsors, recording artists, community organizations, and individuals who want to help —{" "}
+              <a href="#join" className="font-bold text-jet underline underline-offset-4 hover:text-live-red">
+                see how to take part
+              </a>
+              .
+            </p>
+          </div>
+        </Container>
+      </section>
 
       {/* Where it goes. */}
       <section id="impact" aria-labelledby="impact-heading" className="scroll-mt-24">
@@ -329,7 +357,7 @@ export default async function LiveCampaignPage() {
                   <svg aria-hidden="true" width="64" height="50" viewBox="0 0 128 100">
                     <path d="M6 14 H122 V38 A12 12 0 0 0 122 62 V86 H6 V62 A12 12 0 0 0 6 38 Z" fill="#111111" />
                     <text x="64" y="61" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="30" fill="#F2F1EC">
-                      LIVE
+                      BID
                     </text>
                   </svg>
                 }
@@ -374,12 +402,11 @@ export default async function LiveCampaignPage() {
       {/* Get on the list. */}
       <section id="list" aria-labelledby="list-heading" className="scroll-mt-24">
         <Container className="flex max-w-[820px] flex-col items-center gap-5 py-section text-center">
-          <Image src="/brand/live/badge.webp" alt="" width={130} height={130} />
           <h2 id="list-heading" className="font-display text-[clamp(2.75rem,5vw,4.25rem)] uppercase leading-none">
             Get on the list.
           </h2>
           <p className="text-copy">
-            First word on lineups, stream links, and auction drops, along with For The 22&apos;s other updates.
+            First word on the venue, date, lineup, and tickets, along with For The 22&apos;s other updates.
           </p>
           <div className="mt-1.5 flex justify-center">
             <EmailSignupForm idleLabel="Count me in" />

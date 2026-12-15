@@ -580,7 +580,7 @@ export interface EventRegistrationStatsRow {
   team_count: number;
 }
 
-/** One concert date in the For The 22: Live series — see public.live_events in schema.sql. */
+/** One concert date in the STAGES For the 22 series — see public.live_events in schema.sql. */
 export interface LiveEventRow {
   id: string;
   slug: string;

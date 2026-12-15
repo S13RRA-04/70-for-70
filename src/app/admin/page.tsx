@@ -306,7 +306,7 @@ export default async function AdminPage() {
 
       <div className="mt-6 flex items-center justify-between rounded-sm border border-ink/10 bg-off-white p-6">
         <div>
-          <p className="font-display text-lg font-semibold uppercase tracking-wide text-ink">For The 22: Live</p>
+          <p className="font-display text-lg font-semibold uppercase tracking-wide text-ink">STAGES For the 22</p>
           <p className="mt-1 text-sm text-charcoal-light">
             {publishedLiveEvents ?? 0} published, {draftLiveEvents ?? 0} draft(s).
           </p>

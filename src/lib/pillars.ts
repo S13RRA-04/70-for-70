@@ -82,7 +82,7 @@ export const ORG_PILLARS: readonly OrgPillar[] = [
       // themselves are under Find Support.
       { label: "Voices: Talent & Media", href: "/voices/talent", section: "Initiatives" },
       { label: "ROOTS For The 22", href: "/roots", section: "Initiatives" },
-      { label: "For The 22: Live", href: "/campaigns/live", section: "Initiatives" },
+      { label: "STAGES For the 22", href: "/campaigns/stages", section: "Initiatives" },
       { label: "For The 22: SEEN", href: "/campaigns/seen", section: "Initiatives" },
     ],
   }),

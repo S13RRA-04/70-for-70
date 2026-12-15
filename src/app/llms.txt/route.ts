@@ -36,7 +36,7 @@ const ORG_LINKS: LinkEntry[] = [
   ["/voices/talent", "Voices For The 22 — Talent participation", "How public figures and their representatives can contribute a 20–30 second message of hope: recording guide, usage permissions and secure submission."],
   ["/crisis", "Crisis Support", "Immediate crisis support for veterans and first responders."],
   ["/veteran-brands", "Veteran & First Responder Brands", "Veteran-owned and first-responder-owned companies, and businesses that give back."],
-  ["/campaigns", "Campaigns", `Tri For The 22, Ruck For The 22, For The 22: Live, and 22 For the 22 — all contributing toward one shared ${formatCurrency(FUNDRAISING_GOAL)} fundraising goal.`],
+  ["/campaigns", "Campaigns", `Tri For The 22, Ruck For The 22, STAGES For the 22, and 22 For the 22 — all contributing toward one shared ${formatCurrency(FUNDRAISING_GOAL)} fundraising goal.`],
   ["/campaigns/tri", CAMPAIGN_NAME, `Founder Cody Hitson racing IRONMAN 70.3 Chattanooga on May 16, 2027 — the 70.3 miles behind ${MISSION_NAME}.`],
   ["/donate", "Donate", `Give directly to the organizations ${SITE_NAME} funds, through each one's own donation platform.`],
   ["/70k", MISSION_NAME, `Current ${SITE_NAME} campaigns contribute toward one shared ${formatCurrency(FUNDRAISING_GOAL)} goal supporting verified veteran-focused nonprofit organizations.`],

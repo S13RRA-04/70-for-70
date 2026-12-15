@@ -4,21 +4,20 @@ import { AuctionItemCard } from "@/components/live/auction-item-card";
 import { HAS_LISTED_AUCTION_ITEMS, LISTED_AUCTION_PLATFORMS, LISTED_LIVE_AUCTION_ITEMS } from "@/lib/content/live-auction";
 import { EmptyState } from "@/components/shared/empty-state";
 import { LIVE_FUNDS_DISCLOSURE } from "@/lib/content/live-campaign";
-import { LIVE_CAMPAIGN_URL, SITE_URL, LIVE_CAMPAIGN_PATH } from "@/lib/constants";
+import { LIVE_CAMPAIGN_NAME, LIVE_CAMPAIGN_URL, SITE_URL, LIVE_CAMPAIGN_PATH } from "@/lib/constants";
 import { RevealOnScroll } from "@/components/shared/reveal-on-scroll";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
 
 export const metadata = pageMetadata({
-  title: "Online Silent Auction | For The 22: Live",
+  title: `Online Silent Auction | ${LIVE_CAMPAIGN_NAME}`,
   description:
-    "The For The 22: Live online silent auction — donated items that support veterans, first responders, and their families.",
+    `The ${LIVE_CAMPAIGN_NAME} online silent auction — donated items that support veterans, first responders, and their families.`,
   canonical: `${LIVE_CAMPAIGN_PATH}/auction`,
-  image: "/og-live.png",
 });
 
 const BREADCRUMB_JSON_LD = breadcrumbJsonLd([
-  { name: "For The 22: Live", url: LIVE_CAMPAIGN_URL },
+  { name: LIVE_CAMPAIGN_NAME, url: LIVE_CAMPAIGN_URL },
   { name: "Online Silent Auction", url: `${LIVE_CAMPAIGN_URL}/auction` },
 ]);
 

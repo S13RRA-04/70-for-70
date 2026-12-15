@@ -22,7 +22,7 @@ export default async function EditLiveEventPage(props: PageProps<"/admin/live/[i
   return (
     <Container className="max-w-3xl py-16">
       <Link href="/admin/live" className="text-sm font-semibold uppercase tracking-wide text-charcoal-light hover:text-ink">
-        &larr; Back to For The 22: Live
+        &larr; Back to STAGES For the 22
       </Link>
       <h1 className="mt-4 font-display text-2xl font-semibold uppercase text-ink">Edit Live Event</h1>
       <LiveEventForm

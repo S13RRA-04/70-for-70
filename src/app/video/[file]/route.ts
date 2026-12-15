@@ -15,7 +15,7 @@
 const FILMS: Record<string, { asset: string; type: string }> = {
   "campaign-film.mp4": { asset: "/media/campaign-film.mp4", type: "video/mp4" },
   "campaign-film.webm": { asset: "/media/campaign-film.webm", type: "video/webm" },
-  // Muted 4s background loop behind the For The 22: Live show lineup.
+  // Muted 4s background loop behind the STAGES For the 22 show lineup.
   "live-stage-loop-v2.mp4": { asset: "/media/live-stage-loop-v2.mp4", type: "video/mp4" },
   "live-stage-loop-v2.webm": { asset: "/media/live-stage-loop-v2.webm", type: "video/webm" },
   // Ruck For The 22 mission journal clips — see src/lib/content/ruckup22-journal.ts.
