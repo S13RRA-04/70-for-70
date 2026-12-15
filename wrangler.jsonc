@@ -37,9 +37,17 @@
       { "name": "NEXT_TAG_CACHE_DO_SHARDED", "class_name": "DOShardedTagCache" }
     ]
   },
-  "migrations": [
-    { "tag": "v1-next-tag-cache", "new_sqlite_classes": ["DOShardedTagCache"] }
-  ],
+  /**
+   * Declared via `exports`, not `migrations` (the class was first created by
+   * migration tag v1-next-tag-cache). With `migrations` and nothing pending,
+   * wrangler deploys through the versions/deployments API, and Cloudflare
+   * answered every POST /deployments for this worker with a 500 (code 10013),
+   * so deploys failed after the upload. A Durable Object export makes wrangler
+   * use the direct script upload, which works. The two are mutually exclusive.
+   */
+  "exports": {
+    "DOShardedTagCache": { "type": "durable-object", "storage": "sqlite" }
+  },
   /**
    * Distributed burst protection for the public write endpoints (forms,
    * app auth, admin sign-in). Counters are shared across isolates within a
