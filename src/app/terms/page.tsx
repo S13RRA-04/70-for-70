@@ -16,6 +16,7 @@ export default function TermsPage() {
   return (
     <>
       <PageHero
+        face="stage"
         eyebrow="Legal"
         title="Site terms"
         description={

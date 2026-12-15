@@ -58,8 +58,8 @@ export function TicketStub({ number, dateLabel, headliner, detail, action, detai
         aria-hidden="true"
         className="hidden w-[132px] shrink-0 flex-col items-center justify-center gap-1.5 border-l-2 border-dashed border-paper bg-jet p-4 sm:flex"
       >
-        <span className="font-display text-[30px] uppercase leading-none text-white [-webkit-text-stroke:1px_var(--color-live-red)]">
-          Live
+        <span className="font-stage-worn text-[22px] uppercase leading-none text-white [-webkit-text-stroke:1px_var(--color-live-red)]">
+          Stages
         </span>
         <span className="label-caps text-[11px] text-[#8c8c8c]">Admit one</span>
       </div>

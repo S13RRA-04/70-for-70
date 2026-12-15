@@ -14,6 +14,7 @@ export const metadata = pageMetadata({
   description:
     `The ${LIVE_CAMPAIGN_NAME} online silent auction — donated items that support veterans, first responders, and their families.`,
   canonical: `${LIVE_CAMPAIGN_PATH}/auction`,
+  image: "/og-stages.png",
 });
 
 const BREADCRUMB_JSON_LD = breadcrumbJsonLd([

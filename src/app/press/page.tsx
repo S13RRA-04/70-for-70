@@ -230,6 +230,7 @@ export default async function PressPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(BREADCRUMB_JSON_LD)} />
       <PageHero
+        face="stage"
         eyebrow={`${SITE_NAME} · Press & media`}
         title="Newsroom"
         description={

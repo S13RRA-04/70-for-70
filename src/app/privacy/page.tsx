@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero eyebrow="Legal" title="Privacy policy">
+      <PageHero face="stage" eyebrow="Legal" title="Privacy policy">
         <p className="label-caps text-steel">Last updated {formatDateLong(PRIVACY_LAST_UPDATED)}</p>
       </PageHero>
 

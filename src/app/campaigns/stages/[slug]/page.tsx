@@ -25,7 +25,7 @@ export async function generateMetadata(props: PageProps<"/campaigns/stages/[slug
     title: event.title,
     description: event.tagline ?? `${event.title} — a ${LIVE_CAMPAIGN_NAME} benefit concert.`,
     canonical: `${LIVE_CAMPAIGN_URL}/${event.slug}`,
-    image: event.hero_image_url ?? undefined,
+    image: event.hero_image_url ?? "/og-stages.png",
   });
 }
 

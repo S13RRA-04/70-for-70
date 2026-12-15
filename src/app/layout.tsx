@@ -74,6 +74,31 @@ const brush = localFont({
   display: "swap",
 });
 
+/**
+ * "22 STAGE" — the org's block display face, in two cuts (caps only;
+ * lowercase draws as capitals; Latin-1 plus ≠). Solid is the professional
+ * alternative to 22 Brush wherever hand-painted brush reads wrong — crisis,
+ * resources, legal, financial, remembrance (`font-stage`, opted into via the
+ * shared headings' `face="stage"`). Distressed is STAGES For the 22's
+ * headline face (`font-stage-worn`); not preloaded, only that page uses it.
+ */
+const stageSolid = localFont({
+  src: "./fonts/22-STAGE-Solid.woff2",
+  variable: "--font-22-stage",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+});
+
+const stageDistressed = localFont({
+  src: "./fonts/22-STAGE-Distressed.woff2",
+  variable: "--font-22-stage-distressed",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  preload: false,
+});
+
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = SITE_URL;
@@ -162,7 +187,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-property={mode}
       data-scroll-behavior="smooth"
-      className={`${anton.variable} ${publicSans.variable} ${instrumentSerif.variable} ${brush.variable} h-full antialiased`}
+      className={`${anton.variable} ${publicSans.variable} ${instrumentSerif.variable} ${brush.variable} ${stageSolid.variable} ${stageDistressed.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col text-jet">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(ORGANIZATION_JSON_LD)} />

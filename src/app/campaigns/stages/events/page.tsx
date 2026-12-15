@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: `${LIVE_CAMPAIGN_NAME} — Upcoming Shows`,
     description: `Upcoming ${LIVE_CAMPAIGN_NAME} benefit concerts — dates, venues, and ticket links.`,
     canonical: `${LIVE_CAMPAIGN_URL}/events`,
-    image: events[0]?.hero_image_url ?? undefined,
+    image: events[0]?.hero_image_url ?? "/og-stages.png",
   });
 }
 

@@ -92,6 +92,7 @@ export default function CrisisPage() {
   return (
     <>
       <PageHero
+        face="stage"
         pillar="connection"
         eyebrow="Need help now"
         title="Crisis support"

@@ -23,6 +23,7 @@ export default async function ResourcesPage() {
   return (
     <>
       <PageHero
+        face="stage"
         pillar="connection"
         title="Find the right help"
         description="Free and low-cost programs for veterans, first responders and their families. No account needed, and nothing you type here is saved."

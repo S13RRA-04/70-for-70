@@ -103,6 +103,7 @@ export default async function StandardsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(BREADCRUMB_JSON_LD)} />
       <PageHero
+        face="stage"
         pillar="connection"
         eyebrow="Resource standards"
         title="How resources are reviewed"
@@ -221,6 +222,7 @@ export default async function StandardsPage() {
       </section>
 
       <CTASection
+        face="stage"
         title="Find, or Improve, the Directory"
         buttons={[
           { label: "Explore Resources", href: "/resources" },

@@ -502,6 +502,11 @@
      headlines (`text-worn font-brand`). Anton is the fallback so any glyph
      22 Brush lacks (accented letters etc.) still renders. */
   --font-brand: var(--font-22-brush), var(--font-anton);
+  /* "22 STAGE" — block display face. `font-stage` (Solid) is the
+     professional alternative to 22 Brush; `font-stage-worn` (Distressed) is
+     STAGES For the 22's headline face. Caps-only by design. */
+  --font-stage: var(--font-22-stage), var(--font-anton);
+  --font-stage-worn: var(--font-22-stage-distressed), var(--font-anton);
   --font-sans: var(--font-public-sans);
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 

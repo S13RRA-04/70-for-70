@@ -31,6 +31,7 @@ export default async function DepressionCheckInPage() {
   return (
     <>
       <PageHero
+        face="stage"
         pillar="connection"
         title="Depression check-in"
         description="Nine questions, about two minutes. Your answers stay in this browser. Nothing is sent, saved, or tracked."

@@ -8,6 +8,7 @@ export function SectionHeading({
   tone = "light",
   className,
   as: Heading = "h2",
+  face = "brush",
 }: {
   eyebrow?: string;
   title: string;
@@ -18,6 +19,8 @@ export function SectionHeading({
   className?: string;
   /** Render as the page's real <h1> for the topmost heading on a page — every other instance should stay the default <h2>. */
   as?: "h1" | "h2";
+  /** Face for an h1 — "stage" swaps 22 Brush for the clean 22 STAGE Solid face (see PageHero's `face`). h2s are always Anton. */
+  face?: "brush" | "stage";
 }) {
   const isDark = tone === "dark";
   return (
@@ -37,9 +40,11 @@ export function SectionHeading({
           "text-balance uppercase",
           // A page's H1 gets the hero scale + worn print in the 22 Brush face;
           // section titles stay Anton on the section step.
-          Heading === "h1"
-            ? "text-worn font-brand text-[clamp(44px,6vw,84px)] leading-[0.95]"
-            : "font-display text-section leading-none",
+          Heading !== "h1"
+            ? "font-display text-section leading-none"
+            : face === "stage"
+              ? "font-stage text-[clamp(36px,4.7vw,66px)] leading-[1.02]"
+              : "text-worn font-brand text-[clamp(44px,6vw,84px)] leading-[0.95]",
           isDark ? "text-white" : "text-navy",
         )}
       >

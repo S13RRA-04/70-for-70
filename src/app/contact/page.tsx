@@ -64,6 +64,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
   return (
     <>
       <PageHero
+        face="stage"
         eyebrow="Get in touch"
         title="Contact"
         description="Questions, partnerships, media, or ways to help: here's the fastest route to the right place."

@@ -34,6 +34,7 @@ export const metadata = pageMetadata({
   title: `${LIVE_CAMPAIGN_NAME} | ${LIVE_CAMPAIGN_TAGLINE}`,
   description: LIVE_CAMPAIGN_DESCRIPTION,
   canonical: LIVE_CAMPAIGN_PATH,
+  image: "/og-stages.png",
 });
 
 const BREADCRUMB_JSON_LD = breadcrumbJsonLd([{ name: LIVE_CAMPAIGN_NAME, url: LIVE_CAMPAIGN_URL }]);
@@ -96,44 +97,35 @@ export default async function LiveCampaignPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(BREADCRUMB_JSON_LD)} />
 
-      {/* Hero — the identity banner. */}
-      <section className="relative overflow-hidden">
-        <Image src="/brand/hero-topo.webp" alt="" fill priority sizes="100vw" className="pointer-events-none object-cover" />
-        <Image
-          src="/brand/hero-paint-left.webp"
-          alt=""
-          width={760}
-          height={900}
-          className="pointer-events-none absolute left-0 top-0 h-full w-auto opacity-35 md:opacity-100"
-        />
-        <Image
-          src="/brand/hero-paint-right.webp"
-          alt=""
-          width={820}
-          height={900}
-          className="pointer-events-none absolute right-0 top-0 h-full w-auto opacity-35 md:opacity-100"
-        />
-        <Container className="relative flex max-w-[1080px] flex-col items-center gap-5 pb-20 pt-16 text-center sm:pb-22 sm:pt-18">
-          {/* Type-only lockup until a STAGES mark exists (the old wordmark
-              image spells "STAGES For the 22"). */}
-          <h1 className="flex w-full flex-col items-center gap-1">
-            <span className="text-worn font-brand text-[clamp(5rem,17vw,11.5rem)] uppercase leading-[0.9] text-live-red">
-              Stages
-            </span>
-            <span className="font-display text-[clamp(1.75rem,4.4vw,3rem)] uppercase leading-none tracking-[0.12em]">
-              For the 22
-            </span>
+      {/* Hero — the STAGES logo. public/brand/stages/logo-hero.webp is the
+          source art (brand/stages-logo-source.png) with everything outside
+          the ring and lettering faded to exactly this section's #080808, so
+          no image edge shows. Re-export it that way if the art changes. */}
+      <section className="relative overflow-hidden bg-[#080808] text-white">
+        <Container className="relative flex max-w-[1080px] flex-col items-center gap-5 pb-20 pt-6 text-center sm:pb-22 sm:pt-8">
+          <h1 className="w-full">
+            <Image
+              src="/brand/stages/logo-hero.webp"
+              alt={LIVE_CAMPAIGN_NAME}
+              width={1536}
+              height={1120}
+              priority
+              sizes="(min-width: 1080px) 900px, 100vw"
+              className="mx-auto h-auto w-full max-w-[900px]"
+            />
           </h1>
-          <EqualizerBars />
-          <p className="max-w-[760px] text-[15px] font-bold uppercase tracking-[0.3em]">{LIVE_CAMPAIGN_TAGLINE}</p>
-          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-muted">
+          <EqualizerBars tone="dark" className="-mt-2" />
+          <p className="max-w-[760px] font-stage text-[clamp(1rem,2vw,1.375rem)] uppercase tracking-[0.12em]">
+            {LIVE_CAMPAIGN_TAGLINE}
+          </p>
+          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#a8a8a8]">
             {LIVE_PILLARS.join("  |  ")}
           </p>
           <div className="mt-2 flex flex-wrap justify-center gap-3">
             <CTAButton href="#list" size="lg" magnetic>
               Get on the list
             </CTAButton>
-            <CTAButton href="#join" size="lg" variant="secondary" className="bg-transparent">
+            <CTAButton href="#join" size="lg" variant="secondary" tone="dark">
               Get involved
             </CTAButton>
           </div>
@@ -155,7 +147,7 @@ export default async function LiveCampaignPage() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2
               id="shows-heading"
-              className="text-worn font-brand text-[clamp(3.25rem,6.6vw,5.75rem)] uppercase leading-[1.02]"
+              className="font-stage-worn text-[clamp(2.5rem,5.4vw,4.75rem)] uppercase leading-[1.04]"
             >
               <span className="block">One stage.</span>
               <span className="block">One community.</span>
@@ -239,7 +231,7 @@ export default async function LiveCampaignPage() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="flex flex-col gap-3.5">
               <span className="label-caps text-live-red">Where it goes</span>
-              <h2 id="impact-heading" className="text-worn font-brand text-[clamp(3.25rem,6.6vw,5.75rem)] uppercase leading-none">
+              <h2 id="impact-heading" className="font-stage-worn text-[clamp(2.5rem,5.4vw,4.75rem)] uppercase leading-[1.04]">
                 <span className="text-outline">Invest in more</span>
                 <br />
                 than a show.
@@ -301,7 +293,7 @@ export default async function LiveCampaignPage() {
       <section id="join" aria-labelledby="join-heading" className="scroll-mt-24 border-y-2 border-jet bg-white">
         <Container className="flex flex-col gap-12 py-section">
           <div className="flex flex-col items-center gap-3 text-center">
-            <h2 id="join-heading" className="text-worn font-brand text-[clamp(4rem,8vw,7.5rem)] uppercase leading-none">
+            <h2 id="join-heading" className="font-stage-worn text-[clamp(3.25rem,7vw,6.25rem)] uppercase leading-none">
               <span className="text-outline">Turn up</span>
             </h2>
             <p className="font-display text-[clamp(1.625rem,3vw,2.5rem)] uppercase leading-none">For those who served</p>

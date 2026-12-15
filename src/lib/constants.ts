@@ -855,8 +855,8 @@ export const CAMPAIGNS: Record<
     description:
       "A live-music initiative bringing veterans, first responders, their families, and the communities that support them together — starting with a flagship benefit concert in Huntsville, Alabama.",
     navLinks: LIVE_NAV_LINKS,
-    // The old Live badge spells "LIVE"; no STAGES mark exists yet, so the
-    // org logo stands in and the text name shows beside it.
+    // The STAGES logo (public/brand/stages/logo-hero.webp) carries its own dark
+    // backdrop, so it isn't usable as a header mark; the org logo stands in.
     logoLight: "/logo.png",
     logoDark: "/logo-white.png",
     primaryCta: { label: "Get on the List", href: "/#list" },
