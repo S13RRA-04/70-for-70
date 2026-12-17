@@ -172,7 +172,7 @@ export default async function MissionPage() {
                       <span className="mt-1 block text-sm leading-snug text-copy">{description}</span>
                     </span>
                     <ArrowRight
-                      className="hidden h-5 w-5 shrink-0 text-steel transition-transform motion-fast group-hover:translate-x-1 sm:block"
+                      className="hidden h-5 w-5 shrink-0 text-steel transition-transform duration-motion-fast ease-system group-hover:translate-x-1 sm:block"
                       aria-hidden="true"
                     />
                   </span>
