@@ -88,7 +88,7 @@ export default async function AboutPage() {
   const shortVersion = [
     {
       question: "What it is",
-      answer: `An independent, veteran-founded initiative started by ${ABOUT_CONTENT.name}, a Navy veteran. It isn't a registered nonprofit and doesn't take donations: every dollar goes straight to the nonprofits it supports.`,
+      answer: `An independent, veteran-founded initiative started by ${ABOUT_CONTENT.name}, a Navy veteran. It isn't a registered nonprofit and doesn't take donations: gifts go straight to the nonprofits it supports, through their own donation platforms.`,
       link: { label: "Read the founder's story", href: "#founders-story" },
     },
     {

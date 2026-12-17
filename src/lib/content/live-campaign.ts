@@ -55,13 +55,16 @@ export const LIVE_VISION =
 
 /**
  * Funds disclosure for STAGES For the 22 — covers ticket proceeds, the
- * online silent auction, and any in-person/event giving alike, since all
- * of it follows the same path. Shared between the campaign page and the
- * auction page (see live-auction.ts) rather than restated separately, so
- * the two can't drift into different claims about the same mechanism.
+ * online silent auction, and any in-person/event giving alike. Shared by the
+ * campaign page, the auction page, and /transparency rather than restated,
+ * so they can't drift into different claims about the same money.
+ *
+ * Settled (Dec. 17, 2026): For The 22 retains no net proceeds; all net
+ * proceeds go to the fundraising partners. Not settled: the proceeds model
+ * itself. Don't describe a split or a money path until it is.
  */
 export const LIVE_FUNDS_DISCLOSURE =
-  "For The 22 is the initial recipient of proceeds from STAGES For the 22 — ticket sales, the online silent auction, and event-day giving alike. After the event, those proceeds are distributed evenly across the mission's beneficiary organizations. Any beneficiary arrangement specific to the flagship concert will be published here before tickets go on sale.";
+  "The proceeds model for STAGES For the 22 hasn't been finalized yet. What is settled: For The 22 retains no net proceeds from ticket sales, the online silent auction, or event-day giving. All net proceeds will be distributed to the campaign's fundraising partners, and the final arrangement will be published here before tickets go on sale.";
 
 export interface UpcomingLivePerformer {
   name: string;

@@ -17,6 +17,7 @@ import { CTASection } from "@/components/shared/cta-section";
 import { getPartners } from "@/lib/data/partners";
 import { getCampaign } from "@/lib/data/campaign";
 import { getActiveResourceCount } from "@/lib/data/resource-metrics";
+import { LIVE_FUNDS_DISCLOSURE } from "@/lib/content/live-campaign";
 import { formatCurrency } from "@/lib/utils";
 import {
   CONTACT_EMAIL,
@@ -83,10 +84,13 @@ export default async function TransparencyPage() {
           </div>
           <div className="mt-6 space-y-4 text-base leading-relaxed text-charcoal-light">
             <p>
-              {SITE_NAME} and its campaigns do not collect, process, or take possession of charitable
-              donations. Every donation link on this site sends visitors directly to a beneficiary
+              Every donation link on this site sends visitors directly to a beneficiary
               organization&apos;s own, independently operated donation platform, governed by that
-              organization&apos;s own terms and privacy practices.
+              organization&apos;s own terms and privacy practices. {SITE_NAME} does not collect,
+              process, or take possession of those donations.
+            </p>
+            <p>
+              STAGES For the 22 is handled separately: {LIVE_FUNDS_DISCLOSURE}
             </p>
             <p>
               {SITE_NAME} does not issue tax receipts. If a donation is tax-deductible, the receiving
