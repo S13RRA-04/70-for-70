@@ -300,7 +300,7 @@ export default async function SeenCampaignPage() {
             The 22 is a symbol of the veterans and first responders we&apos;ve lost. We make these stories visible so
             the people still here know they&apos;re seen — and so the organizations supporting them can keep going.
           </p>
-          <a href={`${SITE_URL}/about#why-black`} className="font-bold text-white hover:underline">
+          <a href={`${SITE_URL}/press#why-black`} className="font-bold text-white hover:underline">
             Why we wear black &rarr;
           </a>
         </Container>

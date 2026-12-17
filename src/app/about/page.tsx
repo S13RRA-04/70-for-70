@@ -1,14 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, HeartHandshake, Link2, Megaphone, MessageSquareText, Phone } from "lucide-react";
-import { MarkDiagram } from "@/components/about/mark-diagram";
 import { Container } from "@/components/shared/container";
 import { PageHero } from "@/components/shared/page-hero";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { CTASection } from "@/components/shared/cta-section";
-import { ORG_SUPPORTING_LINE, ORG_SUPPORTING_STATEMENT, ORG_TAGLINE, SITE_NAME } from "@/lib/constants";
-import { ABOUT_CONTENT, WHY_22_MEANING, findAboutSubsection } from "@/lib/content/about";
-import { HOW_TO_HELP, RESOURCE_AREAS, THE_REALITY, WHAT_WE_ARE_NOT, WHO_WE_SERVE } from "@/lib/content/mission";
+import { ORG_TAGLINE, SITE_NAME } from "@/lib/constants";
+import { ABOUT_CONTENT, findAboutSubsection } from "@/lib/content/about";
+import { RESOURCE_AREAS, WHAT_WE_ARE_NOT, WHO_WE_SERVE } from "@/lib/content/mission";
 import { COMPLETED_RUCK_MISSIONS } from "@/lib/content/ruck-missions";
 import { PILLAR_WORK } from "@/lib/content/pillar-work";
 import { getMissionMetrics } from "@/lib/data/mission-metrics";
@@ -17,15 +15,20 @@ import { pageMetadata } from "@/lib/metadata";
 import { cn, formatCurrency, formatNumber } from "@/lib/utils";
 
 /**
- * /about: the organization's one "who we are" page. It used to be split into
- * /about (founder's story) and /mission (the three pillars); /mission now 308s
- * here. Other pages link to these anchors, so keep them: #founders-story,
- * #my-story, #why-22, #why-it-matters, #why-black, #the-mark, #mission-going
- * (see src/lib/content/about.ts).
+ * /about: the organization's one "who we are" page (/mission 308s here).
+ * Sections run in order of what a first-time visitor needs: what this is,
+ * whether it's for them, why it exists, whether to trust it, what to do next.
+ * Heading steps follow that rank: primary 56px, secondary 44px, supporting
+ * 32px, and nothing as large as the H1.
+ *
+ * Other pages link to these anchors, so keep them: #move-the-mission,
+ * #who-we-serve, #why-it-matters, #why-22, #founders-story, #my-story,
+ * #how-we-work, #mission-going. Why black and the mark live on /press
+ * (#why-black, #the-mark).
  */
 export const metadata = pageMetadata({
   title: "About: Connection, Mobilization, Impact",
-  description: `${SITE_NAME} connects veterans, first responders, and their families with trusted resources, and mobilizes communities to fund the organizations serving them. Why 22, and how one Navy veteran's search for help became the mission.`,
+  description: `${SITE_NAME} connects veterans, first responders, and their families with trusted resources, and mobilizes communities behind the organizations serving them. Why 22, and how one Navy veteran's search for help became the mission.`,
   canonical: "/about",
 });
 
@@ -42,9 +45,16 @@ const testimony = findAboutSubsection("my-testimony")!;
 const mightyOaks = findAboutSubsection("mighty-oaks")!;
 const theIdea = findAboutSubsection("the-idea")!;
 const why22 = findAboutSubsection("why-22")!;
-const whyBlack = findAboutSubsection("why-black")!;
 const missionGoing = findAboutSubsection("mission-going")!;
 
+/** Icon and fill per pillar; the copy itself lives in src/lib/content/pillar-work.ts. */
+const PILLAR_STYLE = {
+  connection: { icon: Link2, fill: "bg-help" },
+  mobilization: { icon: Megaphone, fill: "bg-olive" },
+  impact: { icon: HeartHandshake, fill: "bg-impact" },
+} as const;
+
+const textLink = "font-semibold text-navy underline-offset-4 hover:text-help hover:underline";
 const btn = "inline-flex min-h-12 items-center justify-center gap-2 rounded-[4px] border-2 px-6 text-[15px] font-bold";
 
 /** One chapter of the founder's story: the first paragraph shows, the rest expands. */
@@ -52,9 +62,9 @@ function StoryChapter({ number, label, heading, paragraphs }: { number: string; 
   const [lead, ...rest] = paragraphs;
   return (
     <li className="border-t-4 border-navy pt-6">
-      <span aria-hidden="true" className="font-display text-5xl text-steel">{number}</span>
+      <span aria-hidden="true" className="font-display text-4xl text-steel">{number}</span>
       <p className="label-caps mt-3 text-xs text-steel">{label}</p>
-      <h3 className="mt-1 font-display text-2xl uppercase leading-tight text-navy sm:text-3xl">{heading}</h3>
+      <h3 className="mt-1 font-display text-2xl uppercase leading-tight text-navy">{heading}</h3>
       <p className="mt-3 text-base leading-relaxed text-copy">{lead}</p>
       {rest.length > 0 && (
         <details className="group mt-2">
@@ -75,48 +85,29 @@ function StoryChapter({ number, label, heading, paragraphs }: { number: string; 
   );
 }
 
-/** Icon and fill per pillar; the copy itself lives in src/lib/content/pillar-work.ts. */
-const PILLAR_STYLE = {
-  connection: { icon: Link2, fill: "bg-help" },
-  mobilization: { icon: Megaphone, fill: "bg-olive" },
-  impact: { icon: HeartHandshake, fill: "bg-impact" },
-} as const;
-
-const textLink = "font-semibold text-navy underline-offset-4 hover:text-help hover:underline";
-
 export default async function AboutPage() {
   const metrics = await getMissionMetrics();
   // Unknown and zero values are hidden rather than shown, as on /impact.
   const proof = [
+    { label: "support programs in the free directory", value: metrics.resources, format: formatNumber },
     {
-      label: "Support programs",
-      detail: "Verified and listed in the free resource directory",
-      value: metrics.resources,
-      format: formatNumber,
-    },
-    {
-      label: "Miles rucked for awareness",
-      detail: "Completed Ruck For The 22 missions",
+      label: "miles rucked for awareness",
       value: COMPLETED_RUCK_MISSIONS.reduce((sum, mission) => sum + mission.distanceMiles, 0),
       format: formatNumber,
     },
-    {
-      label: "Raised to date",
-      detail: "Given directly to the nonprofits we support",
-      value: metrics.totalRaised,
-      format: formatCurrency,
-    },
+    { label: "raised to date, given directly to the nonprofits we support", value: metrics.totalRaised, format: formatCurrency },
   ].flatMap(({ value, format, ...stat }) => (value ? [{ ...stat, value: format(value) }] : []));
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(ABOUT_PERSON_JSON_LD)} />
 
+      {/* 1. What this is. */}
       <PageHero
         contained
         eyebrow={`About ${SITE_NAME}`}
         title={ORG_TAGLINE}
-        description={ORG_SUPPORTING_STATEMENT}
+        description={`${SITE_NAME} connects veterans, first responders, and their families with trusted resources, and mobilizes communities behind the organizations serving them.`}
         aside={
           <div className="flex justify-center">
             <Image
@@ -130,15 +121,19 @@ export default async function AboutPage() {
             />
           </div>
         }
-      />
+      >
+        <p className="max-w-xl border-l-4 border-gold pl-4 text-base leading-relaxed text-navy">
+          An independent initiative, not a registered nonprofit. Donations go directly to the nonprofits we support.
+        </p>
+      </PageHero>
 
-      {/* The three pillars lead the page: they are the mission. */}
+      {/* 2. Primary: the three pillars are the whole organization. */}
       <section id="move-the-mission" className="scroll-mt-28 bg-off-white py-16 sm:py-20">
         <Container>
           <SectionHeading
             eyebrow="Connection · Mobilization · Impact"
             title="How We Move the Mission Forward"
-            description={ORG_SUPPORTING_LINE}
+            description="Connect people. Mobilize communities. Support the organizations doing the work."
           />
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {PILLAR_WORK.map((item) => {
@@ -147,7 +142,7 @@ export default async function AboutPage() {
                 <div key={item.id} className={cn("flex flex-col rounded-xl p-7 text-white sm:p-9", fill)}>
                   <Icon className="h-12 w-12" strokeWidth={1.75} aria-hidden="true" />
                   <p className="label-caps mt-8 text-xs">{item.pillar}</p>
-                  <h3 className="mt-2 font-display text-4xl uppercase leading-none xl:text-5xl">{item.title}</h3>
+                  <h3 className="mt-2 font-display text-4xl uppercase leading-none">{item.title}</h3>
                   <p className="mb-7 mt-4 text-base leading-relaxed">{item.body}</p>
                   <ul className="mt-auto flex flex-col border-t border-white/35 pt-3">
                     {item.links.map((link) => (
@@ -162,40 +157,110 @@ export default async function AboutPage() {
               );
             })}
           </div>
-          <p className="mt-12 max-w-5xl text-balance font-display text-2xl uppercase leading-tight text-ink sm:text-4xl">
-            {SITE_NAME} does not exist to duplicate good programs. It exists to help people find them — and help those
-            programs find more support.
+        </Container>
+      </section>
+
+      {/* 3. Primary: who it's for. /advocacy's longer "what they carry" lives on that page. */}
+      <section id="who-we-serve" className="scroll-mt-28 border-t border-line bg-white py-16 sm:py-20">
+        <span id="why-it-matters" aria-hidden="true" className="block scroll-mt-28" />
+        <Container>
+          <SectionHeading eyebrow="Built For" title="Who We Serve" />
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-copy">
+            The need does not end when the uniform comes off. Injury, stress, and the loss of mission and team can last
+            long after the job does, and families carry it too.
+          </p>
+          <p className="mt-2 max-w-3xl text-base text-copy">Choose a group to see the programs built for them.</p>
+          <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {WHO_WE_SERVE.map(({ label, description, icon: Icon, chip, iconTone, audience }) => (
+              <li key={label} className="first:col-span-2">
+                <Link
+                  href={`/resources?who=${audience}`}
+                  className="lift group flex h-full min-h-[180px] flex-col rounded-xl border border-line bg-white p-5 hover:border-navy/40 sm:p-6"
+                >
+                  <span
+                    className={cn("grid h-14 w-14 place-items-center rounded-sm border border-navy/15", iconTone === "light" ? "text-white" : "text-navy")}
+                    style={{ backgroundColor: chip }}
+                  >
+                    <Icon className="h-8 w-8" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                  <span className="mt-auto flex items-end justify-between gap-3 pt-6">
+                    <span>
+                      <span className="block font-display text-xl uppercase leading-tight text-navy sm:text-[26px]">{label}</span>
+                      <span className="mt-1 block text-sm leading-snug text-copy">{description}</span>
+                    </span>
+                    <ArrowRight
+                      className="hidden h-5 w-5 shrink-0 text-steel transition-transform duration-motion-fast ease-system group-hover:translate-x-1 sm:block"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex flex-col gap-3 border-y border-line py-5 sm:flex-row sm:items-center sm:gap-6">
+            <h3 className="label-caps shrink-0 text-xs text-steel">What we connect people to</h3>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {RESOURCE_AREAS.map((area) => (
+                <li key={area.title} className="flex items-center gap-2 text-[15px] font-semibold text-navy">
+                  <area.icon className="h-5 w-5 text-steel" strokeWidth={1.75} aria-hidden="true" />
+                  {area.title}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-6 flex flex-col gap-5 rounded-xl bg-help p-6 text-white lg:flex-row lg:items-center lg:justify-between">
+            <p className="max-w-2xl text-base leading-relaxed">
+              <strong className="block font-display text-2xl font-normal uppercase leading-tight">Seeing the signs? Don&apos;t wait.</strong>
+              Call 988 any time, for yourself or someone else. Veterans, press 1 or text 838255. In immediate danger, call{" "}
+              <a href="tel:911" className="font-bold underline underline-offset-2">911</a>.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a href="tel:988" className="inline-flex min-h-12 items-center gap-2 rounded-sm bg-white px-5 font-bold text-navy hover:bg-paper">
+                <Phone className="h-4 w-4" aria-hidden="true" /> Call 988
+              </a>
+              <a href="sms:838255" className="inline-flex min-h-12 items-center gap-2 rounded-sm border border-white px-5 font-bold hover:bg-white/10">
+                <MessageSquareText className="h-4 w-4" aria-hidden="true" /> Veterans: text 838255
+              </a>
+            </div>
+          </div>
+          <p className="mt-4 text-sm">
+            <Link href="/advocacy" className={textLink}>
+              Worried about someone? A handful of things anyone can do &rarr;
+            </Link>
           </p>
         </Container>
       </section>
 
-      {/* Why 22: the name. */}
+      {/* 4. Secondary: why 22. */}
       <section aria-labelledby="why22-h" className="bg-navy py-16 text-white sm:py-20">
-        <Container className="grid gap-10 lg:grid-cols-[0.6fr_1.4fr] lg:items-start">
-          <p aria-hidden="true" className="font-display text-[8rem] leading-none text-gold sm:text-[10rem]">22</p>
-          <div id="why-22" className="scroll-mt-28">
-            <p className="label-caps mb-3 property-eyebrow-dark">The Name</p>
-            <h2 id="why22-h" className="text-balance font-display text-section uppercase leading-none">{why22.heading}</h2>
-            <p className="mt-5 text-xl font-semibold leading-snug text-white">{WHY_22_MEANING.short}</p>
-            <p className="mt-2 text-base leading-relaxed text-mist">{WHY_22_MEANING.source}</p>
-            <p className="mt-4 border-l-4 border-gold pl-4 font-display text-[clamp(20px,2.2vw,26px)] uppercase leading-tight text-gold">
-              {WHY_22_MEANING.zero}
-            </p>
-            <div className="mt-6 max-w-3xl space-y-4">
-              {why22.body.map((paragraph) => (
-                <p key={paragraph} className="text-base leading-relaxed text-mist">{paragraph}</p>
+        <Container>
+          <div id="why-22" className="max-w-3xl scroll-mt-28">
+            <p className="label-caps mb-3 property-eyebrow-dark">Why 22?</p>
+            <h2 id="why22-h" className="text-balance font-display text-[clamp(30px,3.6vw,44px)] uppercase leading-none">
+              {why22.heading}
+            </h2>
+            <div className="mt-6 space-y-4">
+              {why22.body.map((paragraph, i) => (
+                <p key={paragraph} className={cn("text-lg leading-relaxed", i === why22.body.length - 1 ? "font-semibold text-white" : "text-mist")}>
+                  {paragraph}
+                </p>
               ))}
             </div>
+            <Link href="/press#the-mark" className="mt-6 inline-flex font-bold text-white underline underline-offset-4 hover:text-gold">
+              What the mark means &rarr;
+            </Link>
           </div>
         </Container>
       </section>
 
-      {/* The founder's story. */}
+      {/* 5. Secondary: the founder's story. */}
       <section id="founders-story" aria-label="The founder's story" className="scroll-mt-28 bg-white py-16 sm:py-20">
         <span id="my-story" aria-hidden="true" className="block scroll-mt-28" />
         <Container className="grid gap-12 lg:grid-cols-12">
           <div className="flex flex-col gap-5 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
-            <SectionHeading eyebrow="The Founder's Story" title={`Why ${SITE_NAME} Exists`} />
+            <SectionHeading size="secondary" eyebrow="The Founder's Story" title={`Why ${SITE_NAME} Exists`} />
             <div className="relative aspect-[4/5] w-full max-w-[360px] overflow-hidden rounded-xl">
               <Image src="/about/afghan-2.jpg" alt="Cody Hitson during his 2011 deployment to Afghanistan" fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover object-top" />
             </div>
@@ -203,12 +268,7 @@ export default async function AboutPage() {
               {ABOUT_CONTENT.name}
               <span className="block text-sm font-normal text-muted">{ABOUT_CONTENT.tagline}</span>
             </p>
-            <a
-              href="https://news.va.gov/91792/veteranoftheday-navy-veteran-cody-hitson/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={textLink}
-            >
+            <a href="https://news.va.gov/91792/veteranoftheday-navy-veteran-cody-hitson/" target="_blank" rel="noopener noreferrer" className={textLink}>
               Featured as the VA&apos;s #VeteranOfTheDay<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
@@ -229,97 +289,7 @@ export default async function AboutPage() {
         </Container>
       </section>
 
-      {/* Why it matters. /advocacy redirects to this anchor. */}
-      <section id="why-it-matters" className="grid scroll-mt-28 bg-ink text-off-white lg:grid-cols-2">
-        <div className="relative min-h-[420px] sm:min-h-[560px]">
-          <Image
-            src="/about/navy-green.jpg"
-            alt="A veteran in uniform"
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-[50%_25%]"
-          />
-        </div>
-        <div className="flex flex-col justify-center gap-7 px-7 py-14 sm:px-12 sm:py-20 xl:px-20">
-          <SectionHeading tone="dark" eyebrow="What They Carry" title="The need does not end when the uniform comes off." />
-          {THE_REALITY.map((item) => (
-            <div key={item.title} className="max-w-2xl border-t border-off-white/25 pt-6">
-              <h3 className="font-display text-2xl uppercase">{item.title}</h3>
-              <div className="mt-3 space-y-3 text-base leading-relaxed text-mist">
-                {item.body.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
-          ))}
-          <p className="max-w-2xl border-t border-off-white/25 pt-6 text-base leading-relaxed text-mist">
-            None of that stays contained to one person. Spouses, kids, and coworkers absorb part of it too, which is part
-            of why {SITE_NAME}&apos;s resource directory includes family and caregiver support alongside programs built
-            for veterans and first responders directly.
-          </p>
-        </div>
-      </section>
-
-      {/* Who We Serve: each tile opens the directory filtered to that group. */}
-      <section className="bg-off-white py-16 sm:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="Built For"
-            title="Who We Serve"
-            description="Choose a group to see the programs built for them."
-          />
-          <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {WHO_WE_SERVE.map(({ label, description, icon: Icon, chip, iconTone, audience }) => (
-              <li key={label} className="first:col-span-2">
-                <Link
-                  href={`/resources?who=${audience}`}
-                  className="lift group flex h-full min-h-[210px] flex-col rounded-xl border border-line bg-white p-5 hover:border-navy/40 sm:p-6"
-                >
-                  <span
-                    className={cn(
-                      "grid h-14 w-14 place-items-center rounded-sm border border-navy/15 sm:h-16 sm:w-16",
-                      iconTone === "light" ? "text-white" : "text-navy",
-                    )}
-                    style={{ backgroundColor: chip }}
-                  >
-                    <Icon className="h-8 w-8" strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <span className="mt-auto flex items-end justify-between gap-3 pt-6">
-                    <span>
-                      <span className="block font-display text-xl uppercase leading-tight text-navy sm:text-[28px]">{label}</span>
-                      <span className="mt-1 block text-sm leading-snug text-copy">{description}</span>
-                    </span>
-                    <ArrowRight
-                      className="hidden h-5 w-5 shrink-0 text-steel transition-transform duration-motion-fast ease-system group-hover:translate-x-1 sm:block"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      {/* What We Connect People To: a ruled list, so it doesn't repeat the tiles above. */}
-      <section className="border-t border-line bg-white py-16 sm:py-20">
-        <Container className="grid gap-10 lg:grid-cols-12">
-          <SectionHeading eyebrow="How We Help" title="What We Connect People To" className="lg:col-span-4" />
-          <ul className="border-t border-line lg:col-span-8">
-            {RESOURCE_AREAS.map((area) => (
-              <li
-                key={area.title}
-                className="grid grid-cols-[2.5rem_1fr] items-center gap-x-4 border-b border-line py-5 sm:grid-cols-[2.5rem_1fr_1fr]"
-              >
-                <area.icon className="h-8 w-8 text-steel" strokeWidth={1.75} aria-hidden="true" />
-                <h3 className="font-display text-2xl uppercase leading-tight text-navy">{area.title}</h3>
-                <p className="col-start-2 mt-1 text-base leading-relaxed text-copy sm:col-start-3 sm:mt-0">{area.description}</p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
+      {/* 6. Secondary: proof. */}
       {proof.length > 0 && (
         <section aria-labelledby="mission-proof" className="border-t border-line bg-off-white py-16 sm:py-20">
           <Container className="grid items-center gap-10 lg:grid-cols-12">
@@ -334,17 +304,14 @@ export default async function AboutPage() {
             </div>
             <div className="lg:col-span-7">
               <p className="label-caps property-eyebrow mb-3">The Mission So Far</p>
-              <h2 id="mission-proof" className="text-balance font-display text-section uppercase leading-none text-navy">
+              <h2 id="mission-proof" className="text-balance font-display text-[clamp(30px,3.6vw,44px)] uppercase leading-none text-navy">
                 Where the Mission Stands
               </h2>
               <dl className="mt-8 border-t border-line">
                 {proof.map((stat) => (
-                  <div key={stat.label} className="grid gap-x-8 border-b border-line py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-center">
-                    <dd className="font-display text-5xl tabular-nums leading-none text-impact sm:text-6xl">{stat.value}</dd>
-                    <dt className="mt-2 sm:mt-0">
-                      <span className="block text-lg font-bold text-navy">{stat.label}</span>
-                      <span className="text-base text-copy">{stat.detail}</span>
-                    </dt>
+                  <div key={stat.label} className="grid gap-x-8 border-b border-line py-5 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:items-center">
+                    <dd className="font-display text-5xl tabular-nums leading-none text-impact">{stat.value}</dd>
+                    <dt className="mt-2 text-lg font-bold text-navy sm:mt-0">{stat.label}</dt>
                   </div>
                 ))}
               </dl>
@@ -356,153 +323,71 @@ export default async function AboutPage() {
         </section>
       )}
 
-      {/* A Public Responsibility, with crisis contacts beside the warning signs. */}
-      <section className="relative overflow-hidden bg-ink py-16 text-off-white sm:py-20">
-        {/* eslint-disable-next-line @next/next/no-img-element -- decorative edge art sized to the section's height */}
-        <img
-          src="/brand/edge-right.webp"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-0 hidden h-full w-[15vw] object-cover object-left opacity-60 lg:block"
-        />
-        <Container className="relative">
-          <SectionHeading
-            tone="dark"
-            eyebrow="A Public Responsibility"
-            title="A Handful of Things Anyone Can Do"
-            description="Service deserves continued respect, care, and support — not just while it's happening, but long after. Advocacy doesn't require a uniform, a badge, or a donation."
-          />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {HOW_TO_HELP.map((item) => (
-              <div key={item.title} className="rounded-xl border border-off-white/20 bg-ink p-6">
-                <item.icon className="h-8 w-8 text-bronze-light" strokeWidth={1.75} aria-hidden="true" />
-                <h3 className="mt-5 font-display text-xl uppercase">{item.title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-mist">{item.body}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-4 flex flex-col gap-5 rounded-xl bg-help p-6 text-white lg:flex-row lg:items-center lg:justify-between">
-            <p className="max-w-2xl text-base leading-relaxed">
-              <strong className="block font-display text-2xl font-normal uppercase leading-tight">Seeing the signs? Don&apos;t wait.</strong>
-              Call 988 any time, for yourself or someone else. Veterans, press 1. In immediate danger, call{" "}
-              <a href="tel:911" className="font-bold underline underline-offset-2">911</a>.
+      {/* 7. Supporting: how we work, and what we are not. */}
+      <section id="how-we-work" className="scroll-mt-28 border-t border-line bg-white py-14 sm:py-16">
+        <Container className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading size="supporting" eyebrow="For Clarity" title="How We Work" />
+            <p className="mt-4 text-lg leading-relaxed text-copy">
+              We don&apos;t duplicate good programs. We help people find them, and help those programs find more support.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <a href="tel:988" className="inline-flex min-h-12 items-center gap-2 rounded-sm bg-white px-5 font-bold text-navy hover:bg-paper">
-                <Phone className="h-4 w-4" aria-hidden="true" /> Call 988
-              </a>
-              <a href="sms:838255" className="inline-flex min-h-12 items-center gap-2 rounded-sm border border-white px-5 font-bold hover:bg-white/10">
-                <MessageSquareText className="h-4 w-4" aria-hidden="true" /> Veterans: text 838255
-              </a>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-off-white py-16 sm:py-20">
-        <Container>
-          <SectionHeading eyebrow="The Process" title="How the Directory Works" />
-          <div className="mt-10 grid gap-10 lg:grid-cols-3 lg:gap-12">
-            <ol className="grid gap-10 sm:grid-cols-2 lg:col-span-2 lg:gap-12">
-              <li className="border-t-4 border-navy pt-6">
-                <span aria-hidden="true" className="font-display text-5xl text-steel">01</span>
-                <h3 className="mt-3 font-display text-2xl uppercase text-navy">Every Resource Is Reviewed</h3>
-                <p className="mt-2 text-base leading-relaxed text-copy">
-                  Submissions come from the community and are checked for legitimacy and relevance before going live.
-                </p>
-                <Link href="/standards" className={cn("mt-3 inline-flex min-h-11 items-center", textLink)}>
+            <ul className="mt-6 flex flex-col gap-5">
+              <li>
+                <h3 className="font-display text-xl uppercase text-navy">Every resource is reviewed</h3>
+                <p className="mt-1 text-base leading-relaxed text-copy">Submissions are checked for legitimacy and relevance before going live.</p>
+                <Link href="/standards" className={cn("mt-1 inline-flex min-h-10 items-center", textLink)}>
                   How resources are reviewed &rarr;
                 </Link>
               </li>
-              <li className="border-t-4 border-navy pt-6">
-                <span aria-hidden="true" className="font-display text-5xl text-steel">02</span>
-                <h3 className="mt-3 font-display text-2xl uppercase text-navy">You Search &amp; Filter</h3>
-                <p className="mt-2 text-base leading-relaxed text-copy">
-                  Search the directory by what you need and who you are — veteran or first responder, family member or
-                  caregiver.
-                </p>
-                <Link href="/resources" className={cn("mt-3 inline-flex min-h-11 items-center", textLink)}>
-                  Search the directory &rarr;
-                </Link>
+              <li>
+                <h3 className="font-display text-xl uppercase text-navy">You search by need and by who you are</h3>
+                <p className="mt-1 text-base leading-relaxed text-copy">Not sure where to start? Answer a few private questions. Nothing you enter is saved.</p>
+                <div className="mt-1 flex flex-wrap gap-x-5">
+                  <Link href="/resources" className={cn("inline-flex min-h-10 items-center", textLink)}>
+                    Search the directory &rarr;
+                  </Link>
+                  <Link href="/resources/guide" className={cn("inline-flex min-h-10 items-center", textLink)}>
+                    Help me figure it out &rarr;
+                  </Link>
+                </div>
               </li>
-            </ol>
-            <div className="rounded-xl border border-help/40 bg-white p-7">
-              <h3 className="font-display text-2xl uppercase text-help">Not Sure Where to Start?</h3>
-              <p className="mt-2 text-base leading-relaxed text-copy">
-                Answer a few private questions for a short list of programs, or take a 2-minute depression check-in.
-                Nothing you enter is saved.
-              </p>
-              <div className="mt-4 flex flex-col items-start">
-                <Link href="/resources/guide" className={cn("inline-flex min-h-11 items-center", textLink)}>
-                  Help me figure it out &rarr;
-                </Link>
-                <Link href="/resources/check-in" className={cn("inline-flex min-h-11 items-center", textLink)}>
-                  Depression check-in &rarr;
-                </Link>
-              </div>
-            </div>
+            </ul>
+          </div>
+          <div className="lg:col-span-7">
+            <h3 className="label-caps text-xs text-steel">What we are not</h3>
+            <ul className="mt-3 border-t border-line">
+              {WHAT_WE_ARE_NOT.map((item) => (
+                <li key={item.title} className="grid gap-x-8 gap-y-1 border-b border-line py-4 sm:grid-cols-2 sm:items-center">
+                  <h4 className="font-display text-lg uppercase leading-tight text-navy">{item.title}</h4>
+                  <p className="text-base leading-relaxed text-copy">
+                    {item.body}{" "}
+                    {item.link && (
+                      <Link href={item.link.href} className={textLink}>
+                        {item.link.label} &rarr;
+                      </Link>
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
       </section>
 
-      {/* Kept light so it doesn't merge with the navy closing band below. */}
-      <section className="border-t border-line bg-white py-16 sm:py-20">
-        <Container className="grid gap-10 lg:grid-cols-12">
-          <SectionHeading eyebrow="For Clarity" title={`What ${SITE_NAME} Is Not`} className="lg:col-span-4" />
-          <ul className="border-t border-line lg:col-span-8">
-            {WHAT_WE_ARE_NOT.map((item) => (
-              <li key={item.title} className="grid gap-x-8 gap-y-1 border-b border-line py-4 sm:grid-cols-2 sm:items-center">
-                <h3 className="font-display text-xl uppercase leading-tight text-navy">{item.title}</h3>
-                <p className="text-base leading-relaxed text-copy">{item.body}</p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      {/* Why black, and the mark. Campaign pages and /press link to these anchors. */}
-      <section id="why-black" aria-labelledby="black-h" className="scroll-mt-28 bg-jet py-20 text-white sm:py-28">
-        <Container className="mx-auto max-w-2xl text-center">
-          <h2 id="black-h" className="font-display text-6xl uppercase leading-none sm:text-8xl">Black.</h2>
-          <p className="mt-4 font-display text-xl uppercase text-gold sm:text-2xl">Because 22 &ne; 0.</p>
-          <div className="mx-auto mt-8 max-w-md space-y-3">
-            {whyBlack.body.map((paragraph) => (
-              <p key={paragraph} className="text-base leading-relaxed text-white/75">{paragraph}</p>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section id="the-mark" aria-labelledby="mark-h" className="scroll-mt-28 border-b border-line bg-white py-16 sm:py-20">
-        <Container>
-          <p className="label-caps property-eyebrow mb-3">The Mark</p>
-          <h2 id="mark-h" className="text-balance font-display text-section uppercase leading-none text-navy">Nothing in the Mark Is Decorative</h2>
-          {/* The diagram's top and bottom callouts hang outside its box, so it needs room on both sides. */}
-          <div className="mb-10 mt-10 lg:mb-20 lg:mt-20">
-            <MarkDiagram />
-          </div>
-          <p className="text-center text-sm">
-            <Link href="/press#brand-colors" className={textLink}>
-              See the full color breakdown &rarr;
-            </Link>
-          </p>
-        </Container>
-      </section>
-
-      {/* Where it's going, and how to be part of it. */}
-      <section id="mission-going" aria-labelledby="going-h" className="scroll-mt-28 bg-off-white py-16 sm:py-20">
+      {/* 8. Supporting: where it's going, and every next step. */}
+      <section id="mission-going" aria-labelledby="going-h" className="scroll-mt-28 bg-navy py-14 text-white sm:py-16">
         <Container className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
-            <p className="label-caps property-eyebrow mb-3">What&apos;s Next</p>
-            <h2 id="going-h" className="text-balance font-display text-section uppercase leading-none text-navy">{missionGoing.heading}</h2>
+            <p className="label-caps mb-3 property-eyebrow-dark">What&apos;s Next</p>
+            <h2 id="going-h" className="text-balance font-display text-[clamp(26px,2.6vw,32px)] uppercase leading-none">{missionGoing.heading}</h2>
             <div className="mt-5 space-y-4">
               {missionGoing.body.map((paragraph) => (
-                <p key={paragraph} className="text-lg leading-relaxed text-copy">{paragraph}</p>
+                <p key={paragraph} className="text-lg leading-relaxed text-mist">{paragraph}</p>
               ))}
             </div>
           </div>
-          <div className="flex flex-col gap-3 rounded-xl border border-line bg-white p-6 sm:p-8 lg:col-span-5">
-            <h3 className="font-display text-[26px] uppercase leading-none text-navy">Be Part of It</h3>
+          <div className="flex flex-col gap-3 rounded-xl bg-white p-6 text-navy sm:p-8 lg:col-span-5">
+            <h3 className="font-display text-[26px] uppercase leading-none">Be Part of It</h3>
             <Link href="/founding-team" className={cn(btn, "border-olive bg-olive text-white hover:bg-olive-dark")}>
               Join the Founding Team <ArrowRight size={16} aria-hidden />
             </Link>
@@ -512,18 +397,15 @@ export default async function AboutPage() {
             <Link href="/donate" className={cn(btn, "border-navy bg-white text-navy hover:bg-paper")}>
               Donate
             </Link>
+            <p className="mt-2 border-t border-line pt-4 text-sm font-semibold">
+              Need support?{" "}
+              <Link href="/resources" className="text-help underline underline-offset-2 hover:text-help-dark">Find resources</Link>
+              {" · "}
+              <Link href="/crisis" className="text-help underline underline-offset-2 hover:text-help-dark">Need help now</Link>
+            </p>
           </div>
         </Container>
       </section>
-
-      <CTASection
-        title="Find a Resource, Get Help, or Get Involved"
-        buttons={[
-          { label: "Find Resources", href: "/resources" },
-          { label: "Need Help Now", href: "/crisis", variant: "secondary" },
-          { label: "Get Involved", href: "/campaigns", variant: "secondary" },
-        ]}
-      />
     </>
   );
 }

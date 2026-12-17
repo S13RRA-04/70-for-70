@@ -20,7 +20,7 @@ import {
 import { INNER_RING_COLORS, OUTER_RING_COLORS } from "@/lib/ring-colors";
 import type { AudienceId } from "@/lib/resources/directory";
 
-/** Copy and structure for /mission. Pillar copy is shared with /about and lives in pillar-work.ts. */
+/** Copy and structure for /about and /advocacy (THE_REALITY, HOW_TO_HELP). Pillar copy lives in pillar-work.ts. */
 
 interface ServedGroup {
   label: string;
@@ -160,25 +160,22 @@ export const HOW_TO_HELP = [
   },
 ] as const;
 
-export const WHAT_WE_ARE_NOT = [
+export const WHAT_WE_ARE_NOT: readonly { title: string; body: string; link?: { label: string; href: string } }[] = [
   {
-    title: "Not a Crisis-Response Provider",
-    body: "If you're in crisis, visit our Need Help Now page for immediate resources.",
+    title: "A crisis or medical provider",
+    body: "We don't diagnose, treat, or give clinical advice.",
+    link: { label: "Need help now", href: "/crisis" },
   },
   {
-    title: "Not a Medical Provider",
-    body: "We do not diagnose, treat, or offer clinical advice.",
+    title: "A government program",
+    body: "No employer or government entity sponsors, endorses, or operates us.",
   },
   {
-    title: "Not a Government Program",
-    body: "Not sponsored, endorsed, or operated by any employer or government entity.",
+    title: "The operator of listed programs",
+    body: "We connect people to them. We don't run them.",
   },
   {
-    title: "Not the Operator of Listed Programs",
-    body: "We connect people to third-party programs and services — we don't run them.",
+    title: "A charity collecting donations",
+    body: "Your gift goes straight to the beneficiary nonprofits.",
   },
-  {
-    title: "Not a Charity Collecting Donations",
-    body: "We're an independent initiative, not a registered nonprofit. Donations go directly to the beneficiary nonprofits.",
-  },
-] as const;
+];

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { HAS_LISTED_AUCTION_ITEMS } from "@/lib/content/live-auction";
 import { PageHero } from "@/components/shared/page-hero";
 import { CTAButton } from "@/components/shared/cta-button";
-import { BrandColorBreakdown } from "@/components/about/mark-diagram";
+import { BrandColorBreakdown, MarkDiagram } from "@/components/about/mark-diagram";
+import { findAboutSubsection } from "@/lib/content/about";
 import {
   BeneficiaryFactFiles,
   FactsVerification,
@@ -108,6 +109,7 @@ export default async function PressPage() {
     hasBeneficiaries && { id: "beneficiaries", label: "Beneficiaries" },
     { id: "campaigns", label: "Campaigns & initiatives" },
     { id: "contact", label: "Media contact" },
+    { id: "the-mark", label: "The mark" },
     { id: "brand", label: "Brand reference" },
   ].filter((item): item is PressNavItem => Boolean(item));
 
@@ -392,6 +394,21 @@ export default async function PressPage() {
             <PressSection id="contact" title="Media Contact">
               <MediaContact email={CONTACT_EMAIL} fallbackHref="/contact" />
             </PressSection>
+            {/* The mark and why it's black: moved here from /about. Campaign pages link to #why-black and #the-mark. */}
+            <PressSection id="the-mark" title="The Mark" description="Nothing in the mark is decorative.">
+              <div className="mb-10 mt-10 lg:mb-16 lg:mt-16">
+                <MarkDiagram />
+              </div>
+              <div id="why-black" className="scroll-mt-28 rounded-xl bg-jet p-8 text-center text-white">
+                <h3 className="font-display text-4xl uppercase leading-none">Why We Wear Black</h3>
+                <p className="mt-3 font-display text-lg uppercase text-gold">Because 22 &ne; 0.</p>
+                <div className="mx-auto mt-5 max-w-md space-y-3">
+                  {findAboutSubsection("why-black")!.body.map((paragraph) => (
+                    <p key={paragraph} className="text-base leading-relaxed text-white/75">{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+            </PressSection>
             <PressSection
               id="brand"
               title="Brand Reference"
@@ -426,10 +443,10 @@ export default async function PressPage() {
                 <p className="mt-3 text-sm text-charcoal-light">
                   Every color in the mark is assigned, not decorative — the outer ring to a branch of
                   the Armed Forces, the inner ring to a sector of first-responder service. See{" "}
-                  <Link href="/about#the-mark" className={linkClass}>
+                  <a href="#the-mark" className={linkClass}>
                     The Mark
-                  </Link>{" "}
-                  on the About page for what the ring, star, and &quot;22&quot; represent.
+                  </a>{" "}
+                  above for what the ring, star, and &quot;22&quot; represent.
                 </p>
                 <div className="mt-4">
                   <BrandColorBreakdown />

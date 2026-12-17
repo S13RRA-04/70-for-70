@@ -22,7 +22,7 @@ const ORG_ROUTES = [
   "/network", "/impact", "/standards", "/transparency", "/70k", "/donate",
   "/contact", "/privacy", "/terms", "/press", "/voices",
   "/voices/talent", "/voices/talent/recording-guide", "/voices/talent/permissions",
-  "/roots", "/resources/check-in", "/volunteer", "/ambassadors", "/founding-team",
+  "/roots", "/resources/check-in", "/advocacy", "/volunteer", "/ambassadors", "/founding-team",
   "/resource-partners", "/resource-partners/kit", "/newsletter", "/speaking",
   MISSION_BRIEF_ISSUES_PATH, ...MISSION_BRIEF_ISSUES.map(issuePath),
 ];

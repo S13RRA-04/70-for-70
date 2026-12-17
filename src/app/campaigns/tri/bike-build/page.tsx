@@ -321,7 +321,7 @@ export default async function BuildingTheBikePage() {
               mental and physical barriers, while raising public awareness and funds for charitable organizations
               serving those communities. &ldquo;22&rdquo; has become a widely recognized symbol of veteran suicide
               awareness — historically significant, but not the current national number. The VA&apos;s most recent
-              data (2023) puts the daily average at 17.5 Veterans lost to suicide, and law enforcement faces a
+              data (2024) puts the daily average at 17.7 Veterans lost to suicide, and law enforcement faces a
               version of the same crisis, with far less complete reporting, roughly every 2 to 3 days.
             </p>
           </div>

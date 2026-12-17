@@ -245,8 +245,8 @@ export default async function RuckHomePage() {
           <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-sand">The Cause</p><h2 className="mt-2 font-display text-4xl uppercase">Why 22?</h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-off-white/75">
             22 has become a widely recognized symbol of veteran suicide awareness. It&apos;s historically
-            significant, but it isn&apos;t the current national number — the VA&apos;s most recent data (2023)
-            puts the daily average at 17.5 Veterans lost to suicide, and law enforcement, fire, EMS,
+            significant, but it isn&apos;t the current national number — the VA&apos;s most recent data (2024)
+            puts the daily average at 17.7 Veterans lost to suicide, and law enforcement, fire, EMS,
             dispatch, and corrections face a version of the same crisis with far less complete
             reporting. Each mission turns that awareness into a physical act: rucking, walking, or hiking
             with those numbers in mind, alongside family, friends, and community.

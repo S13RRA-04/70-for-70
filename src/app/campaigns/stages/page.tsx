@@ -304,7 +304,7 @@ export default async function LiveCampaignPage() {
               Lives have value. Always. The 22 is a symbol of the veterans and first responders we&apos;ve lost. We play so the people still
               here know they&apos;re not alone — and so the organizations helping them can keep going.
             </p>
-            <a href={`${SITE_URL}/about#why-black`} className="self-start font-bold text-white underline underline-offset-4 hover:text-[#cfcfcf]">
+            <a href={`${SITE_URL}/press#why-black`} className="self-start font-bold text-white underline underline-offset-4 hover:text-[#cfcfcf]">
               Why we wear black
             </a>
           </div>

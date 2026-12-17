@@ -8,8 +8,9 @@
  * Content lives in the flat `SUBSECTIONS` map so `findAboutSubsection()` keeps
  * working as a stable by-id lookup for other pages (home, /advocacy) that
  * link to or excerpt specific pieces without reproducing them. Anchors other
- * pages link to (#founders-story, #my-story, #why-22, #why-black,
- * #the-mark, #mission-going) must keep existing on the page.
+ * pages link to (#founders-story, #my-story, #why-22, #mission-going) must
+ * keep existing on the page. why-black is rendered on /press (#why-black),
+ * beside the mark (#the-mark).
  *
  * Personal/biographical content — anything about Cody himself — lives only
  * on this page (/about). Other pages that used to reproduce excerpts of it
@@ -90,11 +91,11 @@ const SUBSECTIONS = {
   },
   "why-22": {
     id: "why-22",
-    heading: "Why 22?",
+    heading: "The number changes. The mission doesn't.",
     body: [
-      "22 has become a widely recognized symbol of veteran suicide awareness. It's historically significant, but it isn't the current national number — the VA's most recent data (2023) puts the daily average at 17.5 Veterans lost to suicide.",
-      "For The 22 also serves first responders — law enforcement, fire, EMS, dispatch, and corrections. Reporting there is far less complete, but the best available estimates suggest a law-enforcement officer is lost to suicide roughly every 2 to 3 days.",
-      "Behind every one of those numbers is a family, a team, a unit, and a community left behind — and that's what keeps this work in front of us.",
+      "22 comes from a 2012 VA report that estimated 22 veterans were lost to suicide each day. It became a symbol. It is not today's count: VA's most recent data puts the average at 17.7 a day in 2024.",
+      "We also stand with first responders, whose losses are far less completely reported.",
+      "Behind every number is a family, a team, and a community left behind. Black is mourning, and we wear it for them. Because 22 ≠ 0.",
     ],
   },
   "why-black": {
@@ -109,8 +110,9 @@ const SUBSECTIONS = {
     id: "mission-going",
     heading: "Where the Mission Is Going",
     body: [
-      "Tri For The 22 has a finish line. For The 22 doesn't. The resource directory keeps growing, ROOTS is working to bring mental health education to the children of those who serve, Voices For The 22 keeps carrying messages of support, and new campaigns will carry the mission forward long after Chattanooga.",
-      "This started as one veteran's idea, but it was never meant to be a one-man operation. I'm building a founding team, alongside a growing network of volunteers, organizations, businesses, and campaign partners who've chosen to stand with it. I started it. It's meant to outlast me.",
+      "Tri For The 22 has a finish line. For The 22 doesn't.",
+      "The directory keeps growing. ROOTS is working to bring mental health education to the children of those who serve. New campaigns will carry the mission forward long after Chattanooga.",
+      "I started it. It's meant to outlast me.",
     ],
   },
 } as const satisfies Record<string, AboutSubsection>;
@@ -121,8 +123,8 @@ const SUBSECTIONS = {
  * (which explains that 22 is a symbol, not today's number).
  */
 export const WHY_22_MEANING = {
-  short: "22 stands for the estimated 22 veterans lost to suicide every day.",
-  source: "The figure comes from the VA's 2012 Suicide Data Report.",
+  short: "22 comes from a 2012 VA report. The most recent figure is 17.7 a day. It still isn't zero.",
+  source: "VA's 2012 Suicide Data Report; VA's National Veteran Suicide Prevention Annual Report, 2024 data (6,488 Veteran suicides).",
   zero: "Because 22 ≠ 0: as long as that number isn't zero, the work isn't done.",
 } as const;
 

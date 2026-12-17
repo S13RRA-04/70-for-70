@@ -8,6 +8,7 @@ export function SectionHeading({
   tone = "light",
   className,
   as: Heading = "h2",
+  size = "primary",
 }: {
   eyebrow?: string;
   title: string;
@@ -18,6 +19,8 @@ export function SectionHeading({
   className?: string;
   /** Render as the page's real <h1> for the topmost heading on a page — every other instance should stay the default <h2>. */
   as?: "h1" | "h2";
+  /** Type step for an h2, by how much the section matters: primary 56px, secondary 44px, supporting 32px. */
+  size?: "primary" | "secondary" | "supporting";
 }) {
   const isDark = tone === "dark";
   return (
@@ -38,7 +41,12 @@ export function SectionHeading({
           // A page's H1 gets the hero scale; section titles stay Anton on the
           // section step.
           Heading !== "h1"
-            ? "font-display text-section leading-none"
+            ? cn(
+                "font-display leading-none",
+                size === "primary" && "text-section",
+                size === "secondary" && "text-[clamp(30px,3.6vw,44px)]",
+                size === "supporting" && "text-[clamp(26px,2.6vw,32px)]",
+              )
             : "font-display text-[clamp(44px,6vw,84px)] leading-[0.95]",
           isDark ? "text-white" : "text-navy",
         )}
