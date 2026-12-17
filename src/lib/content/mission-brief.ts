@@ -27,3 +27,11 @@ export const MISSION_BRIEF_PROMISES: readonly string[] = [
   "Only For The 22 updates. Your address is never sold or shared.",
   "Unsubscribe any time by replying to any issue.",
 ];
+
+/**
+ * The postal address printed in every Mission Brief email's footer. US
+ * anti-spam law (CAN-SPAM) expects a valid physical address in bulk email,
+ * so the signup welcome email (the latest issue) is NOT sent while this is
+ * null — signups are still recorded. A P.O. box or registered mailbox is fine.
+ */
+export const MISSION_BRIEF_MAILING_ADDRESS: string | null = null;

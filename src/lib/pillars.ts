@@ -175,6 +175,8 @@ export const ORG_ABOUT_LINKS: NavLink[] = [
   { label: "Resource Standards", href: "/standards" },
   { label: "Press & Media", href: "/press" },
   { label: "Speaking", href: "/speaking" },
+  // Every past Mission Brief issue (the signup itself is /newsletter, linked from the footer).
+  { label: "Mission Brief archive", href: "/newsletter/issues" },
   // The observances For The 22 builds campaigns and stories around: what press and partners plan against.
   { label: "Awareness calendar", href: "/awareness" },
   { label: "Contact", href: "/contact" },

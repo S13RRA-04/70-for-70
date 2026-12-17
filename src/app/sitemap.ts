@@ -12,6 +12,7 @@ import { getBikeBuildLastUpdated } from "@/lib/content/building-the-bike";
 import { isOrgLive } from "@/lib/launch-gate";
 import { getVoiceGallery } from "@/lib/data/voices";
 import { participantLandingPages, RESOURCE_PARTNERS_PATH } from "@/lib/content/resource-partners";
+import { MISSION_BRIEF_ISSUES, MISSION_BRIEF_ISSUES_PATH, issuePath } from "@/lib/content/mission-brief-issues";
 
 const ORG_ROUTES = [
   "", "/about", "/mission", "/resources", "/veteran-brands", "/crisis",
@@ -23,6 +24,7 @@ const ORG_ROUTES = [
   "/voices/talent", "/voices/talent/recording-guide", "/voices/talent/permissions",
   "/roots", "/resources/check-in", "/volunteer", "/ambassadors", "/founding-team",
   "/resource-partners", "/resource-partners/kit", "/newsletter", "/speaking",
+  MISSION_BRIEF_ISSUES_PATH, ...MISSION_BRIEF_ISSUES.map(issuePath),
 ];
 
 /**
