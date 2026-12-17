@@ -498,14 +498,7 @@
   --color-foreground: var(--foreground);
 
   --font-display: var(--font-anton);
-  /* "22 Brush" — the org's hand-painted face, only on the major worn-print
-     headlines (`text-worn font-brand`). Anton is the fallback so any glyph
-     22 Brush lacks (accented letters etc.) still renders. */
-  --font-brand: var(--font-22-brush), var(--font-anton);
-  /* "22 STAGE" — block display face. `font-stage` (Solid) is the
-     professional alternative to 22 Brush; `font-stage-worn` (Distressed) is
-     STAGES For the 22's headline face. Caps-only by design. */
-  --font-stage: var(--font-22-stage), var(--font-anton);
+  /* "22 STAGE Distressed" — STAGES For the 22's headline face. */
   --font-stage-worn: var(--font-22-stage-distressed), var(--font-anton);
   --font-sans: var(--font-public-sans);
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
@@ -615,14 +608,6 @@ body {
     -webkit-text-stroke: 3px var(--color-jet);
     paint-order: stroke fill;
     text-shadow: 4px 4px 0 rgb(17 17 17 / 0.12);
-  }
-
-  /* Worn-print speckle knocked out of large Anton headlines. */
-  .text-worn {
-    -webkit-mask-image: url(/brand/worn-mask.png);
-    mask-image: url(/brand/worn-mask.png);
-    -webkit-mask-size: 600px 600px;
-    mask-size: 600px 600px;
   }
 
   /* Tracked-caps label — eyebrows, stat captions, meta. */

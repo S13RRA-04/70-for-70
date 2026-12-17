@@ -68,7 +68,6 @@ function StateResourcesView({ state, items }: { state: USStateGridEntry; items: 
   return (
     <>
       <PageHero
-        face="stage"
         pillar="connection"
         eyebrow="Resources by state"
         title={`Resources in ${state.name}`}
@@ -109,7 +108,6 @@ function StateResourcesView({ state, items }: { state: USStateGridEntry; items: 
       </section>
 
       <CTASection
-        face="stage"
         eyebrow="Know a good one?"
         title={`Submit a ${state.name} resource`}
         description="Suggest a nonprofit, government or official veteran or first-responder program. Every submission is reviewed before it's added."

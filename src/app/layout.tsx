@@ -59,37 +59,10 @@ const instrumentSerif = Instrument_Serif({
 });
 
 /**
- * "22 Brush" — the org's own hand-painted display face (A–Z, 0–9, the
- * punctuation headlines use; lowercase maps to capitals). Used only on the
- * major worn-print headlines via `font-brand` (`--font-brand` in
- * globals.css); Anton stays the global heading face and is the fallback for
- * characters 22 Brush lacks. Source + rebuild script live outside the repo
- * in the brand folder; replace the woff2 to update it.
+ * "22 STAGE Distressed" — STAGES For the 22's headline face
+ * (`font-stage-worn`; caps only, lowercase draws as capitals). Not
+ * preloaded; only that campaign's pages use it.
  */
-const brush = localFont({
-  src: "./fonts/22-Brush-Regular.woff2",
-  variable: "--font-22-brush",
-  weight: "400",
-  style: "normal",
-  display: "swap",
-});
-
-/**
- * "22 STAGE" — the org's block display face, in two cuts (caps only;
- * lowercase draws as capitals; Latin-1 plus ≠). Solid is the professional
- * alternative to 22 Brush wherever hand-painted brush reads wrong — crisis,
- * resources, legal, financial, remembrance (`font-stage`, opted into via the
- * shared headings' `face="stage"`). Distressed is STAGES For the 22's
- * headline face (`font-stage-worn`); not preloaded, only that page uses it.
- */
-const stageSolid = localFont({
-  src: "./fonts/22-STAGE-Solid.woff2",
-  variable: "--font-22-stage",
-  weight: "400",
-  style: "normal",
-  display: "swap",
-});
-
 const stageDistressed = localFont({
   src: "./fonts/22-STAGE-Distressed.woff2",
   variable: "--font-22-stage-distressed",
@@ -187,7 +160,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-property={mode}
       data-scroll-behavior="smooth"
-      className={`${anton.variable} ${publicSans.variable} ${instrumentSerif.variable} ${brush.variable} ${stageSolid.variable} ${stageDistressed.variable} h-full antialiased`}
+      className={`${anton.variable} ${publicSans.variable} ${instrumentSerif.variable} ${stageDistressed.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col text-jet">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(ORGANIZATION_JSON_LD)} />

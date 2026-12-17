@@ -68,7 +68,6 @@ export default async function TransparencyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(BREADCRUMB_JSON_LD)} />
 
       <PageHero
-        face="stage"
         pillar="impact"
         eyebrow="Transparency"
         title="How the mission handles money, partnerships, and trust"
@@ -361,7 +360,6 @@ export default async function TransparencyPage() {
       </section>
 
       <CTASection
-        face="stage"
         title="See the Numbers for Yourself"
         buttons={[
           { label: "Explore the Network", href: "/network" },

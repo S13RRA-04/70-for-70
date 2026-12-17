@@ -3,7 +3,7 @@ import { PILLAR_TEXT, getOrgPillar, pillarEyebrow, type Pillar } from "@/lib/pil
 
 /**
  * Inner-page opener for org pages — the homepage's section-header treatment
- * scaled up to a page H1: tracked pillar eyebrow, worn Anton headline in
+ * scaled up to a page H1: tracked pillar eyebrow, Anton headline in
  * navy, calm body intro, optional actions/aside. Sits on the paper grain
  * (no fill) with the brush-stroke edge art on wide screens only.
  */
@@ -18,7 +18,6 @@ export function PageHero({
   wide = false,
   id,
   className,
-  face = "brush",
 }: {
   /** Page-specific label. On a mission-pillar page it follows the pillar's own "01 · Connection" prefix, which PageHero adds — don't repeat it here. */
   eyebrow?: string;
@@ -36,13 +35,6 @@ export function PageHero({
   /** Anchor id for in-page links (e.g. /about#founders-story). */
   id?: string;
   className?: string;
-  /**
-   * Headline face. "brush" (default) is the hand-painted 22 Brush with worn
-   * print; "stage" is the clean 22 STAGE Solid block face — for pages where
-   * the brush reads as unprofessional (crisis, resources, legal, financial,
-   * remembrance).
-   */
-  face?: "brush" | "stage";
 }) {
   // Every pillar page names its pillar the same way, so a visitor always
   // knows which of the three they're in.
@@ -70,9 +62,7 @@ export function PageHero({
           <h1
             className={cn(
               "text-balance uppercase text-navy",
-              face === "stage"
-                ? "font-stage text-[clamp(38px,5vw,72px)] leading-[1.02]"
-                : "text-worn font-brand text-[clamp(48px,6.4vw,92px)] leading-[0.95]",
+              "font-display text-[clamp(48px,6.4vw,92px)] leading-[0.95]",
             )}
           >
             {title}

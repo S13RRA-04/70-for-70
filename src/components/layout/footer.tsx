@@ -22,6 +22,12 @@ export function Footer({ awarenessMonth = false }: { awarenessMonth?: boolean })
           </div>
           <p className="mt-3 max-w-sm text-base text-mist">{ORG_TAGLINE}</p>
           <p className="label-caps mt-3 text-xs text-mist">Connection · Mobilization · Impact</p>
+          <Link
+            href="/ambassadors"
+            className="mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border-2 border-white/70 px-4 text-sm font-bold text-white transition-colors hover:border-white hover:bg-white/10"
+          >
+            Become an ambassador <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
         {ORG_PILLARS.map((pillar) => (

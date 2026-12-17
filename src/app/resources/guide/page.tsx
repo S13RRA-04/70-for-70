@@ -16,7 +16,6 @@ export default async function ResourceGuidePage() {
   return (
     <>
       <PageHero
-        face="stage"
         pillar="connection"
         title="Help me figure it out"
         description="A few private, non-clinical questions. Your answers stay in this browser and are never submitted."

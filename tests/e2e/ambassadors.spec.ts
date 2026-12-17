@@ -5,6 +5,7 @@ test.describe("ambassador recruitment", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     await expect(page.getByRole("link", { name: "Become an ambassador in your community" })).toHaveAttribute("href", "/ambassadors");
+    await expect(page.getByRole("contentinfo").getByRole("link", { name: "Become an ambassador" })).toHaveAttribute("href", "/ambassadors");
     await page.getByRole("button", { name: "Get Involved" }).click();
     await page.getByLabel("Get Involved").getByRole("link", { name: "Ambassadors" }).click();
     await expect(page).toHaveURL(/\/ambassadors$/);

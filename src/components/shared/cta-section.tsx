@@ -18,20 +18,12 @@ export function CTASection({
   description,
   buttons,
   tone = "dark",
-  face = "brush",
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   buttons: CTASectionButton[];
   tone?: "dark" | "light";
-  /**
-   * Headline face. "brush" (default) is the hand-painted 22 Brush with worn
-   * print; "stage" is the clean 22 STAGE Solid block face — for pages where
-   * the brush reads as unprofessional (crisis, resources, legal, financial,
-   * remembrance).
-   */
-  face?: "brush" | "stage";
 }) {
   const dark = tone === "dark";
   return (
@@ -55,9 +47,7 @@ export function CTASection({
         <h2
           className={cn(
             "text-balance uppercase",
-            face === "stage"
-              ? "font-stage text-[clamp(30px,3.9vw,50px)] leading-[1.05]"
-              : "text-worn font-brand text-[clamp(40px,5vw,64px)] leading-none",
+            "font-display text-[clamp(40px,5vw,64px)] leading-none",
             !dark && "text-navy",
           )}
         >
