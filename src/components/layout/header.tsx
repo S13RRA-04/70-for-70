@@ -73,6 +73,7 @@ export function Header({ awarenessMonth = false }: { awarenessMonth?: boolean })
         </Link>
 
         <div className="hidden items-center gap-5 xl:flex 2xl:gap-6">
+          {/* Tight at xl (1280px): letter-spacing opens up at 2xl, where there is room. */}
           <nav aria-label="Primary" className="flex items-center gap-4 2xl:gap-6">
             {navLinks.map((entry) => {
               if (isNavGroup(entry)) {
@@ -138,7 +139,7 @@ export function Header({ awarenessMonth = false }: { awarenessMonth?: boolean })
                   key={entry.href}
                   href={entry.href}
                   className={cn(
-                    "whitespace-nowrap border-b-2 border-transparent py-3 text-[13px] font-bold uppercase tracking-[0.14em] text-jet transition-colors hover:text-help",
+                    "whitespace-nowrap border-b-2 border-transparent py-3 text-[13px] font-bold uppercase tracking-[0.1em] text-jet transition-colors hover:text-help 2xl:tracking-[0.14em]",
                     pathname === entry.href && "border-navy text-navy",
                   )}
                   aria-current={pathname === entry.href ? "page" : undefined}
@@ -263,7 +264,7 @@ function NavDropdown({
         aria-controls={panelId}
         onClick={() => onOpenChange(!open)}
         className={cn(
-          "flex items-center gap-1 whitespace-nowrap border-b-2 border-transparent py-3 text-[13px] font-bold uppercase tracking-[0.14em] text-jet transition-colors hover:text-help",
+          "flex items-center gap-1 whitespace-nowrap border-b-2 border-transparent py-3 text-[13px] font-bold uppercase tracking-[0.1em] text-jet transition-colors hover:text-help 2xl:tracking-[0.14em]",
           (isActive || open) && cn(activeBorder, "text-navy"),
         )}
       >
