@@ -3,8 +3,8 @@ import { INVOLVEMENT_LANES, type InvolvementLane } from "@/lib/content/get-invol
 import { cn } from "@/lib/utils";
 
 /**
- * "Which is right for you?" — the Volunteer and Founding Team lanes side by
- * side. The current page's lane is marked "You're here" and links to its
+ * "Which is right for you?" — the Volunteer, Ambassador, and Founding Team
+ * lanes side by side. The current page's lane is marked "You're here" and links to its
  * own form; the other links across.
  */
 export function InvolvementLanes({ current, formAnchor }: { current: InvolvementLane["id"]; formAnchor: string }) {
@@ -14,7 +14,7 @@ export function InvolvementLanes({ current, formAnchor }: { current: Involvement
         <h2 id="lanes-h" className="font-display text-[clamp(26px,3vw,36px)] uppercase leading-none text-navy">
           Which is right for you?
         </h2>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {INVOLVEMENT_LANES.map((lane) => {
             const isCurrent = lane.id === current;
             return (

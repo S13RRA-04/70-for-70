@@ -1,11 +1,13 @@
 /**
- * The two ways to give time to For The 22, defined side by side so the
- * Volunteer and Founding Team pages never overlap. Volunteer = flexible,
- * as-available help. Founding Team = a defined role with a set weekly
- * commitment (or as-needed advising). Shown on both pages.
+ * The three ways to give time to For The 22, defined side by side so the
+ * Volunteer, Ambassador, and Founding Team pages never overlap. Volunteer =
+ * flexible, as-available help. Ambassador = an ongoing presence for the
+ * mission in your own community, on your own schedule. Founding Team = a
+ * defined role with a set weekly commitment (or as-needed advising). Shown
+ * on all three pages.
  */
 export interface InvolvementLane {
-  id: "volunteer" | "founding-team";
+  id: "volunteer" | "ambassador" | "founding-team";
   title: string;
   tagline: string;
   href: string;
@@ -25,6 +27,18 @@ export const INVOLVEMENT_LANES: readonly InvolvementLane[] = [
       { label: "How to start", value: "Tell us what you'd like to help with." },
     ],
     cta: "Volunteer",
+  },
+  {
+    id: "ambassador",
+    title: "Ambassador",
+    tagline: "Represent where you live",
+    href: "/ambassadors",
+    points: [
+      { label: "Time", value: "Ongoing, on your own schedule." },
+      { label: "What you do", value: "Share resources, open local doors, and rally your community around the campaigns." },
+      { label: "How to start", value: "Apply, then a short conversation with Cody." },
+    ],
+    cta: "Become an ambassador",
   },
   {
     id: "founding-team",

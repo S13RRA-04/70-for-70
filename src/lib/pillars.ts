@@ -74,6 +74,7 @@ export const ORG_PILLARS: readonly OrgPillar[] = [
     hub: { label: "Campaigns", href: "/campaigns" },
     more: [
       { label: "Volunteer", href: "/volunteer" },
+      { label: "Ambassadors", href: "/ambassadors" },
       { label: "Founding Team", href: "/founding-team" },
       { label: "Partners & network", href: "/network" },
       { label: "Awareness calendar", href: "/awareness" },
