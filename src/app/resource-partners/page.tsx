@@ -7,6 +7,7 @@ import {
   AUDIENCE_LINKS,
   GENERAL_AUDIENCE_LINK,
   KIT_CONTENTS,
+  NETWORK_PARTICIPANTS,
   PARTICIPATION_LEVELS,
   RESOURCE_NETWORK_NAME,
   RESOURCE_NETWORK_PRIVACY,
@@ -106,6 +107,30 @@ export default async function ResourcePartnersPage() {
               </li>
             ))}
           </ul>
+          {NETWORK_PARTICIPANTS.length > 0 && (
+            <div className="flex flex-col gap-4 rounded-xl border border-help/30 bg-white p-6">
+              <h3 id="participants-h" className="font-display text-[24px] uppercase leading-none text-navy">
+                Participating organizations
+              </h3>
+              <ul aria-labelledby="participants-h" className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+                {NETWORK_PARTICIPANTS.map((participant) => (
+                  <li key={participant.slug} className="flex flex-col">
+                    {participant.url ? (
+                      <a href={participant.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-navy underline underline-offset-2 hover:text-help">
+                        {participant.name}
+                      </a>
+                    ) : (
+                      <span className="font-semibold text-navy">{participant.name}</span>
+                    )}
+                    <span className="text-sm text-muted">
+                      {participant.type} · {participant.area}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-muted">Listed with each organization&apos;s permission. Participation is not an endorsement by either party.</p>
+            </div>
+          )}
         </Container>
       </section>
 

@@ -28,6 +28,11 @@ test.describe("Resource Access Network", () => {
     await expect(form.getByLabel(/may name our organization publicly/)).not.toBeChecked();
   });
 
+  test("organization pages exist only for approved participants", async ({ page }) => {
+    const response = await page.goto("/resource-partners/not-a-participant");
+    expect(response?.status()).toBe(404);
+  });
+
   test("audience links open a pre-filtered directory", async ({ page }) => {
     await page.goto("/resources?who=fire&utm_source=ran&utm_medium=qr&utm_campaign=fire");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

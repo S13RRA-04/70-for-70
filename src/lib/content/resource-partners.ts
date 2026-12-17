@@ -192,6 +192,48 @@ export function displayUrl(siteUrl: string, link: AudienceLink): string {
 }
 
 /* ---------------------------------------------------------------------------
+ * Participating organizations
+ *
+ * Add an organization ONLY after it has said yes, in writing, to being named
+ * (the enrollment form's "may name our organization publicly" box, or an
+ * email). The list renders nothing while empty.
+ *
+ * `landingPage: true` also publishes /resource-partners/<slug>, a page for
+ * that organization's people with its name on it. That needs its own
+ * explicit approval: the organization should see the page before it is
+ * shared. `slug` doubles as the kit's partner code (?partner=<slug>), so QR
+ * scans from its materials are counted under the same name. Never rename a
+ * slug after materials are printed.
+ * ------------------------------------------------------------------------- */
+
+export interface NetworkParticipant {
+  slug: string;
+  name: string;
+  /** One of RESOURCE_PARTNER_ORG_TYPES. */
+  type: string;
+  area: string;
+  url?: string;
+  /** YYYY-MM-DD. */
+  joined: string;
+  /** Publish /resource-partners/<slug>. Needs the organization's explicit approval. */
+  landingPage?: boolean;
+  /** For the landing page: who its people are, as AUDIENCE_LINKS / STATE_LINKS ids, most relevant first. */
+  audiences?: readonly string[];
+  /** For the landing page: "personnel and their families", "members", "students", ... */
+  peopleLabel?: string;
+}
+
+export const NETWORK_PARTICIPANTS: readonly NetworkParticipant[] = [];
+
+export function getParticipant(slug: string): NetworkParticipant | undefined {
+  return NETWORK_PARTICIPANTS.find((participant) => participant.slug === slug);
+}
+
+export function participantLandingPages(): NetworkParticipant[] {
+  return NETWORK_PARTICIPANTS.filter((participant) => participant.landingPage);
+}
+
+/* ---------------------------------------------------------------------------
  * Privacy commitments
  * ------------------------------------------------------------------------- */
 

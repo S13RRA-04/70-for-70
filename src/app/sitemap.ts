@@ -11,6 +11,7 @@ import { getJournalEntries } from "@/lib/data/journal";
 import { getBikeBuildLastUpdated } from "@/lib/content/building-the-bike";
 import { isOrgLive } from "@/lib/launch-gate";
 import { getVoiceGallery } from "@/lib/data/voices";
+import { participantLandingPages, RESOURCE_PARTNERS_PATH } from "@/lib/content/resource-partners";
 
 const ORG_ROUTES = [
   "", "/about", "/mission", "/resources", "/veteran-brands", "/crisis",
@@ -57,6 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...(HAS_LISTED_AUCTION_ITEMS ? [{ url: `${SITE_URL}/campaigns/stages/auction` }] : []),
     ...PREMIERES.map((premiere) => ({ url: `${SITE_URL}${TRI_PAGE_PATH}/premiere/${premiere.slug}` })),
+    ...participantLandingPages().map((participant) => ({ url: `${SITE_URL}${RESOURCE_PARTNERS_PATH}/${participant.slug}` })),
     ...voices.map((voice) => ({ url: `${SITE_URL}/voices/${voice.slug}`, lastModified: new Date(`${voice.publishedOn}T00:00:00Z`) })),
     ...liveEvents.map((event) => ({
       url: `${SITE_URL}/campaigns/stages/${event.slug}`,
