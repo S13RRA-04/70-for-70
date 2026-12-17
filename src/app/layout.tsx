@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Anton, Instrument_Serif, Public_Sans } from "next/font/google";
-import localFont from "next/font/local";
 import {
   CONTACT_EMAIL,
   ORG_SUPPORTING_STATEMENT,
@@ -57,21 +56,6 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
   preload: false,
 });
-
-/**
- * "22 STAGE Distressed" — STAGES For the 22's headline face
- * (`font-stage-worn`; caps only, lowercase draws as capitals). Not
- * preloaded; only that campaign's pages use it.
- */
-const stageDistressed = localFont({
-  src: "./fonts/22-STAGE-Distressed.woff2",
-  variable: "--font-22-stage-distressed",
-  weight: "400",
-  style: "normal",
-  display: "swap",
-  preload: false,
-});
-
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = SITE_URL;
@@ -160,7 +144,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-property={mode}
       data-scroll-behavior="smooth"
-      className={`${anton.variable} ${publicSans.variable} ${instrumentSerif.variable} ${stageDistressed.variable} h-full antialiased`}
+      className={`${anton.variable} ${publicSans.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col text-jet">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(ORGANIZATION_JSON_LD)} />
