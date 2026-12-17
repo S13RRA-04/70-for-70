@@ -23,8 +23,9 @@ test.describe("Resource Access Network", () => {
 
     const form = page.locator("#enroll form");
     await expect(form.getByLabel(/Organization type/)).toBeVisible();
-    await form.getByRole("button", { name: "Join the network" }).click();
-    await expect(form.getByText("Organization name is required")).toBeVisible();
+    // Submit stays disabled until Turnstile is solved where it is configured, so only check it is there.
+    await expect(form.getByRole("button", { name: "Join the network" })).toBeVisible();
+    await expect(form.getByLabel(/may name our organization publicly/)).not.toBeChecked();
   });
 
   test("audience links open a pre-filtered directory", async ({ page }) => {
@@ -40,6 +41,8 @@ test.describe("Resource Access Network", () => {
     await expect(page.locator('[data-kit-sheet="cards"] > div')).toHaveCount(10);
     await expect(page.locator('[data-kit-sheet="qr-sheet"] li')).toHaveCount(12);
     await expect(page.locator("#copy")).toContainText("utm_source=ran-madison-fire");
+    await expect(page.locator("#graphics canvas")).toHaveCount(2);
+    await expect(page.getByRole("button", { name: "Download PNG (1920 × 1080)" })).toBeEnabled();
 
     // A malformed partner code is dropped, not echoed.
     await page.goto("/resource-partners/kit?partner=%3Cscript%3E");

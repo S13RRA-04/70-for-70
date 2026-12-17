@@ -108,6 +108,7 @@ export const KIT_CONTENTS: readonly { title: string; body: string }[] = [
   { title: "Awareness poster", body: "Letter-size poster for breakrooms, lobbies, and common areas, with a QR code to the directory." },
   { title: "Pocket resource cards", body: "Business-card size, ten to a sheet. A general card plus versions for each audience you serve." },
   { title: "Audience QR sheet", body: "Every audience link on one page, for bulletin boards, binders, and briefings." },
+  { title: "Social & signage graphics", body: "A square social media graphic and a widescreen slide for lobby screens, each with its own QR code." },
   { title: "Ready-to-send copy", body: "Announcement email, social post, and website text you can paste and send." },
   { title: "Website link", body: "A link and badge for your website or intranet that opens the directory, pre-filtered if you like." },
   { title: "Audience-specific links", body: "Direct links to resources for officers, firefighters, veterans, families, and more." },
@@ -169,7 +170,7 @@ export function parsePartnerCode(raw: string | string[] | undefined): string | n
   return /^[a-z0-9][a-z0-9-]{0,39}$/.test(value) ? value : null;
 }
 
-export type KitMedium = "qr" | "web" | "email" | "social" | "widget";
+export type KitMedium = "qr" | "web" | "email" | "social" | "widget" | "signage";
 
 /**
  * The URL a QR code or printed link opens. Counted only in aggregate: the

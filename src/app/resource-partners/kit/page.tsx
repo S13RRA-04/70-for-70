@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Container } from "@/components/shared/container";
 import { CopyButton } from "@/components/shared/copy-button";
 import { KitPrintButton } from "@/components/resource-partners/kit-print-button";
-import { QrCode } from "@/components/resource-partners/qr-code";
+import { KitGraphic } from "@/components/resource-partners/kit-graphic";
+import { QrCode, qrMatrix } from "@/components/resource-partners/qr-code";
 import {
   ALL_KIT_LINKS,
   KIT_COPY,
@@ -198,6 +199,34 @@ ${widgetHidden}
 
       {/* Copy & web (screen only) */}
       <Container className="mt-16 flex flex-col gap-10 print:hidden">
+        <section id="graphics" aria-labelledby="graphics-h" className="scroll-mt-24 flex flex-col gap-6">
+          <div className="flex flex-col gap-2">
+            <h2 id="graphics-h" className={sectionHeading}>
+              Social &amp; signage graphics
+            </h2>
+            <p className="max-w-3xl text-copy">
+              A square graphic for social posts and a widescreen slide for lobby screens and digital signage. Both use the audience and partner code
+              chosen above.
+            </p>
+          </div>
+          <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.6fr]">
+            <KitGraphic
+              kind="social"
+              headline={audience.cardLabel}
+              url={displayUrl(SITE_URL, audience)}
+              qr={qrMatrix(trackedLinkUrl(SITE_URL, audience, { partner, medium: "social" }))}
+              fileName={`for-the-22-${audience.id}-social.png`}
+            />
+            <KitGraphic
+              kind="signage"
+              headline={audience.cardLabel}
+              url={displayUrl(SITE_URL, audience)}
+              qr={qrMatrix(trackedLinkUrl(SITE_URL, audience, { partner, medium: "signage" }))}
+              fileName={`for-the-22-${audience.id}-signage.png`}
+            />
+          </div>
+        </section>
+
         <section id="copy" aria-labelledby="copy-h" className="scroll-mt-24 flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <h2 id="copy-h" className={sectionHeading}>
@@ -250,7 +279,7 @@ ${widgetHidden}
         </section>
 
         <p className="text-sm text-muted">
-          Need printed cards, digital signage sizes, or a version for an audience we don&apos;t list?{" "}
+          Need printed cards or a version for an audience we don&apos;t list?{" "}
           <Link href={`${RESOURCE_PARTNERS_PATH}#enroll`} className="font-semibold text-help underline underline-offset-2 hover:text-help-dark">
             Join the network
           </Link>{" "}

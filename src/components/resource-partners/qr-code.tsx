@@ -5,6 +5,17 @@ import { create } from "qrcode/lib/core/qrcode";
  * size and ships no client JS. Error correction "M" survives a scuffed card
  * while keeping modules large enough for small prints.
  */
+export interface QrMatrix {
+  size: number;
+  /** Row-major "1"/"0" per module — a compact, serializable prop for client canvases. */
+  bits: string;
+}
+
+export function qrMatrix(value: string): QrMatrix {
+  const { size, data } = create(value, { errorCorrectionLevel: "M" }).modules;
+  return { size, bits: Array.from(data, (cell) => (cell ? "1" : "0")).join("") };
+}
+
 export function QrCode({ value, label, className }: { value: string; label: string; className?: string }) {
   const { size, data } = create(value, { errorCorrectionLevel: "M" }).modules;
   const quiet = 2;
