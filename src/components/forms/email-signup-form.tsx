@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { controlClassName, fieldA11yProps, FormError, FormSubmitButton, HoneypotField } from "@/components/forms/form-parts";
 import { TurnstileWidget } from "@/components/forms/turnstile-widget";
 import { useFormSubmit } from "@/components/forms/use-form-submit";
@@ -22,6 +23,10 @@ export function EmailSignupForm({
   tone?: "dark" | "light";
   idleLabel?: string;
 }) {
+  // Generated ids, so the form can appear more than once on a page.
+  const uid = useId();
+  const firstNameId = `${uid}-firstName`;
+  const emailId = `${uid}-email`;
   const { status, errorMessage, fieldErrors, setTurnstileToken, turnstileRef, handleSubmit, submitDisabled } =
     useFormSubmit({
       endpoint: "/api/subscribe",
@@ -42,43 +47,43 @@ export function EmailSignupForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex w-full flex-wrap items-start gap-3 sm:w-auto">
-      <HoneypotField id="signup-companyWebsite" />
+      <HoneypotField id={`${uid}-companyWebsite`} />
 
       <div className="flex w-full flex-col gap-1 sm:w-36">
-        <label className="sr-only" htmlFor="signup-firstName">
+        <label className="sr-only" htmlFor={firstNameId}>
           First Name
         </label>
         <input
-          id="signup-firstName"
+          id={firstNameId}
           name="firstName"
           type="text"
           placeholder="First name"
           required
           className={controlClassName(INPUT_BASE, fieldErrors.firstName)}
-          {...fieldA11yProps("signup-firstName", fieldErrors.firstName)}
+          {...fieldA11yProps(firstNameId, fieldErrors.firstName)}
         />
         {fieldErrors.firstName && (
-          <p id="signup-firstName-error" role="alert" className="text-xs font-medium text-red-700">
+          <p id={`${firstNameId}-error`} role="alert" className="text-xs font-medium text-red-700">
             {fieldErrors.firstName}
           </p>
         )}
       </div>
 
       <div className="flex w-full flex-col gap-1 sm:w-52">
-        <label className="sr-only" htmlFor="signup-email">
+        <label className="sr-only" htmlFor={emailId}>
           Email
         </label>
         <input
-          id="signup-email"
+          id={emailId}
           name="email"
           type="email"
           placeholder="Email address"
           required
           className={controlClassName(INPUT_BASE, fieldErrors.email)}
-          {...fieldA11yProps("signup-email", fieldErrors.email)}
+          {...fieldA11yProps(emailId, fieldErrors.email)}
         />
         {fieldErrors.email && (
-          <p id="signup-email-error" role="alert" className="text-xs font-medium text-red-700">
+          <p id={`${emailId}-error`} role="alert" className="text-xs font-medium text-red-700">
             {fieldErrors.email}
           </p>
         )}

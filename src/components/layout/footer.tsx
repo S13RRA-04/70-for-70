@@ -28,6 +28,12 @@ export function Footer({ awarenessMonth = false }: { awarenessMonth?: boolean })
           >
             Become an ambassador <span aria-hidden="true">→</span>
           </Link>
+          <p className="mt-4 text-sm text-mist">
+            <Link href="/newsletter" className="font-semibold text-white underline underline-offset-2 hover:no-underline">
+              Get the Mission Brief
+            </Link>
+            , our email update about once a month.
+          </p>
         </div>
 
         {ORG_PILLARS.map((pillar) => (

@@ -13,7 +13,7 @@ export interface PrivacySection {
 }
 
 // Noon UTC avoids the date shifting a day in timezones behind/ahead of UTC.
-export const PRIVACY_LAST_UPDATED = "2026-08-24T18:00:00Z";
+export const PRIVACY_LAST_UPDATED = "2026-12-17T18:00:00Z";
 
 export const PRIVACY_SECTIONS: PrivacySection[] = [
   {
@@ -30,6 +30,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     body: [
       "General contact form (/contact): name, organization, email, phone (optional), the topic you select, and your message.",
       "Resource submissions: the resource details and contact information you provide when submitting a resource for review.",
+      "Email updates: your first name and email address when you sign up for the Mission Brief or a campaign's updates.",
       "Administrator accounts: site administrators sign in with an email and password to manage the site. This is not available to, or used by, site visitors.",
       "Server logs: like most websites, our hosting infrastructure processes IP addresses transiently to serve requests and to rate-limit form submissions against spam and abuse. We do not maintain a database table of visitor IP addresses.",
       "Aggregate traffic analytics: we use Cloudflare Web Analytics to understand overall site traffic — approximate page views, unique visits, referring sites, and general geography (country-level) and device type. It is cookieless and does not use any persistent identifier to track you individually or across other websites; we cannot identify who visited from this data. We do not use advertising cookies. The only cookie this site sets is a session cookie for administrator sign-in.",
@@ -40,6 +41,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     heading: "How We Use Information",
     body: [
       "To respond to general inquiries.",
+      "To send the updates you signed up for, and nothing else. You can unsubscribe at any time by replying to any update or contacting us.",
       "To review and, where appropriate, publish submitted resources.",
       "To protect the site and its forms from spam and abuse.",
     ],
@@ -50,7 +52,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     body: [
       "Supabase: our database, authentication, and hosting infrastructure provider. Form submissions and administrator accounts are stored in Supabase.",
       "Cloudflare: in addition to hosting this site, Cloudflare provides the aggregate, cookieless traffic analytics described above (Cloudflare Web Analytics).",
-      "We do not currently use an email delivery provider. If we add one, we'll update this policy first.",
+      "Resend: delivers this site's email, including confirmation messages for some forms and the updates you sign up for. It receives your name and email address only to send those messages.",
     ],
   },
   {
