@@ -60,6 +60,8 @@ export const ORG_PILLARS: readonly OrgPillar[] = [
       { label: "Crisis support", href: "/crisis" },
       { label: "First responder support", href: "/crisis#first-responders" },
       { label: "Resource standards", href: "/standards" },
+      // For organizations: the free program for sharing the directory.
+      { label: "Resource partners", href: "/resource-partners" },
       // The published Voices messages. Taking part (the talent portal) is
       // under Get Involved → Initiatives.
       { label: "Voices For The 22", href: "/voices" },

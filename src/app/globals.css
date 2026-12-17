@@ -1022,3 +1022,27 @@ body {
     background: #fff !important;
   }
 }
+
+/*
+ * The Resource Access Network kit (/resource-partners/kit): each sheet is
+ * sized in inches for letter paper with 0.5in margins (a named page, so no
+ * other page's print margins change) and starts on a new page. A sheet's own
+ * print button sets .kit-print-one so only that sheet prints.
+ */
+@page kit {
+  size: letter;
+  margin: 0.5in;
+}
+@media print {
+  [data-kit-sheet] {
+    page: kit;
+    break-after: page;
+    break-inside: avoid;
+    margin: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body.kit-print-one [data-kit-sheet]:not([data-kit-print-target]) {
+    display: none !important;
+  }
+}

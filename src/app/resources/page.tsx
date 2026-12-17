@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { Container } from "@/components/shared/container";
 import { PageHero } from "@/components/shared/page-hero";
@@ -51,6 +52,13 @@ export default async function ResourcesPage() {
             <a href={SUBMIT_HREF} className="inline-flex min-h-11 items-center justify-center rounded-[4px] border-[1.5px] border-white px-[18px] text-sm font-bold tracking-[1px] text-white hover:bg-white/10">
               SUBMIT A RESOURCE
             </a>
+            <p className="mt-2 border-t border-white/20 pt-4 text-[15px] text-mist">
+              Serve veterans or first responders?{" "}
+              <Link href="/resource-partners" className="font-semibold text-white underline underline-offset-2 hover:no-underline">
+                Share this directory with your people
+              </Link>{" "}
+              through our free Resource Access Network.
+            </p>
           </div>
         </Container>
       </section>
