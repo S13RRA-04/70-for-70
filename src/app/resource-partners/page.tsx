@@ -34,7 +34,7 @@ export const metadata = pageMetadata({
 
 const btn = "inline-flex min-h-12 items-center justify-center gap-2 rounded-[4px] border-2 px-6 text-[15px] font-bold";
 const sectionHeading = "font-display text-[clamp(30px,3.6vw,44px)] uppercase leading-none text-navy";
-const eyebrow = "label-caps text-xs text-help";
+const eyebrow = "label-caps text-xs text-olive";
 
 export default async function ResourcePartnersPage() {
   const resourceCount = await getActiveResourceCount();
@@ -42,10 +42,10 @@ export default async function ResourcePartnersPage() {
 
   return (
     <>
-      <PageHero pillar="connection" eyebrow={RESOURCE_NETWORK_NAME} title={RESOURCE_PARTNERS_HEADLINE} description={RESOURCE_PARTNERS_LEAD}>
+      <PageHero pillar="mobilization" eyebrow={RESOURCE_NETWORK_NAME} title={RESOURCE_PARTNERS_HEADLINE} description={RESOURCE_PARTNERS_LEAD}>
         <div className="flex flex-col gap-5">
           <div className="flex flex-wrap gap-3">
-            <Link href="#enroll" className={`${btn} border-help bg-help text-white hover:bg-help-dark`}>
+            <Link href="#enroll" className={`${btn} border-olive bg-olive text-white hover:bg-olive-dark`}>
               Join the network <span aria-hidden="true">→</span>
             </Link>
             <Link href={RESOURCE_PARTNERS_KIT_PATH} className={`${btn} border-navy bg-white text-navy hover:bg-paper`}>
@@ -54,7 +54,7 @@ export default async function ResourcePartnersPage() {
           </div>
           <ul aria-label="Program terms" className="flex flex-wrap gap-2">
             {RESOURCE_NETWORK_TERMS.map((term) => (
-              <li key={term} className="rounded-full border border-help/30 bg-white px-3 py-1 text-xs font-semibold text-navy">
+              <li key={term} className="rounded-full border border-olive/30 bg-white px-3 py-1 text-xs font-semibold text-navy">
                 {term}
               </li>
             ))}
@@ -108,7 +108,7 @@ export default async function ResourcePartnersPage() {
             ))}
           </ul>
           {NETWORK_PARTICIPANTS.length > 0 && (
-            <div className="flex flex-col gap-4 rounded-xl border border-help/30 bg-white p-6">
+            <div className="flex flex-col gap-4 rounded-xl border border-olive/30 bg-white p-6">
               <h3 id="participants-h" className="font-display text-[24px] uppercase leading-none text-navy">
                 Participating organizations
               </h3>
@@ -146,7 +146,7 @@ export default async function ResourcePartnersPage() {
           </div>
           <ol className="grid gap-4 lg:grid-cols-3">
             {PARTICIPATION_LEVELS.map((level, index) => (
-              <li key={level.id} className="flex flex-col gap-3 rounded-xl border border-t-4 border-line border-t-help bg-paper p-6">
+              <li key={level.id} className="flex flex-col gap-3 rounded-xl border border-t-4 border-line border-t-olive bg-paper p-6">
                 <p className="label-caps text-xs text-muted">
                   {String(index + 1).padStart(2, "0")} · {level.commitment}
                 </p>
@@ -155,7 +155,7 @@ export default async function ResourcePartnersPage() {
                 <ul className="mt-1 flex flex-col gap-1.5">
                   {level.examples.map((example) => (
                     <li key={example} className="flex gap-2 text-sm text-copy">
-                      <span aria-hidden="true" className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-help" />
+                      <span aria-hidden="true" className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-olive" />
                       <span>{example}</span>
                     </li>
                   ))}
@@ -210,11 +210,11 @@ export default async function ResourcePartnersPage() {
               <li key={link.id}>
                 <Link
                   href={link.path}
-                  className="group flex h-full flex-col gap-1 rounded-xl border border-line bg-paper p-5 transition-colors hover:border-help"
+                  className="group flex h-full flex-col gap-1 rounded-xl border border-line bg-paper p-5 transition-colors hover:border-olive"
                 >
                   <span className="flex items-center justify-between gap-2 font-display text-[20px] uppercase leading-none text-navy">
                     {link.label}
-                    <span aria-hidden="true" className="text-help transition-transform group-hover:translate-x-0.5">
+                    <span aria-hidden="true" className="text-olive transition-transform group-hover:translate-x-0.5">
                       →
                     </span>
                   </span>
@@ -239,7 +239,7 @@ export default async function ResourcePartnersPage() {
           <ul className="flex flex-col gap-3">
             {RESOURCE_NETWORK_PRIVACY.map((item) => (
               <li key={item} className="flex gap-3 text-lg leading-relaxed text-copy">
-                <span aria-hidden="true" className="mt-[0.7em] h-2 w-2 shrink-0 rounded-full bg-help" />
+                <span aria-hidden="true" className="mt-[0.7em] h-2 w-2 shrink-0 rounded-full bg-olive" />
                 <span>{item}</span>
               </li>
             ))}
@@ -278,7 +278,7 @@ export default async function ResourcePartnersPage() {
         </Container>
       </section>
 
-      <PillarNextSteps current="connection" />
+      <PillarNextSteps current="mobilization" />
     </>
   );
 }

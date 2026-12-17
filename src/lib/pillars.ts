@@ -59,9 +59,6 @@ export const ORG_PILLARS: readonly OrgPillar[] = [
     more: [
       { label: "Crisis support", href: "/crisis" },
       { label: "First responder support", href: "/crisis#first-responders" },
-      { label: "Resource standards", href: "/standards" },
-      // For organizations: the free program for sharing the directory.
-      { label: "Resource partners", href: "/resource-partners" },
       // The published Voices messages. Taking part (the talent portal) is
       // under Get Involved → Initiatives.
       { label: "Voices For The 22", href: "/voices" },
@@ -76,6 +73,8 @@ export const ORG_PILLARS: readonly OrgPillar[] = [
     hub: { label: "Campaigns", href: "/campaigns" },
     more: [
       { label: "Volunteer", href: "/volunteer" },
+      // For organizations: the free program for sharing the resource directory.
+      { label: "Resource partners", href: "/resource-partners" },
       { label: "Ambassadors", href: "/ambassadors" },
       { label: "Founding Team", href: "/founding-team" },
       { label: "Partners & network", href: "/network" },
@@ -166,6 +165,9 @@ export const ORG_SHOP_LINKS: NavLink[] = [
 export const ORG_ABOUT_LINKS: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Mission", href: "/mission" },
+  // How the resource directory is vetted — an org policy page, so it sits
+  // with About rather than under Find Support.
+  { label: "Resource Standards", href: "/standards" },
   { label: "Press & Media", href: "/press" },
   { label: "Contact", href: "/contact" },
 ];

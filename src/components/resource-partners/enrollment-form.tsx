@@ -86,7 +86,7 @@ export function ResourcePartnerEnrollmentForm() {
 
   if (status === "success") {
     return (
-      <div role="status" className="rounded-lg border border-help/30 bg-help/10 p-6 text-navy">
+      <div role="status" className="rounded-lg border border-olive/30 bg-olive/10 p-6 text-navy">
         <p className="font-display text-xl uppercase">Welcome to the network</p>
         <p className="mt-1 text-sm text-copy">
           Thank you. We&apos;ll be in touch about printed materials and anything tailored to your organization. You can start with the digital kit right away.
@@ -189,14 +189,14 @@ export function ResourcePartnerEnrollmentForm() {
         <div className="mt-2 grid gap-2">
           {PARTICIPATION_LEVELS.map((level) => (
             <label key={level.id} className={check}>
-              <input type="radio" name="level" value={level.id} className="mt-1 accent-help" />
+              <input type="radio" name="level" value={level.id} className="mt-1 accent-olive" />
               <span>
                 <span className="font-semibold text-navy">{level.name}</span> · {level.commitment}
               </span>
             </label>
           ))}
           <label className={check}>
-            <input type="radio" name="level" value="" defaultChecked className="mt-1 accent-help" />
+            <input type="radio" name="level" value="" defaultChecked className="mt-1 accent-olive" />
             <span>Not sure yet</span>
           </label>
         </div>
@@ -207,7 +207,7 @@ export function ResourcePartnerEnrollmentForm() {
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           {POPULATIONS_SERVED.map((population) => (
             <label key={population} className={check}>
-              <input type="checkbox" name="populations" value={population} className="mt-1 accent-help" />
+              <input type="checkbox" name="populations" value={population} className="mt-1 accent-olive" />
               <span>{population}</span>
             </label>
           ))}
@@ -219,7 +219,7 @@ export function ResourcePartnerEnrollmentForm() {
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           {DISTRIBUTION_METHODS.map((method) => (
             <label key={method} className={check}>
-              <input type="checkbox" name="methods" value={method} className="mt-1 accent-help" />
+              <input type="checkbox" name="methods" value={method} className="mt-1 accent-olive" />
               <span>{method}</span>
             </label>
           ))}
@@ -237,7 +237,7 @@ export function ResourcePartnerEnrollmentForm() {
       </div>
 
       <label className={check}>
-        <input type="checkbox" name="listPublicly" value="yes" className="mt-1 accent-help" />
+        <input type="checkbox" name="listPublicly" value="yes" className="mt-1 accent-olive" />
         <span>For The 22 may name our organization publicly as a network participant. We never list anyone without this permission.</span>
       </label>
 

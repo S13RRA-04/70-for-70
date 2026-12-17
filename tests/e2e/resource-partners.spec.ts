@@ -1,11 +1,17 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Resource Access Network", () => {
-  test("is linked from the Find Support menu and the directory", async ({ page }) => {
+  test("is under Volunteer in the Get Involved menu, and linked from the directory", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
+    await page.getByRole("button", { name: "Get Involved" }).click();
+    const labels = (await page.getByLabel("Get Involved").getByRole("link").allTextContents()).map((text) => text.trim());
+    expect(labels.indexOf("Resource partners")).toBe(labels.indexOf("Volunteer") + 1);
     await page.getByRole("button", { name: "Find Support" }).click();
-    await page.getByLabel("Find Support").getByRole("link", { name: "Resource partners" }).click();
+    const findSupport = (await page.getByLabel("Find Support").getByRole("link").allTextContents()).map((text) => text.trim());
+    expect(findSupport).not.toContain("Resource partners");
+    await page.getByRole("button", { name: "Get Involved" }).click();
+    await page.getByLabel("Get Involved").getByRole("link", { name: "Resource partners" }).click();
     await expect(page).toHaveURL(/\/resource-partners$/);
     await expect(page.getByRole("heading", { level: 1, name: "Put trusted support within reach" })).toBeVisible();
 
