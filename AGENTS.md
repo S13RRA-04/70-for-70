@@ -18,8 +18,16 @@ code. **Trust `wrangler.jsonc`, `.github/workflows/deploy.yml`, and the source o
 ## Commands
 
 - `npm run dev` (Turbopack) · `lint` · `typecheck` · `build` · `start` · `preview` · `deploy` · `cf-typegen`
-- **There is no test framework** — no `test` script, no `*.test.*`/`*.spec.*`, and CI has no test step.
-  Verification is `npm run lint && npm run typecheck && npm run build`. `npm run build` is the only
+- Tests: Playwright browser tests in `tests/e2e/*.spec.ts` (`npm run test:e2e`) and a few
+  `node --test` unit tests in `tests/*.test.mjs` (`npm test`). **CI runs the e2e suite as the `e2e`
+  job in `deploy.yml`, and `deploy` has `needs: e2e` — a failing browser test blocks the production
+  deploy** (the push still lands on `master`, the site just doesn't change). Run the specs you touch
+  before pushing. Gotchas: Playwright's `webServer` starts `next dev` on 127.0.0.1:3100 (reusing one
+  already there), but Next allows only one `next dev` per project dir, so if one is already running
+  serve a build with `next start -p 3100` instead (finance-API specs then fail, since only the config's
+  server gets the test `FINANCE_API_KEY`). Never click a public form's submit in a spec: it stays
+  disabled until Turnstile is solved wherever a site key is configured.
+- Other verification is `npm run lint && npm run typecheck && npm run build`. `npm run build` is the only
   way to see every route and whether it's static (`○`) or dynamic (`ƒ`) — check it after middleware/
   host changes. Focus a single check with `npx eslint <path>` / `npx tsc --noEmit`.
 - `preview`/`deploy` emit "OpenNext is not fully compatible with Windows… use WSL" (from
@@ -27,7 +35,8 @@ code. **Trust `wrangler.jsonc`, `.github/workflows/deploy.yml`, and the source o
 
 ## Deploy
 
-- Push to `master` → `.github/workflows/deploy.yml` builds + deploys + syncs Worker secrets.
+- Push to `master` → `.github/workflows/deploy.yml` runs the browser tests, then builds + deploys +
+  syncs Worker secrets (only if the tests pass — check the run, a failed one leaves production unchanged).
   **Merging to master is a production deploy**, not an incidental git operation.
 - `wrangler.jsonc` `vars` = committed non-secret runtime config. Anything set only in the Cloudflare
   dashboard is wiped by the next deploy (this has silently broken `SITE_URL`/`WHOOP_CLIENT_ID`/
