@@ -104,7 +104,7 @@ export default async function StandardsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScriptProps(BREADCRUMB_JSON_LD)} />
       <PageHero
         face="stage"
-        pillar="connection"
+        pillar="neutral"
         eyebrow="Resource standards"
         title="How resources are reviewed"
         description={directoryDescription}
