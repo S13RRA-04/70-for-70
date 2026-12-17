@@ -7,7 +7,6 @@ import { getMissionMetrics } from "@/lib/data/mission-metrics";
 import { DONATE_LINK, ORG_TAGLINE } from "@/lib/constants";
 import { ORG_PILLARS, PILLAR_TEXT, type MissionPillar } from "@/lib/pillars";
 import { cn } from "@/lib/utils";
-import { AuctionSpotlight } from "@/components/live/auction-spotlight";
 import { GivingTuesdaySpotlight } from "@/components/campaign/giving-tuesday-spotlight";
 
 /**
@@ -141,10 +140,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Renders only while an auction is open or upcoming. */}
+      {/* Renders only around Giving Tuesday. The guitar auction lives under Shop, not here. */}
       <GivingTuesdaySpotlight />
-
-      <AuctionSpotlight />
 
       {/* Three doors — one per mission pillar. */}
       <section aria-labelledby="doors-heading" className="border-y border-line bg-white">

@@ -1,4 +1,5 @@
 import type { NavLink } from "@/types/content";
+import { HAS_LISTED_AUCTION_ITEMS } from "@/lib/content/live-auction";
 
 /**
  * The three mission pillars — the single source of truth for how the org
@@ -155,10 +156,13 @@ export function currentNavSection(pathname: string): string | null {
   return hrefs.filter((href) => isPathWithin(pathname, href)).sort((a, b) => b.length - a.length)[0] ?? null;
 }
 
-/** The top-bar "Shop" group: For The 22's own store and the veteran-owned brand directory. Outside the three pillars. */
+/** The top-bar "Shop" group: For The 22's own store, the veteran-owned brand directory, and the guitar auction while it runs. Outside the three pillars. */
 export const ORG_SHOP_LINKS: NavLink[] = [
   { label: "For The 22 Store", href: "/store" },
   { label: "Shop With Purpose", href: "/veteran-brands" },
+  // The STAGES signed-guitar auction lives here, not on the homepage. Shown only
+  // while items are listed: the auction page 404s otherwise.
+  ...(HAS_LISTED_AUCTION_ITEMS ? [{ label: "Signed Guitar Auction", href: "/campaigns/stages/auction" }] : []),
 ];
 
 /** The org nav/footer group that sits outside the three pillars. */
