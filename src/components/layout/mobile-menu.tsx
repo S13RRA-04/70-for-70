@@ -148,6 +148,7 @@ export function MobileMenu({ open, onClose, navLinks, pathname, triggerRef }: Mo
                         href={link.href}
                         className={cn(
                           "block rounded-sm px-3 py-3 text-base font-medium uppercase tracking-wide text-charcoal hover:bg-sand-light",
+                          link.nested && "ml-4 rounded-none border-l-2 border-line py-2.5 pl-4 text-sm",
                           pathname === link.href && "text-bronze",
                         )}
                         aria-current={pathname === link.href ? "page" : undefined}

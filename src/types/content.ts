@@ -6,6 +6,8 @@ export interface NavLink {
   href: string;
   /** Sub-heading this link sits under inside a dropdown (e.g. "Initiatives"). Unset links come first, ungrouped. */
   section?: string;
+  /** Rendered indented beneath the link before it (e.g. Ambassadors under Volunteer). Keep nested links directly after their parent. */
+  nested?: boolean;
 }
 
 /** A dropdown group of nav links (header desktop dropdown / mobile drawer section). */

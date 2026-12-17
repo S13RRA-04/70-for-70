@@ -23,7 +23,7 @@ export default function AwarenessCalendarPage() {
   return (
     <>
       <PageHero
-        pillar="mobilization"
+        pillar="neutral"
         eyebrow="Awareness & action"
         title="The Awareness & Action Calendar"
         description={`A year of veteran, first-responder, military-family, mental-health, and remembrance observances — curated by ${SITE_NAME}, with the dates we actually build campaigns and storytelling around called out below.`}

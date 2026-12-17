@@ -298,6 +298,7 @@ function NavDropdown({
                   aria-current={pathname === link.href ? "page" : undefined}
                   className={cn(
                     "block px-4 py-2.5 text-[15px] font-semibold text-jet transition-colors hover:bg-paper hover:text-help",
+                    link.nested && "ml-4 border-l-2 border-line py-2 pl-4 text-[14px] font-medium",
                     pathname === link.href && "text-navy underline underline-offset-4",
                   )}
                   onClick={() => onOpenChange(false)}

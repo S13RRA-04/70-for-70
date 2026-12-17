@@ -69,16 +69,16 @@ export const ORG_PILLARS: readonly OrgPillar[] = [
     number: "02",
     title: "Mobilization",
     navLabel: "Get Involved",
-    summary: "Campaigns, partners, and everyday ways to turn awareness into action.",
+    summary: "Campaigns, volunteering, and everyday ways to turn awareness into action.",
     hub: { label: "Campaigns", href: "/campaigns" },
     more: [
+      // Every way to give time, collapsed under Volunteer: organizations
+      // (Resource partners), community representatives (Ambassadors), and
+      // defined weekly roles (Founding Team).
       { label: "Volunteer", href: "/volunteer" },
-      // For organizations: the free program for sharing the resource directory.
-      { label: "Resource partners", href: "/resource-partners" },
-      { label: "Ambassadors", href: "/ambassadors" },
-      { label: "Founding Team", href: "/founding-team" },
-      { label: "Partners & network", href: "/network" },
-      { label: "Awareness calendar", href: "/awareness" },
+      { label: "Resource partners", href: "/resource-partners", nested: true },
+      { label: "Ambassadors", href: "/ambassadors", nested: true },
+      { label: "Founding Team", href: "/founding-team", nested: true },
       // Initiatives: ongoing programs, as opposed to time-bound campaigns.
       // The Voices participation side (talent portal); the messages
       // themselves are under Find Support.
@@ -165,9 +165,12 @@ export const ORG_SHOP_LINKS: NavLink[] = [
 export const ORG_ABOUT_LINKS: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Mission", href: "/mission" },
+  { label: "Partners & network", href: "/network" },
   // How the resource directory is vetted — an org policy page, so it sits
   // with About rather than under Find Support.
   { label: "Resource Standards", href: "/standards" },
   { label: "Press & Media", href: "/press" },
+  // The observances For The 22 builds campaigns and stories around: what press and partners plan against.
+  { label: "Awareness calendar", href: "/awareness" },
   { label: "Contact", href: "/contact" },
 ];

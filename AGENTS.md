@@ -68,10 +68,12 @@ One app, host-driven. `src/lib/site-mode.ts` is the single source of truth for h
   callbacks are registered on it). `*.localhost` aliases (`ruck.localhost`, `app.localhost`, …)
   satisfy the prefix match for local host testing.
 - **The org site is organized around three mission pillars** — Connection (`/resources`,
-  `/crisis`), Mobilization (`/campaigns`, incl. Tri's single page `/campaigns/tri`, `/network`
-  for partners), Impact (`/impact` incl. `#beneficiaries`, `/donate`, `/70k`, `/transparency`).
+  `/crisis`), Mobilization (`/campaigns`, incl. Tri's single page `/campaigns/tri`; `/volunteer` with
+  `/resource-partners`, `/ambassadors`, `/founding-team` nested under it via `NavLink.nested`), Impact (`/impact` incl. `#beneficiaries`, `/donate`, `/70k`, `/transparency`).
   `src/lib/pillars.ts` is the source of truth for nav/footer membership. Get Help Now (`/crisis`)
   and Donate (`/donate` = `DONATE_LINK`/`DONATE_URL`) are the two standing CTAs on every page.
+  Org pages outside the pillars (About menu: `/about`, `/mission`, `/network`, `/standards`, `/press`,
+  `/awareness`, `/contact`) use `pillar="neutral"`; keep each page's PageHero pillar in step with its menu.
 - Adding a campaign = slug/hostname in `CAMPAIGN_HOSTS` + branding in `CAMPAIGNS`
   (`src/lib/constants.ts`), then its path guards/rewrites in `src/middleware.ts`.
 - `src/middleware.ts` owns, in order: stray-domain 308 · Tri redirects (`TRI_REDIRECTS`) ·
