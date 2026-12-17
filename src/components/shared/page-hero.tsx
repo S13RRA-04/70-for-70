@@ -16,6 +16,7 @@ export function PageHero({
   aside,
   narrow = false,
   wide = false,
+  contained = false,
   id,
   className,
 }: {
@@ -32,6 +33,8 @@ export function PageHero({
   narrow?: boolean;
   /** Match a full-width page body (e.g. the /resources directory) instead of the 1240px reading width. */
   wide?: boolean;
+  /** Line the hero up with the page's `Container` sections instead of the 1240px reading width. */
+  contained?: boolean;
   /** Anchor id for in-page links (e.g. /about#founders-story). */
   id?: string;
   className?: string;
@@ -53,7 +56,13 @@ export function PageHero({
       <div
         className={cn(
           "relative mx-auto grid items-center gap-x-16 gap-y-10 px-6 pb-14 pt-16 sm:pb-20 sm:pt-24",
-          narrow ? "max-w-3xl" : wide ? "max-w-[min(96vw,2400px)] sm:px-6 lg:px-8" : "max-w-[1240px]",
+          narrow
+            ? "max-w-3xl"
+            : wide
+              ? "max-w-[min(96vw,2400px)] sm:px-6 lg:px-8"
+              : contained
+                ? "max-w-[min(94vw,1560px)] px-4 sm:px-6 lg:px-8"
+                : "max-w-[1240px]",
           aside ? "lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:pr-[11vw] xl:pr-[9vw]" : "lg:pr-[12vw] xl:pr-[10vw]",
         )}
       >

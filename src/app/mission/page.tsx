@@ -1,36 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Ambulance,
-  ArrowRight,
-  Ban,
-  Brain,
-  Activity,
-  Compass,
-  Eye,
-  Flame,
-  HeartHandshake,
-  LifeBuoy,
-  Link2,
-  Lock,
-  Megaphone,
-  MessageCircle,
-  Radio,
-  RefreshCw,
-  Scale,
-  Shield,
-  ShieldAlert,
-  Star,
-  Users,
-} from "lucide-react";
+import { ArrowRight, HeartHandshake, Link2, Megaphone, MessageSquareText, Phone } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { PageHero } from "@/components/shared/page-hero";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { CTASection } from "@/components/shared/cta-section";
 import { ORG_SUPPORTING_LINE, ORG_SUPPORTING_STATEMENT, ORG_TAGLINE, SITE_NAME } from "@/lib/constants";
-import { INNER_RING_COLORS, OUTER_RING_COLORS } from "@/lib/ring-colors";
-import { pageMetadata } from "@/lib/metadata";
+import { HOW_TO_HELP, RESOURCE_AREAS, THE_REALITY, WHAT_WE_ARE_NOT, WHO_WE_SERVE } from "@/lib/content/mission";
+import { COMPLETED_RUCK_MISSIONS } from "@/lib/content/ruck-missions";
 import { PILLAR_WORK } from "@/lib/content/pillar-work";
+import { getMissionMetrics } from "@/lib/data/mission-metrics";
+import { pageMetadata } from "@/lib/metadata";
+import { cn, formatCurrency, formatNumber } from "@/lib/utils";
 
 export const metadata = pageMetadata({
   title: "Our Mission: Connection, Mobilization, Impact",
@@ -38,373 +19,326 @@ export const metadata = pageMetadata({
   canonical: "/mission",
 });
 
-// Each tile's background is derived from its own `color.hex` at render time
-// (see the color-mix() below) rather than a separately hand-picked pastel —
-// a set of unrelated literal hex values here could drift from the ring
-// colors they were originally matched to by eye. `iconColor` only overrides
-// the icon/caption color for a ring hex that's unreadable at icon size
-// (EMS's white, Dispatch's gold, Corrections' silver) — it doesn't affect
-// the tile background.
-const WHO_WE_SERVE = [
-  { label: "Veterans", icon: Star, color: OUTER_RING_COLORS[4] },
-  { label: "Law Enforcement", icon: Shield, color: INNER_RING_COLORS[0] },
-  { label: "Fire", icon: Flame, color: INNER_RING_COLORS[1] },
-  { label: "EMS", icon: Ambulance, color: INNER_RING_COLORS[2], iconColor: "#4B5563" },
-  { label: "Dispatch", icon: Radio, color: INNER_RING_COLORS[3], iconColor: "#8A6500" },
-  { label: "Corrections", icon: Lock, color: INNER_RING_COLORS[5], iconColor: "#59616D" },
-  {
-    label: "Families & Caregivers",
-    icon: HeartHandshake,
-    color: { color: "Purple Blend", hex: "#6D3F82" },
-  },
-] as const;
-
-const RESOURCE_AREAS = [
-  {
-    icon: Brain,
-    title: "Mental Health",
-    description: "Counseling, therapy access, and peer support.",
-  },
-  {
-    icon: Activity,
-    title: "Physical Health",
-    description: "Adaptive fitness, recovery, and medical support.",
-  },
-  {
-    icon: Users,
-    title: "Emotional Wellness",
-    description: "Family, relationship, and community connection.",
-  },
-  {
-    icon: Compass,
-    title: "Spiritual Health & Purpose",
-    description: "Faith-based support and purpose-finding communities.",
-  },
-  {
-    icon: Scale,
-    title: "Career, Financial & Legal",
-    description: "Career transition, financial, and legal assistance.",
-  },
-] as const;
-
-const THE_REALITY = [
-  {
-    icon: ShieldAlert,
-    title: "Service Doesn't End at Discharge",
-    body: [
-      "Veterans, law-enforcement officers, firefighters, EMS personnel, dispatchers, and other frontline professionals routinely serve their communities and country under extraordinary physical and psychological demands. Many place their health and their lives at risk in service to others.",
-      "That service doesn't simply end when the deployment, the shift, or the career does. Leaving a role built around mission, unit, and purpose is its own kind of transition — one that can leave people carrying real weight without the structure that once helped them carry it.",
-    ],
-  },
-  {
-    icon: HeartHandshake,
-    title: "The Costs That Don't Show",
-    body: [
-      "The effects of service aren't always visible. Physical injury, chronic pain, and the strain of years spent operating under pressure can persist long after the uniform comes off. So can the harder-to-see costs — reintegration, identity, and the mental and emotional load of what the job asked of them.",
-    ],
-  },
-] as const;
-
-const HOW_TO_HELP = [
-  {
-    icon: Eye,
-    title: "Learn the Signs",
-    body: "Isolation, sudden changes in mood or habits, giving away possessions, or talking about being a burden are all worth taking seriously — in a veteran, a first responder, or anyone else.",
-  },
-  {
-    icon: MessageCircle,
-    title: "Check In, Directly",
-    body: "A direct, specific question — not \"how are you,\" but \"how are you really doing since you got back / since that call\" — tells someone their answer actually matters.",
-  },
-  {
-    icon: LifeBuoy,
-    title: "Point Toward Real Support",
-    body: "You don't have to be the solution. Knowing where to send someone — a resource, a crisis line, a peer support program — is often the most useful thing you can offer.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Stay Past the Headline",
-    body: "Public attention on veteran and first-responder wellbeing tends to spike around anniversaries and news cycles. The need doesn't. Staying engaged year-round is its own form of advocacy.",
-  },
-] as const;
-
-const HOW_IT_WORKS = [
-  {
-    number: "01",
-    title: "Search & Filter",
-    body: "Search the directory by what you need and who you are — veteran or first responder, family member or caregiver.",
-  },
-  {
-    number: "02",
-    title: "Every Resource Is Reviewed",
-    body: "Submissions come from the community and are checked for legitimacy and relevance before going live.",
-  },
-  {
-    number: "03",
-    title: "Not Sure Where to Start?",
-    body: "Answer a few private questions for a short list of programs, or take a 2-minute depression check-in. Nothing you enter is saved.",
-  },
-] as const;
-
-/** Icon and accent per pillar; the copy itself lives in src/lib/content/pillar-work.ts. */
+/** Icon and fill per pillar; the copy itself lives in src/lib/content/pillar-work.ts. */
 const PILLAR_STYLE = {
-  connection: { icon: Link2, accent: "border-t-help", text: "text-help" },
-  mobilization: { icon: Megaphone, accent: "border-t-olive", text: "text-olive" },
-  impact: { icon: HeartHandshake, accent: "border-t-impact", text: "text-impact" },
+  connection: { icon: Link2, fill: "bg-help" },
+  mobilization: { icon: Megaphone, fill: "bg-olive" },
+  impact: { icon: HeartHandshake, fill: "bg-impact" },
 } as const;
 
-const WHAT_WE_ARE_NOT = [
-  {
-    title: "Not a Crisis-Response Provider",
-    body: "If you're in crisis, visit our Need Help Now page for immediate resources.",
-  },
-  {
-    title: "Not a Medical Provider",
-    body: "We do not diagnose, treat, or offer clinical advice.",
-  },
-  {
-    title: "Not a Government Program",
-    body: "Not sponsored, endorsed, or operated by any employer or government entity.",
-  },
-  {
-    title: "Not the Operator of Listed Programs",
-    body: "We connect people to third-party programs and services — we don't run them.",
-  },
-  {
-    title: "Not a Charity Collecting Donations",
-    body: "We're an independent initiative, not a registered nonprofit. Donations go directly to the beneficiary nonprofits.",
-  },
-] as const;
+const textLink = "font-semibold text-navy underline-offset-4 hover:text-help hover:underline";
 
-export default function MissionPage() {
+export default async function MissionPage() {
+  const metrics = await getMissionMetrics();
+  // Unknown and zero values are hidden rather than shown, as on /impact.
+  const proof = [
+    {
+      label: "Support programs",
+      detail: "Verified and listed in the free resource directory",
+      value: metrics.resources,
+      format: formatNumber,
+    },
+    {
+      label: "Miles rucked for awareness",
+      detail: "Completed Ruck For The 22 missions",
+      value: COMPLETED_RUCK_MISSIONS.reduce((sum, mission) => sum + mission.distanceMiles, 0),
+      format: formatNumber,
+    },
+    {
+      label: "Raised to date",
+      detail: "Given directly to the nonprofits we support",
+      value: metrics.totalRaised,
+      format: formatCurrency,
+    },
+  ].flatMap(({ value, format, ...stat }) => (value ? [{ ...stat, value: format(value) }] : []));
+
   return (
     <>
       <PageHero
+        contained
         eyebrow="Our mission"
         title={ORG_TAGLINE}
         description={ORG_SUPPORTING_STATEMENT}
         aside={
-          <div className="flex justify-center lg:justify-end">
+          <div className="flex justify-center">
             <Image
               src="/brand/ring-logo.webp"
               alt=""
               aria-hidden="true"
-              width={240}
-              height={240}
+              width={320}
+              height={320}
               priority
-              className="h-[200px] w-[200px] object-contain sm:h-[240px] sm:w-[240px]"
+              className="h-[200px] w-[200px] object-contain sm:h-[260px] sm:w-[260px] xl:h-[300px] xl:w-[300px]"
             />
           </div>
         }
-      >
-        <p className="label-caps">
-          <span className="text-help">Connection</span> · <span className="text-olive">Mobilization</span> ·{" "}
-          <span className="text-impact">Impact</span>
-        </p>
-      </PageHero>
+      />
 
-      {/* Who We Serve — chip row, not a bullet list */}
+      {/* The three pillars lead the page: they are the mission. */}
+      <section id="move-the-mission" className="scroll-mt-28 bg-off-white py-16 sm:py-20">
+        <Container>
+          <SectionHeading
+            eyebrow="Connection · Mobilization · Impact"
+            title="How We Move the Mission Forward"
+            description={ORG_SUPPORTING_LINE}
+          />
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {PILLAR_WORK.map((item) => {
+              const { icon: Icon, fill } = PILLAR_STYLE[item.id];
+              return (
+                <div key={item.id} className={cn("flex flex-col rounded-xl p-7 text-white sm:p-9", fill)}>
+                  <Icon className="h-12 w-12" strokeWidth={1.75} aria-hidden="true" />
+                  <p className="label-caps mt-8 text-xs">{item.pillar}</p>
+                  <h3 className="mt-2 font-display text-4xl uppercase leading-none xl:text-5xl">{item.title}</h3>
+                  <p className="mb-7 mt-4 text-base leading-relaxed">{item.body}</p>
+                  <ul className="mt-auto flex flex-col border-t border-white/35 pt-3">
+                    {item.links.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} className="inline-flex min-h-10 items-center gap-2 font-semibold underline-offset-4 hover:underline">
+                          {link.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-12 max-w-5xl text-balance font-display text-2xl uppercase leading-tight text-ink sm:text-4xl">
+            {SITE_NAME} does not exist to duplicate good programs. It exists to help people find them — and help those
+            programs find more support.
+          </p>
+        </Container>
+      </section>
+
+      {/* Why it matters. /advocacy redirects to this anchor. */}
+      <section id="why-it-matters" className="grid scroll-mt-28 bg-ink text-off-white lg:grid-cols-2">
+        <div className="relative min-h-[420px] sm:min-h-[560px]">
+          <Image
+            src="/about/navy-green.jpg"
+            alt="A veteran in uniform"
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover object-[50%_25%]"
+          />
+        </div>
+        <div className="flex flex-col justify-center gap-7 px-7 py-14 sm:px-12 sm:py-20 xl:px-20">
+          <SectionHeading tone="dark" eyebrow="What They Carry" title="The need does not end when the uniform comes off." />
+          {THE_REALITY.map((item) => (
+            <div key={item.title} className="max-w-2xl border-t border-off-white/25 pt-6">
+              <h3 className="font-display text-2xl uppercase">{item.title}</h3>
+              <div className="mt-3 space-y-3 text-base leading-relaxed text-mist">
+                {item.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p className="max-w-2xl border-t border-off-white/25 pt-6 text-base leading-relaxed text-mist">
+            None of that stays contained to one person. Spouses, kids, and coworkers absorb part of it too, which is part
+            of why {SITE_NAME}&apos;s resource directory includes family and caregiver support alongside programs built
+            for veterans and first responders directly.
+          </p>
+        </div>
+      </section>
+
+      {/* Who We Serve: each tile opens the directory filtered to that group. */}
       <section className="bg-off-white py-16 sm:py-20">
         <Container>
-          <SectionHeading eyebrow="Built For" title="Who We Serve" />
-          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
-            {WHO_WE_SERVE.map(({ label, icon: Icon, color, ...item }) => (
-              <li
-                key={label}
-                className="flex flex-col items-center gap-2.5 border border-ink/10 border-t-4 px-4 py-6 text-center"
-                style={{ backgroundColor: `color-mix(in srgb, ${color.hex} 12%, white)`, borderTopColor: color.hex }}
-              >
-                <Icon
-                  size={24}
-                  strokeWidth={1.75}
-                  style={{ color: "iconColor" in item ? item.iconColor : color.hex }}
-                  aria-hidden="true"
-                />
-                <span className="text-sm font-semibold uppercase tracking-wide text-ink">{label}</span>
-                <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-charcoal-light">
-                  {color.color}
-                </span>
+          <SectionHeading
+            eyebrow="Built For"
+            title="Who We Serve"
+            description="Choose a group to see the programs built for them."
+          />
+          <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {WHO_WE_SERVE.map(({ label, description, icon: Icon, chip, iconTone, audience }) => (
+              <li key={label} className="first:col-span-2">
+                <Link
+                  href={`/resources?who=${audience}`}
+                  className="lift group flex h-full min-h-[210px] flex-col rounded-xl border border-line bg-white p-5 hover:border-navy/40 sm:p-6"
+                >
+                  <span
+                    className={cn(
+                      "grid h-14 w-14 place-items-center rounded-sm border border-navy/15 sm:h-16 sm:w-16",
+                      iconTone === "light" ? "text-white" : "text-navy",
+                    )}
+                    style={{ backgroundColor: chip }}
+                  >
+                    <Icon className="h-8 w-8" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                  <span className="mt-auto flex items-end justify-between gap-3 pt-6">
+                    <span>
+                      <span className="block font-display text-xl uppercase leading-tight text-navy sm:text-[28px]">{label}</span>
+                      <span className="mt-1 block text-sm leading-snug text-copy">{description}</span>
+                    </span>
+                    <ArrowRight
+                      className="hidden h-5 w-5 shrink-0 text-steel transition-transform motion-fast group-hover:translate-x-1 sm:block"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
         </Container>
       </section>
 
-      {/* What We Connect People To — icon-card grid */}
-      <section className="border-t border-ink/10 bg-sand-light py-16 sm:py-20">
-        <Container>
-          <SectionHeading eyebrow="How We Help" title="What We Connect People To" />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {/* What We Connect People To: a ruled list, so it doesn't repeat the tiles above. */}
+      <section className="border-t border-line bg-white py-16 sm:py-20">
+        <Container className="grid gap-10 lg:grid-cols-12">
+          <SectionHeading eyebrow="How We Help" title="What We Connect People To" className="lg:col-span-4" />
+          <ul className="border-t border-line lg:col-span-8">
             {RESOURCE_AREAS.map((area) => (
-              <div key={area.title} className="flex flex-col rounded-xl border border-line bg-white p-6">
-                <area.icon className="h-6 w-6 text-bronze" aria-hidden="true" />
-                <h3 className="mt-4 font-display text-lg uppercase text-ink">
-                  {area.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-charcoal-light">{area.description}</p>
-              </div>
+              <li
+                key={area.title}
+                className="grid grid-cols-[2.5rem_1fr] items-center gap-x-4 border-b border-line py-5 sm:grid-cols-[2.5rem_1fr_1fr]"
+              >
+                <area.icon className="h-8 w-8 text-steel" strokeWidth={1.75} aria-hidden="true" />
+                <h3 className="font-display text-2xl uppercase leading-tight text-navy">{area.title}</h3>
+                <p className="col-start-2 mt-1 text-base leading-relaxed text-copy sm:col-start-3 sm:mt-0">{area.description}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </Container>
       </section>
 
-      {/* Why It Matters — folded in from the retired /advocacy page */}
-      <section id="why-it-matters" className="scroll-mt-28 border-t border-ink/10 bg-off-white py-16 sm:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="Why It Matters"
-            title="What They Carry"
-            description="Raising awareness of the challenges carried by those who serve, and asking the public to give them the respect, care, and support they've earned."
-          />
-          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start">
-            <div className="relative min-h-[420px] overflow-hidden rounded-sm lg:sticky lg:top-28 lg:col-span-5 lg:min-h-[560px]">
-              <Image src="/about/navy-green.jpg" alt="A veteran in uniform" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
-              <blockquote className="absolute inset-x-0 bottom-0 p-7 font-display text-3xl uppercase leading-tight text-off-white">
-                The need does not end when the uniform comes off.
-              </blockquote>
+      {proof.length > 0 && (
+        <section aria-labelledby="mission-proof" className="border-t border-line bg-off-white py-16 sm:py-20">
+          <Container className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl lg:col-span-5">
+              <Image
+                src="/ruck/ruckup22-2026/img-6237.webp"
+                alt="A RuckUp22 2026 challenge coin reading &quot;22 Miles&quot; with a laurel wreath, held in a hand"
+                fill
+                sizes="(min-width: 1024px) 38vw, 100vw"
+                className="object-cover"
+              />
             </div>
-            <div className="space-y-4 lg:col-span-7">
-            {THE_REALITY.map((item) => (
-              <div key={item.title} className="border border-ink/10 bg-sand-light/40 p-8">
-                <item.icon className="h-6 w-6 text-bronze" aria-hidden="true" />
-                <h3 className="mt-4 font-display text-2xl uppercase text-ink">
-                  {item.title}
-                </h3>
-                <div className="mt-3 space-y-3 text-base leading-relaxed text-charcoal-light">
-                  {item.body.map((paragraph, i) => (
-                    <p key={i}>{paragraph}</p>
-                  ))}
-                </div>
-              </div>
-            ))}
-            <p className="border-l-2 border-bronze py-2 pl-6 text-sm leading-relaxed text-charcoal-light">
-              None of that stays contained to one person. Spouses, kids, and coworkers absorb part of
-              it too, which is part of why {SITE_NAME}&apos;s resource directory includes family and
-              caregiver support alongside programs built for veterans and first responders directly.
-            </p>
+            <div className="lg:col-span-7">
+              <p className="label-caps property-eyebrow mb-3">The Mission So Far</p>
+              <h2 id="mission-proof" className="text-balance font-display text-section uppercase leading-none text-navy">
+                Where the Mission Stands
+              </h2>
+              <dl className="mt-8 border-t border-line">
+                {proof.map((stat) => (
+                  <div key={stat.label} className="grid gap-x-8 border-b border-line py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-center">
+                    <dd className="font-display text-5xl tabular-nums leading-none text-impact sm:text-6xl">{stat.value}</dd>
+                    <dt className="mt-2 sm:mt-0">
+                      <span className="block text-lg font-bold text-navy">{stat.label}</span>
+                      <span className="text-base text-copy">{stat.detail}</span>
+                    </dt>
+                  </div>
+                ))}
+              </dl>
+              <Link href="/impact" className={cn("mt-6 inline-flex min-h-11 items-center gap-2", textLink)}>
+                See the impact report <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
-          </div>
-        </Container>
-      </section>
+          </Container>
+        </section>
+      )}
 
-      {/* A Public Responsibility — four-up icon-card grid */}
-      <section className="border-t border-ink/10 bg-ink py-16 text-off-white sm:py-20">
-        <Container>
+      {/* A Public Responsibility, with crisis contacts beside the warning signs. */}
+      <section className="relative overflow-hidden bg-ink py-16 text-off-white sm:py-20">
+        {/* eslint-disable-next-line @next/next/no-img-element -- decorative edge art sized to the section's height */}
+        <img
+          src="/brand/edge-right.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-0 hidden h-full w-[15vw] object-cover object-left opacity-60 lg:block"
+        />
+        <Container className="relative">
           <SectionHeading
             tone="dark"
             eyebrow="A Public Responsibility"
             title="A Handful of Things Anyone Can Do"
             description="Service deserves continued respect, care, and support — not just while it's happening, but long after. Advocacy doesn't require a uniform, a badge, or a donation."
           />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {HOW_TO_HELP.map((item) => (
-              <div key={item.title} className="border border-off-white/15 p-6">
-                <item.icon className="h-6 w-6 text-bronze-light" aria-hidden="true" />
-                <h3 className="mt-4 font-display text-base uppercase text-off-white">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-off-white/70">{item.body}</p>
+              <div key={item.title} className="rounded-xl border border-off-white/20 bg-ink p-6">
+                <item.icon className="h-8 w-8 text-bronze-light" strokeWidth={1.75} aria-hidden="true" />
+                <h3 className="mt-5 font-display text-xl uppercase">{item.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-mist">{item.body}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-4 flex flex-col gap-5 rounded-xl bg-help p-6 text-white lg:flex-row lg:items-center lg:justify-between">
+            <p className="max-w-2xl text-base leading-relaxed">
+              <strong className="block font-display text-2xl font-normal uppercase leading-tight">Seeing the signs? Don&apos;t wait.</strong>
+              Call 988 any time, for yourself or someone else. Veterans, press 1. In immediate danger, call{" "}
+              <a href="tel:911" className="font-bold underline underline-offset-2">911</a>.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a href="tel:988" className="inline-flex min-h-12 items-center gap-2 rounded-sm bg-white px-5 font-bold text-navy hover:bg-paper">
+                <Phone className="h-4 w-4" aria-hidden="true" /> Call 988
+              </a>
+              <a href="sms:838255" className="inline-flex min-h-12 items-center gap-2 rounded-sm border border-white px-5 font-bold hover:bg-white/10">
+                <MessageSquareText className="h-4 w-4" aria-hidden="true" /> Veterans: text 838255
+              </a>
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* How the directory works — numbered process row */}
-      <section className="border-t border-ink/10 bg-off-white py-16 sm:py-20">
+      <section className="bg-off-white py-16 sm:py-20">
         <Container>
           <SectionHeading eyebrow="The Process" title="How the Directory Works" />
-          <div className="mt-8 grid gap-6 sm:grid-cols-3">
-            {HOW_IT_WORKS.map((step, i) => (
-              <div key={step.number} className="relative border border-ink/10 bg-sand-light/40 p-8">
-                <span className="font-display text-5xl text-bronze/60">{step.number}</span>
-                <h3 className="mt-3 font-display text-2xl uppercase text-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-base leading-relaxed text-charcoal-light">{step.body}</p>
-                {i < HOW_IT_WORKS.length - 1 && (
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="absolute right-0 top-1/2 hidden h-6 w-6 -translate-y-1/2 translate-x-1/2 text-bronze sm:block"
-                  />
-                )}
+          <div className="mt-10 grid gap-10 lg:grid-cols-3 lg:gap-12">
+            <ol className="grid gap-10 sm:grid-cols-2 lg:col-span-2 lg:gap-12">
+              <li className="border-t-4 border-navy pt-6">
+                <span aria-hidden="true" className="font-display text-5xl text-steel">01</span>
+                <h3 className="mt-3 font-display text-2xl uppercase text-navy">Every Resource Is Reviewed</h3>
+                <p className="mt-2 text-base leading-relaxed text-copy">
+                  Submissions come from the community and are checked for legitimacy and relevance before going live.
+                </p>
+                <Link href="/standards" className={cn("mt-3 inline-flex min-h-11 items-center", textLink)}>
+                  How resources are reviewed &rarr;
+                </Link>
+              </li>
+              <li className="border-t-4 border-navy pt-6">
+                <span aria-hidden="true" className="font-display text-5xl text-steel">02</span>
+                <h3 className="mt-3 font-display text-2xl uppercase text-navy">You Search &amp; Filter</h3>
+                <p className="mt-2 text-base leading-relaxed text-copy">
+                  Search the directory by what you need and who you are — veteran or first responder, family member or
+                  caregiver.
+                </p>
+                <Link href="/resources" className={cn("mt-3 inline-flex min-h-11 items-center", textLink)}>
+                  Search the directory &rarr;
+                </Link>
+              </li>
+            </ol>
+            <div className="rounded-xl border border-help/40 bg-white p-7">
+              <h3 className="font-display text-2xl uppercase text-help">Not Sure Where to Start?</h3>
+              <p className="mt-2 text-base leading-relaxed text-copy">
+                Answer a few private questions for a short list of programs, or take a 2-minute depression check-in.
+                Nothing you enter is saved.
+              </p>
+              <div className="mt-4 flex flex-col items-start">
+                <Link href="/resources/guide" className={cn("inline-flex min-h-11 items-center", textLink)}>
+                  Help me figure it out &rarr;
+                </Link>
+                <Link href="/resources/check-in" className={cn("inline-flex min-h-11 items-center", textLink)}>
+                  Depression check-in &rarr;
+                </Link>
               </div>
-            ))}
+            </div>
           </div>
-          <p className="mx-auto mt-8 max-w-2xl text-sm leading-relaxed text-charcoal-light">
-            Raising awareness of the challenges carried by those who serve supports this mission —
-            it&apos;s part of why the directory exists at {SITE_NAME}, not a separate goal of its own.
-          </p>
-          <p className="mx-auto mt-3 flex max-w-2xl flex-wrap justify-center gap-x-6 gap-y-2 text-center text-sm text-charcoal-light">
-            <Link href="/standards" className="font-semibold text-bronze hover:text-bronze-dark">
-              How Resources Are Reviewed &rarr;
-            </Link>
-            <Link href="/resources/guide" className="font-semibold text-bronze hover:text-bronze-dark">
-              Help Me Figure It Out &rarr;
-            </Link>
-            <Link href="/resources/check-in" className="font-semibold text-bronze hover:text-bronze-dark">
-              Depression Check-In &rarr;
-            </Link>
-          </p>
         </Container>
       </section>
 
-      {/* How We Move the Mission Forward: one card per pillar, matching the site's three-part structure. */}
-      <section id="move-the-mission" className="scroll-mt-28 border-t border-ink/10 bg-off-white py-16 sm:py-20">
-        <Container>
-          <SectionHeading eyebrow="Connection · Mobilization · Impact" title="How We Move the Mission Forward" />
-          <div className="mx-auto mt-6 max-w-2xl border-y border-bronze/30 py-6 text-center">
-            <p className="font-display text-3xl uppercase text-ink sm:text-4xl">
-              {ORG_SUPPORTING_LINE}
-            </p>
-          </div>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {PILLAR_WORK.map((item) => {
-              const style = PILLAR_STYLE[item.id];
-              return (
-              <div key={item.id} className={`flex flex-col rounded-xl border border-t-4 border-line bg-white p-7 ${style.accent}`}>
-                <style.icon className={`h-6 w-6 ${style.text}`} aria-hidden="true" />
-                <p className={`mt-4 label-caps text-xs ${style.text}`}>{item.pillar}</p>
-                <h3 className="mt-1 font-display text-2xl uppercase text-ink">{item.title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-charcoal-light">{item.body}</p>
-                <ul className="mt-auto flex flex-col gap-1.5 border-t border-line pt-4 text-sm">
-                  {item.links.map((link) => (
-                    <li key={link.href}>
-                      <Link href={link.href} className="font-semibold text-navy hover:text-help hover:underline">
-                        {link.label} &rarr;
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              );
-            })}
-          </div>
-          <p className="mx-auto mt-10 max-w-2xl text-balance text-center font-display text-2xl uppercase text-ink sm:text-3xl">
-            For The 22 does not exist to duplicate good programs. It exists to help people find
-            them — and help those programs find more support.
-          </p>
-        </Container>
-      </section>
-
-      {/* What For The 22 is not — dark full-bleed contrast block */}
-      <section className="bg-ink py-16 text-off-white sm:py-20">
-        <Container>
-          <SectionHeading tone="dark" eyebrow="For Clarity" title="What For The 22 Is Not" />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Kept light so it doesn't merge with the navy closing band below. */}
+      <section className="border-t border-line bg-white py-16 sm:py-20">
+        <Container className="grid gap-10 lg:grid-cols-12">
+          <SectionHeading eyebrow="For Clarity" title={`What ${SITE_NAME} Is Not`} className="lg:col-span-4" />
+          <ul className="border-t border-line lg:col-span-8">
             {WHAT_WE_ARE_NOT.map((item) => (
-              <div key={item.title} className="flex gap-4 border border-off-white/15 p-6">
-                <Ban className="h-5 w-5 shrink-0 text-off-white/40" aria-hidden="true" />
-                <div>
-                  <h3 className="font-display text-lg uppercase text-off-white">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-off-white/70">{item.body}</p>
-                </div>
-              </div>
+              <li key={item.title} className="grid gap-x-8 gap-y-1 border-b border-line py-4 sm:grid-cols-2 sm:items-center">
+                <h3 className="font-display text-xl uppercase leading-tight text-navy">{item.title}</h3>
+                <p className="text-base leading-relaxed text-copy">{item.body}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </Container>
       </section>
 
