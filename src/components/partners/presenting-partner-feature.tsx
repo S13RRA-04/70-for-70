@@ -7,12 +7,12 @@ import { partnerProfileHref } from "@/lib/data/partner-profile";
 import type { MissionPartnerRow } from "@/types/database";
 
 /**
- * Full-width, premium treatment for Presenting Partner tier — the most
- * visually dominant sponsorship level on the page. Deliberately distinct
- * from the grid cards other tiers use (see MissionPartnerCard): largest
- * logo, strongest border, generous spacing, and a subdued topo-map texture
- * (the same one CampaignPageHero uses) rather than a flat fill, so it reads
- * as the top of the mountain without turning into a gold-medal graphic.
+ * Premium treatment for Presenting Partner tier — the most visually dominant
+ * sponsorship level on the page. Deliberately distinct from the tiles other
+ * tiers use (see PartnerLogoDisclosure): largest logo, the only navy fill,
+ * and a subdued topo-map texture (the same one CampaignPageHero uses).
+ * Stacks vertically and fills its grid cell, so presenting partners sit side
+ * by side at equal height.
  */
 export function PresentingPartnerFeature({
   partner,
@@ -35,43 +35,43 @@ export function PresentingPartnerFeature({
   const resolvedSecondaryLabel = secondaryLinkHref ? secondaryLinkLabel : "View Partner Profile";
 
   return (
-    <div className="relative overflow-hidden rounded-sm border-2 border-bronze bg-ink text-off-white">
+    <div className="relative h-full overflow-hidden rounded-xl bg-ink text-off-white">
       <div
         className="absolute inset-0 bg-cover bg-center opacity-10"
         style={{ backgroundImage: "url(/topo-map.png)" }}
         aria-hidden="true"
       />
-      <div className="relative flex flex-col gap-10 p-8 sm:p-14 md:flex-row md:items-center">
+      <div className="relative flex h-full flex-col gap-6 p-6 sm:p-8">
         <PartnerLogo
           name={partner.name}
           logoUrl={partner.logo_url}
           logoLightUrl={partner.logo_light_url}
           logoDarkUrl={partner.logo_dark_url}
           background="dark"
-          className="h-44 w-full shrink-0 md:w-80"
+          className="h-44 w-full shrink-0 border-0 bg-transparent p-2 shadow-none"
         />
 
-        <div className="flex-1">
+        <div className="flex flex-1 flex-col">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-bronze-light">Presenting Partner</p>
-          <h3 className="mt-2 font-display text-4xl uppercase text-off-white sm:text-4xl">
+          <h3 className="mt-2 text-balance font-display text-3xl uppercase leading-none text-off-white sm:text-4xl">
             {partner.name}
           </h3>
 
           {partner.designation && (
-            <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-off-white/80">
+            <p className="mt-2 text-base font-semibold text-off-white">
               {partner.designation}
             </p>
           )}
 
-          {blurb && <p className="mt-4 max-w-xl text-base leading-relaxed text-off-white/80">{blurb}</p>}
+          {blurb && <p className="mt-3 max-w-xl text-base leading-relaxed text-off-white/80">{blurb}</p>}
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-6">
             {partner.website_url && (
               <Link
                 href={partner.website_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold uppercase tracking-wide text-bronze-light hover:text-off-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-light"
+                className="inline-flex w-fit items-center gap-1.5 text-base font-semibold text-bronze-light hover:text-off-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-light"
               >
                 Visit {partner.name}
                 <ExternalLink size={14} aria-hidden />
@@ -81,7 +81,7 @@ export function PresentingPartnerFeature({
             {resolvedSecondaryLabel && (
               <Link
                 href={resolvedSecondaryHref}
-                className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold uppercase tracking-wide text-off-white/70 hover:text-off-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-off-white/70"
+                className="inline-flex w-fit items-center gap-1.5 text-base font-semibold text-off-white/80 hover:text-off-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-off-white/70"
               >
                 {resolvedSecondaryLabel} &rarr;
               </Link>

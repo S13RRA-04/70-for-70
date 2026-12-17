@@ -1,69 +1,71 @@
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { ChevronDown, ExternalLink } from "lucide-react";
 import { PartnerLogo } from "@/components/shared/partner-logo";
 import { formatAssociatedCampaigns } from "@/lib/constants";
 import { partnerProfileHref } from "@/lib/data/partner-profile";
 import type { MissionPartnerRow } from "@/types/database";
 
 /**
- * Compact partner grid for contexts with too many partners for full
- * MissionPartnerCards (e.g. /network's "Also Backing the Mission") — logos
- * only at rest, but each tile is a native <details>/<summary> disclosure
- * revealing relationship, contribution, the real story (description), a
- * campaign tie-in, and links to the partner's full profile page and website
- * on click/tap/Enter. Native <details> needs no client-side JS and is
- * keyboard-operable by default, so this stays a Server Component. Distinct
- * from PartnerLogoWall (pure static logos, used on campaign-home where a
- * lighter, non-interactive treatment is the better fit) — not a replacement
- * for it.
+ * Partner grid for contexts with too many partners for full
+ * MissionPartnerCards. Every tile shows the logo, name and contribution at
+ * rest, so each partner is credited without a click; the tile is a native
+ * <details>/<summary> that opens to the story and links. Native <details>
+ * needs no client-side JS and is keyboard-operable by default, so this stays
+ * a Server Component. On phones the tiles become compact rows.
  */
 export function PartnerLogoDisclosure({ partners }: { partners: MissionPartnerRow[] }) {
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-      {partners.map((partner) => (
-        <details key={partner.id} className="group rounded-xl border border-line bg-white open:bg-sand-light/50">
-          <summary className="flex cursor-pointer list-none items-center justify-center p-2 marker:content-none">
-            <PartnerLogo
-              name={partner.name}
-              logoUrl={partner.logo_url}
-              logoLightUrl={partner.logo_light_url}
-              logoDarkUrl={partner.logo_dark_url}
-              background={partner.logo_background}
-              className="h-16 w-full border-0 p-3 shadow-none"
-            />
-          </summary>
-          <div className="space-y-1.5 border-t border-ink/10 p-4 text-sm">
-            <p className="font-display text-base uppercase text-ink">{partner.name}</p>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-bronze">{partner.relationship_label}</p>
-            {partner.support_type && <p className="text-xs text-charcoal-light">{partner.support_type}</p>}
-            <p className="text-xs leading-relaxed text-charcoal-light">{partner.description}</p>
-            {partner.associated_campaigns && partner.associated_campaigns.length > 0 && (
-              <p className="text-xs text-charcoal-light">
-                Supporting Campaign: {formatAssociatedCampaigns(partner.associated_campaigns)}
-              </p>
-            )}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1">
-              <Link
-                href={partnerProfileHref(partner.name)}
-                className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-bronze hover:text-bronze-dark"
-              >
-                Partner Story
-              </Link>
-              {partner.website_url && (
-                <a
-                  href={partner.website_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-bronze hover:text-bronze-dark"
-                >
-                  Visit Partner
-                  <ExternalLink size={11} aria-hidden="true" />
-                </a>
-              )}
+    <div className="grid items-start gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
+      {partners.map((partner) => {
+        const campaigns = partner.associated_campaigns ?? [];
+        return (
+          <details key={partner.id} className="group rounded-xl border border-line bg-white open:border-steel">
+            <summary className="flex cursor-pointer list-none items-center gap-4 rounded-xl p-3 marker:content-none sm:flex-col sm:items-stretch sm:gap-3 sm:p-4 [&::-webkit-details-marker]:hidden">
+              <PartnerLogo
+                name={partner.name}
+                logoUrl={partner.logo_url}
+                logoLightUrl={partner.logo_light_url}
+                logoDarkUrl={partner.logo_dark_url}
+                background={partner.logo_background}
+                className="h-16 w-28 shrink-0 border-0 p-2 shadow-none sm:h-24 sm:w-full sm:p-4"
+              />
+              <span className="flex min-w-0 flex-1 items-start gap-2">
+                <span className="min-w-0 flex-1 sm:min-h-[4.25rem]">
+                  <span className="block text-base font-bold leading-snug text-navy">{partner.name}</span>
+                  <span className="mt-0.5 block text-sm leading-snug text-charcoal-light">
+                    {partner.support_type ?? partner.relationship_label}
+                  </span>
+                </span>
+                <ChevronDown
+                  className="mt-0.5 h-5 w-5 shrink-0 text-steel transition-transform duration-motion-fast group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </span>
+            </summary>
+            <div className="space-y-2 border-t border-line p-4 text-sm leading-relaxed text-charcoal-light">
+              {partner.support_type && <p className="font-semibold text-navy">{partner.relationship_label}</p>}
+              <p>{partner.description}</p>
+              {campaigns.length > 1 && <p>Supports {formatAssociatedCampaigns(campaigns)}</p>}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1 font-semibold text-navy">
+                <Link href={partnerProfileHref(partner.name)} className="underline underline-offset-4">
+                  Partner story
+                </Link>
+                {partner.website_url && (
+                  <a
+                    href={partner.website_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 underline underline-offset-4"
+                  >
+                    Visit website
+                    <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
-        </details>
-      ))}
+          </details>
+        );
+      })}
     </div>
   );
 }

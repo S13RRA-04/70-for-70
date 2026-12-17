@@ -5,7 +5,7 @@ import { DonationTrackingNote } from "@/components/shared/donation-tracking-note
 import { PartnerLogo } from "@/components/shared/partner-logo";
 import type { PartnerRow } from "@/types/database";
 import { Card } from "@/components/shared/card";
-import { formatCurrency, formatDateLong } from "@/lib/utils";
+import { cn, formatCurrency, formatDateLong } from "@/lib/utils";
 import { partnerProfileHref } from "@/lib/data/partner-profile";
 
 export const DISTRIBUTION_STATUS_LABEL: Record<NonNullable<PartnerRow["distribution_status"]>, string> = {
@@ -24,22 +24,30 @@ export function PartnerCard({
   partner,
   mileNumber,
   allocatedAmount,
+  layout = "row",
+  directoryHref,
 }: {
   partner: PartnerRow;
   mileNumber?: number;
   /** This org's share of verified donations, from getAllocationBreakdown() — omitted entirely (not shown as $0) when no allocation policy is set or this org has no verified donations yet. */
   allocatedAmount?: number;
+  /** "stacked" keeps the logo above the copy at every width and pins the actions to the bottom, for side-by-side cards. */
+  layout?: "row" | "stacked";
+  /** Link to this org's resource-directory entry, when it has one. */
+  directoryHref?: string;
 }) {
+  const stacked = layout === "stacked";
+  const copyClass = cn("mt-1 text-charcoal-light", stacked ? "text-base leading-relaxed" : "text-sm");
   return (
-    <Card className="flex flex-col gap-6 p-6 sm:flex-row sm:p-8">
-      <div className="shrink-0 sm:w-48">
+    <Card className={cn("flex flex-col gap-6 p-6 sm:p-8", stacked ? "h-full" : "sm:flex-row")}>
+      <div className={cn("shrink-0", stacked ? "w-full" : "sm:w-48")}>
         <PartnerLogo
           name={partner.name}
           logoUrl={partner.logo_url}
           logoLightUrl={partner.logo_light_url}
           logoDarkUrl={partner.logo_dark_url}
           background={partner.logo_background}
-          className="h-20"
+          className={stacked ? "h-36 justify-start border-0 p-0 shadow-none" : "h-20"}
         />
       </div>
 
@@ -64,7 +72,7 @@ export function PartnerCard({
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-charcoal-light">
               What They Do
             </p>
-            <p className="mt-1 text-sm text-charcoal-light">{partner.what_they_do}</p>
+            <p className={copyClass}>{partner.what_they_do}</p>
           </div>
         )}
 
@@ -72,7 +80,7 @@ export function PartnerCard({
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-charcoal-light">
             About This Partnership
           </p>
-          <p className="mt-1 text-sm text-charcoal-light">{partner.description}</p>
+          <p className={copyClass}>{partner.description}</p>
         </div>
 
         {(allocatedAmount !== undefined || partner.distribution_status) && (
@@ -95,13 +103,22 @@ export function PartnerCard({
           </div>
         )}
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className={cn("flex flex-wrap items-center gap-3", stacked ? "mt-auto pt-6" : "mt-6")}>
           <Link
             href={partnerProfileHref(partner.name)}
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-bronze hover:text-bronze-dark"
           >
             Full Partner Profile &rarr;
           </Link>
+
+          {directoryHref && (
+            <Link
+              href={directoryHref}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-bronze hover:text-bronze-dark"
+            >
+              Find in the Resource Directory &rarr;
+            </Link>
+          )}
 
           {partner.website_url && (
             <Link
@@ -122,6 +139,7 @@ export function PartnerCard({
               orgName={partner.name}
               mileNumber={mileNumber}
               label={`Support ${partner.name} Directly →`}
+              className={stacked ? "action-control order-first w-full justify-center text-center text-sm" : undefined}
             />
           )}
         </div>
