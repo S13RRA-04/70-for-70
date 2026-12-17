@@ -140,7 +140,7 @@ export default async function TransparencyPage() {
             </p>
           )}
           <Link
-            href="/mission"
+            href="/about"
             className="mt-4 inline-flex text-sm font-semibold uppercase tracking-wide text-bronze hover:text-bronze-dark"
           >
             See the Current Total &rarr;

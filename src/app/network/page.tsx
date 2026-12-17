@@ -292,7 +292,7 @@ export default async function NetworkPage() {
           </p>
           <p className="mt-4 text-sm leading-relaxed text-charcoal-light">
             Curious how the pieces fit together?{" "}
-            <Link href="/mission" className="font-semibold text-bronze hover:text-bronze-dark">
+            <Link href="/about" className="font-semibold text-bronze hover:text-bronze-dark">
               Read the mission
             </Link>
             ,{" "}

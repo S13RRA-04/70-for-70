@@ -168,7 +168,6 @@ export const ORG_SHOP_LINKS: NavLink[] = [
 /** The org nav/footer group that sits outside the three pillars. */
 export const ORG_ABOUT_LINKS: NavLink[] = [
   { label: "About", href: "/about" },
-  { label: "Mission", href: "/mission" },
   { label: "Partners & network", href: "/network" },
   // How the resource directory is vetted — an org policy page, so it sits
   // with About rather than under Find Support.

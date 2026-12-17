@@ -72,7 +72,7 @@ One app, host-driven. `src/lib/site-mode.ts` is the single source of truth for h
   `/resource-partners`, `/ambassadors`, `/founding-team` nested under it via `NavLink.nested`), Impact (`/impact` incl. `#beneficiaries`, `/donate`, `/70k`, `/transparency`).
   `src/lib/pillars.ts` is the source of truth for nav/footer membership. Get Help Now (`/crisis`)
   and Donate (`/donate` = `DONATE_LINK`/`DONATE_URL`) are the two standing CTAs on every page.
-  Org pages outside the pillars (About menu: `/about`, `/mission`, `/network`, `/standards`, `/press`, `/speaking`,
+  Org pages outside the pillars (About menu: `/about` (which absorbed the old `/mission` page; `/mission` 308s to it), `/network`, `/standards`, `/press`, `/speaking`,
   `/awareness`, `/contact`) use `pillar="neutral"`; keep each page's PageHero pillar in step with its menu.
 - Adding a campaign = slug/hostname in `CAMPAIGN_HOSTS` + branding in `CAMPAIGNS`
   (`src/lib/constants.ts`), then its path guards/rewrites in `src/middleware.ts`.

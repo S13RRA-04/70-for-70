@@ -15,7 +15,7 @@ import { participantLandingPages, RESOURCE_PARTNERS_PATH } from "@/lib/content/r
 import { MISSION_BRIEF_ISSUES, MISSION_BRIEF_ISSUES_PATH, issuePath } from "@/lib/content/mission-brief-issues";
 
 const ORG_ROUTES = [
-  "", "/about", "/mission", "/resources", "/veteran-brands", "/crisis",
+  "", "/about", "/resources", "/veteran-brands", "/crisis",
   "/campaigns", TRI_PAGE_PATH, TRI_JOURNAL_PATH, "/campaigns/ruck", "/campaigns/stages",
   "/campaigns/stages/events", "/campaigns/seen", "/campaigns/22-for-the-22",
   "/campaigns/22-for-the-22/promokit", "/campaigns/22-for-the-22/rules",

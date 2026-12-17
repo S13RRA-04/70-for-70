@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-/** Retired — folded into src/app/mission/page.tsx's "Why It Matters" section. */
+/** Retired — folded into the "Why It Matters" section of src/app/about/page.tsx. */
 export default function AdvocacyPage() {
-  redirect("/mission#why-it-matters");
+  redirect("/about#why-it-matters");
 }

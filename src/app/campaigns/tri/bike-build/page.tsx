@@ -328,7 +328,7 @@ export default async function BuildingTheBikePage() {
 
           <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
             <li>
-              <Link href="/mission" className="font-semibold text-bronze-light hover:text-off-white">
+              <Link href="/about" className="font-semibold text-bronze-light hover:text-off-white">
                 The Campaign Mission &rarr;
               </Link>
             </li>

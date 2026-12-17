@@ -28,8 +28,7 @@ const CRISIS_NOTE =
   `${SITE_NAME} is not a crisis-response service — see ${SITE_URL}/crisis.`;
 
 const ORG_LINKS: LinkEntry[] = [
-  ["/mission", "Mission", `${ORG_SUPPORTING_STATEMENT} Who we serve, how the resource directory works, and why it exists.`],
-  ["/about", "About", `Founder Cody Hitson's own story of service, struggle, and recovery — and how it became ${SITE_NAME}.`],
+  ["/about", "About", `${ORG_SUPPORTING_STATEMENT} Who we serve, how the resource directory works, why 22, and founder Cody Hitson's own story of service, struggle, and recovery.`],
   ["/resources", "Resources", "A resource finder for veterans, first responders, and their families, browsable by state and need."],
   ["/standards", "How Resources Are Reviewed", `What ${SITE_NAME} checks before a program appears in the resource directory — and what "reviewed" does and does not mean.`],
   ["/voices", "Voices For The 22", "Messages of support from public figures to veterans, first responders, and their families."],
