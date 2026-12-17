@@ -234,9 +234,9 @@ export default async function AboutPage() {
       </section>
 
       {/* 4. Secondary: why 22. */}
-      <section aria-labelledby="why22-h" className="bg-navy py-16 text-white sm:py-20">
-        <Container>
-          <div id="why-22" className="max-w-3xl scroll-mt-28">
+      <section aria-labelledby="why22-h" className="bg-jet py-16 text-white sm:py-20">
+        <Container className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div id="why-22" className="scroll-mt-28 lg:col-span-7">
             <p className="label-caps mb-3 property-eyebrow-dark">Why 22?</p>
             <h2 id="why22-h" className="text-balance font-display text-[clamp(30px,3.6vw,44px)] uppercase leading-none">
               {why22.heading}
@@ -251,6 +251,16 @@ export default async function AboutPage() {
             <Link href="/press#the-mark" className="mt-6 inline-flex font-bold text-white underline underline-offset-4 hover:text-gold">
               What the mark means &rarr;
             </Link>
+          </div>
+          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+            <Image
+              src="/brand/because-22-white.webp"
+              alt="Because 22 does not equal 0"
+              width={1600}
+              height={1014}
+              sizes="(min-width: 1024px) 400px, 70vw"
+              className="h-auto w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[400px]"
+            />
           </div>
         </Container>
       </section>
