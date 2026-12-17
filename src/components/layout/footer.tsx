@@ -38,7 +38,9 @@ export function Footer({ awarenessMonth = false }: { awarenessMonth?: boolean })
                 <li><Link href="/crisis" className="font-semibold text-off-white transition-colors hover:text-bronze-light">Need Help Now{awarenessDot}</Link></li>
               )}
               {pillar.links.filter((link) => link.href !== "/crisis").map((link) => (
-                <li key={link.href}><Link href={link.href} className="transition-colors hover:text-white hover:underline">{link.label}</Link></li>
+                <li key={link.href} className={link.nested ? "ml-1 border-l border-white/25 pl-3 text-[14px]" : undefined}>
+                  <Link href={link.href} className="transition-colors hover:text-white hover:underline">{link.label}</Link>
+                </li>
               ))}
             </ul>
           </div>
