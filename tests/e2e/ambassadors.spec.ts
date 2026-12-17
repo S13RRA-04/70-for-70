@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("ambassador recruitment", () => {
-  test("is in the Get Involved menu and on /campaigns", async ({ page }) => {
+  test("is on the homepage, in the Get Involved menu, and on /campaigns", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
+    await expect(page.getByRole("link", { name: "Become an ambassador in your community" })).toHaveAttribute("href", "/ambassadors");
     await page.getByRole("button", { name: "Get Involved" }).click();
     await page.getByLabel("Get Involved").getByRole("link", { name: "Ambassadors" }).click();
     await expect(page).toHaveURL(/\/ambassadors$/);

@@ -229,9 +229,14 @@ export default async function HomePage() {
                     {pillar.navLabel} →
                   </Link>
                   {pillar.id === "mobilization" && (
-                    <Link href="/volunteer" className="-mt-1 text-center text-sm font-bold text-olive underline underline-offset-4 hover:text-olive-dark">
-                      Or volunteer to help build For The 22
-                    </Link>
+                    <div className="-mt-1 flex flex-col items-center gap-2 text-sm font-bold">
+                      <Link href="/volunteer" className="text-center text-olive underline underline-offset-4 hover:text-olive-dark">
+                        Or volunteer to help build For The 22
+                      </Link>
+                      <Link href="/ambassadors" className="text-center text-olive underline underline-offset-4 hover:text-olive-dark">
+                        Become an ambassador in your community
+                      </Link>
+                    </div>
                   )}
                 </article>
               );
