@@ -22,7 +22,7 @@ const ORG_ROUTES = [
   "/contact", "/privacy", "/terms", "/press", "/voices",
   "/voices/talent", "/voices/talent/recording-guide", "/voices/talent/permissions",
   "/roots", "/resources/check-in", "/volunteer", "/ambassadors", "/founding-team",
-  "/resource-partners", "/resource-partners/kit", "/newsletter",
+  "/resource-partners", "/resource-partners/kit", "/newsletter", "/speaking",
 ];
 
 /**

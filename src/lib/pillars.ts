@@ -170,6 +170,7 @@ export const ORG_ABOUT_LINKS: NavLink[] = [
   // with About rather than under Find Support.
   { label: "Resource Standards", href: "/standards" },
   { label: "Press & Media", href: "/press" },
+  { label: "Speaking", href: "/speaking" },
   // The observances For The 22 builds campaigns and stories around: what press and partners plan against.
   { label: "Awareness calendar", href: "/awareness" },
   { label: "Contact", href: "/contact" },
