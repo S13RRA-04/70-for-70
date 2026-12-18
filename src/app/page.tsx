@@ -8,17 +8,21 @@ import { DONATE_LINK, ORG_TAGLINE } from "@/lib/constants";
 import { ORG_PILLARS, PILLAR_TEXT, type MissionPillar } from "@/lib/pillars";
 import { cn } from "@/lib/utils";
 import { GivingTuesdaySpotlight } from "@/components/campaign/giving-tuesday-spotlight";
+import { VoiceVideo } from "@/components/voices/voice-video";
+import { VOICES_SERIES_NAME } from "@/lib/content/voices";
+import { getVoiceGallery } from "@/lib/data/voices";
 
 /**
  * Org homepage — a front door, not the whole house.
  *
  * Hero (who we are + the two standing CTAs) → three doors, one per mission
- * pillar → one closing line on why the work matters. Each door carries one
+ * pillar → the latest Voices For The 22 message → one closing line on why
+ * the work matters. Each door carries one
  * stat and one action and leads to its pillar's hub (src/lib/pillars.ts),
  * where the depth lives: the resource finder and crisis lines on /resources
  * and /crisis, campaigns and the campaign film on /campaigns, the $70K
- * progress, beneficiaries and partners on /impact, Voices on /voices, and
- * the founder's story on /about. Resist adding sections here — add them to
+ * progress, beneficiaries and partners on /impact, the full Voices gallery on
+ * /voices, and the founder's story on /about. Resist adding sections here — add them to
  * the hub and let the door point to it.
  */
 
@@ -38,7 +42,12 @@ function Label({ className, children }: { className?: string; children: React.Re
 
 export default async function HomePage() {
   const why22 = findAboutSubsection("why-22");
-  const metrics = await getMissionMetrics();
+  const [metrics, voices] = await Promise.all([getMissionMetrics(), getVoiceGallery()]);
+  // Newest released message by date — the gallery itself sorts admin-featured items first.
+  const latestVoice = voices.reduce<(typeof voices)[number] | undefined>(
+    (latest, item) => (!latest || item.publishedOn > latest.publishedOn ? item : latest),
+    undefined,
+  );
   const [taglineFirst, ...taglineRest] = ORG_TAGLINE.split(/(?<=\.)\s+/);
 
   const raised = metrics.totalRaised;
@@ -241,6 +250,34 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Latest Voices message — released ones only (see src/lib/data/voices.ts). */}
+      {latestVoice && (
+        <section aria-labelledby="home-voice-heading">
+          <div className="mx-auto grid max-w-[1240px] items-center gap-x-16 gap-y-12 px-6 py-16 sm:py-20 md:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
+            <VoiceVideo message={latestVoice} className="relative mx-auto w-full max-w-[300px] md:max-w-[340px]" />
+            <div className="flex min-w-0 flex-col gap-4">
+              <Label className="text-xs text-help">Latest from {VOICES_SERIES_NAME}</Label>
+              <h2 id="home-voice-heading" className="font-display text-[clamp(40px,5vw,64px)] uppercase leading-none text-navy">
+                {latestVoice.name}
+              </h2>
+              {latestVoice.descriptor && <p className="text-base text-copy">{latestVoice.descriptor}</p>}
+              {latestVoice.summary && <p className="max-w-[620px] text-lg leading-relaxed text-copy">{latestVoice.summary}</p>}
+              <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <CTAButton href="/voices" size="lg">
+                  Watch Every Message
+                </CTAButton>
+                <Link
+                  href={`/voices/${latestVoice.slug}`}
+                  className="font-bold text-navy underline underline-offset-4 hover:text-steel"
+                >
+                  Share this message →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Why 22 — the one closing line, and where to read more. */}
       <section aria-labelledby="why-heading" className="bg-jet text-paper">

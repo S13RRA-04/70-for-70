@@ -86,7 +86,7 @@ export const VOICE_MESSAGES: readonly VoiceMessage[] = [
     descriptor: "Marine Corps veteran and frontman of the Scooter Brown Band",
     publishedOn: "2026-12-18",
     summary:
-      "Marine Corps veteran and musician Scooter Brown speaks directly to veterans, first responders, and their families.",
+      "Scooter Brown speaks directly to veterans, first responders, and their families.",
     video: {
       src: "/video/voices-scooter-brown.mp4",
       type: 'video/mp4; codecs="avc1.64001f, mp4a.40.2"',
