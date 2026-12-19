@@ -93,6 +93,18 @@ export const VOICE_MESSAGES: readonly VoiceMessage[] = [
       poster: "/media/voices-scooter-brown-poster.webp",
     },
   },
+  {
+    id: "james-spann",
+    name: "James Spann",
+    descriptor: "Chief meteorologist, Alabama Weather Network",
+    publishedOn: "2026-12-19",
+    summary: "Meteorologist James Spann speaks directly to veterans, first responders, and their families.",
+    video: {
+      src: "/video/voices-james-spann.mp4",
+      type: 'video/mp4; codecs="avc1.64001f, mp4a.40.2"',
+      poster: "/media/voices-james-spann-poster.webp",
+    },
+  },
 ];
 
 /** The most recently published message — featured on the homepage. */
