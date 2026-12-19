@@ -96,7 +96,7 @@ export const VOICE_MESSAGES: readonly VoiceMessage[] = [
   {
     id: "james-spann",
     name: "James Spann",
-    descriptor: "Chief meteorologist, Alabama Weather Network",
+    descriptor: "Chief meteorologist, Alabama Weather Network and ABC 33/40 (Birmingham, Alabama)",
     publishedOn: "2026-12-19",
     summary: "Meteorologist James Spann speaks directly to veterans, first responders, and their families.",
     video: {
