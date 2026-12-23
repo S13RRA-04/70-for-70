@@ -752,6 +752,21 @@ export interface JournalCommentRow {
   approved_at: string | null;
 }
 
+/** A public memorial-wall entry — the publicly readable columns of supabase/schema.sql's public.memorials. Submitter details are deliberately absent. */
+export interface MemorialRow {
+  id: string;
+  honoree_name: string;
+  service_type: "military" | "first_responder";
+  service_detail: string | null;
+  hometown: string | null;
+  birth_year: number | null;
+  death_year: number | null;
+  bio: string;
+  remembered_by: string | null;
+  approved: boolean;
+  approved_at: string | null;
+}
+
 export interface MessageInsert {
   name: string;
   anonymous?: boolean;

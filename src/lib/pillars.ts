@@ -62,6 +62,7 @@ export const ORG_PILLARS: readonly OrgPillar[] = [
       { label: "First responder support", href: "/crisis#first-responders" },
       // What anyone can do for someone they're worried about (moved off /about).
       { label: "How to help someone", href: "/advocacy" },
+      { label: "Memorial wall", href: "/memorial" },
       // The published Voices messages. Taking part (the talent portal) is
       // under Get Involved → Initiatives.
       { label: "Voices For The 22", href: "/voices" },

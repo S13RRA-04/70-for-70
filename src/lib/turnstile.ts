@@ -34,7 +34,8 @@ export type TurnstileAction =
   | "journal_comment"
   | "resource_navigation"
   | "resource_feedback"
-  | "voices_submission";
+  | "voices_submission"
+  | "memorial";
 
 const DEFAULT_HOSTNAMES = [
   "forthe22.org",

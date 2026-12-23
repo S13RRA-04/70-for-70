@@ -36,6 +36,7 @@ export default async function AdminPage() {
     { count: newTriathlonTeamApplications },
     currentEvent,
     { count: voicesReviewQueue },
+    { count: pendingMemorials },
   ] = await Promise.all([
     getCampaign(),
     getMiles(),
@@ -55,6 +56,7 @@ export default async function AdminPage() {
     admin.from("triathlon_team_applications").select("*", { count: "exact", head: true }).eq("status", "new"),
     getCurrentEventConfig(),
     admin.from("voices_submissions").select("*", { count: "exact", head: true }).in("review_status", ["received", "under_review"]),
+    admin.from("memorials").select("*", { count: "exact", head: true }).eq("approved", false),
   ]);
 
   const [{ count: publishedLiveEvents }, { count: draftLiveEvents }] = await Promise.all([
@@ -245,6 +247,23 @@ export default async function AdminPage() {
         </div>
         <Link
           href="/admin/journal-comments"
+          className="rounded-sm border border-ink/20 px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-ink hover:bg-ink/5"
+        >
+          Manage
+        </Link>
+      </div>
+
+      <div className="mt-6 flex items-center justify-between rounded-sm border border-ink/10 bg-off-white p-6">
+        <div>
+          <p className="font-display text-lg font-semibold uppercase tracking-wide text-ink">
+            Memorial Wall
+          </p>
+          <p className="mt-1 text-sm text-charcoal-light">
+            {pendingMemorials ?? 0} name(s) awaiting review before they appear on /memorial.
+          </p>
+        </div>
+        <Link
+          href="/admin/memorials"
           className="rounded-sm border border-ink/20 px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-ink hover:bg-ink/5"
         >
           Manage
